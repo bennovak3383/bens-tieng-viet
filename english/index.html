@@ -716,7 +716,11 @@ async function look(raw){
   const lw=w.toLowerCase();$('#lk').innerHTML='<p class="muted"><span class="spin"></span>Looking it up…</p>';
   const me=LK={w:lw,sense:0};
   const d=await fetch('/api/en/look?w='+encodeURIComponent(lw)).then(r=>r.ok?r.json():null).catch(()=>null);if(LK!==me)return;
-  me.d=d||{};me.off=!d;drawLk()}
+  me.d=d||{};me.off=!d;if(d&&!d.vi){const v=await viFromPhone(lw);if(LK!==me)return;if(v.vi){me.d.vi=v.vi;me.d.viAlt=v.alt;me.d.ok=true}}drawLk()}
+// Vietnamese meaning straight from the phone when the server could not get one (MyMemory, free, no key)
+async function viFromPhone(w){try{const j=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(w)+'&langpair=en%7Cvi').then(r=>r.json());
+  const bad=t=>!t||/MYMEMORY|WARNING|QUERY LENGTH|INVALID/i.test(t)||t.toLowerCase()===w;let vi=String((j.responseData||{}).translatedText||'').trim();if(bad(vi)||vi.length>=80)vi='';const alt=[];
+  (j.matches||[]).forEach(m=>{const t=String(m.translation||'').trim();if(!bad(t)&&t.length<60&&t.toLowerCase()!==vi.toLowerCase()&&!alt.some(a=>a.toLowerCase()===t.toLowerCase()))alt.push(t)});return{vi,alt:alt.slice(0,3)}}catch(e){return{vi:'',alt:[]}}}
 function drawLk(){const L=LK,d=L.d,ss=d.senses||[];
   $('#lk').innerHTML=`<div class="lk"><div class="row sb"><div><div class="big" style="margin:0">${esc(L.w)}</div><span class="muted">${esc([ss[0]&&ss[0].p,d.phon].filter(Boolean).join(' · '))}</span></div><button class="btn alt sm" data-say="${esc(L.w)}">▸ Listen</button></div>
   ${L.off?'<p class="muted">I could not look it up just now (no internet?). You can still add it: type the meaning yourself.</p>':!d.ok?'<p class="muted">I could not find this one. You can still add it: type the meaning yourself.</p>':''}

@@ -13,7 +13,7 @@ function cleanWord(s) { return String(s || '').trim().toLowerCase().replace(/[â€
 const okWord = w => /^[a-z][a-z' \-]{0,39}$/.test(w);
 // cached JSON answer: same word -> same answer for a while, and fewer calls to the free services
 async function cached(ctx, name, w, make, age) {
-  const cache = caches.default, key = new Request(new URL('/api/en/_cache/' + name + '/v1/' + encodeURIComponent(w), ctx.request.url).toString());
+  const cache = caches.default, key = new Request(new URL('/api/en/_cache/' + name + '/v2/' + encodeURIComponent(w), ctx.request.url).toString());
   const hit = await cache.match(key); if (hit) return hit;
   const body = await make(); const res = J(body, 200, age);
   if (body && !body.error && body.ok) ctx.waitUntil(cache.put(key, res.clone()));
@@ -39,7 +39,7 @@ async function dictionary(w) {
 }
 
 async function vietnamese(w) {
-  const j = await getJSON('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(w) + '&langpair=en|vi', 6000);
+  const j = await getJSON('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(w) + '&langpair=en%7Cvi', 6000);
   if (!j || !j.responseData) return { vi: '', alt: [] };
   const bad = t => !t || /MYMEMORY|WARNING|QUERY LENGTH|INVALID/i.test(t) || t.toLowerCase() === w;
   let vi = String(j.responseData.translatedText || '').trim(); if (bad(vi)) vi = '';
