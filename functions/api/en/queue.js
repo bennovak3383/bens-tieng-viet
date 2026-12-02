@@ -9,9 +9,10 @@ const okWord = w => /^[a-z][a-z' \-]{0,39}$/.test(w);
 const KEY = 'en:q';
 const load = async env => (await env.KV.get(KEY, 'json')) || [];
 
-export async function onRequestGet({ env }) { return J({ items: await load(env) }); }
+export async function onRequestGet({ env }) { if (!env.KV) return J({ error: 'Storage is not connected yet.' }, 503); return J({ items: await load(env) }); }
 
 export async function onRequestPost({ request, env }) {
+  if (!env.KV) return J({ error: 'Storage is not connected yet.' }, 503);
   const b = await request.json().catch(() => ({}));
   const w = clean(b.w, 40).toLowerCase().replace(/[’`]/g, "'");
   if (!okWord(w)) return J({ error: 'Type one English word or a short phrase.' }, 400);
@@ -22,6 +23,7 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
+  if (!env.KV) return J({ error: 'Storage is not connected yet.' }, 503);
   const w = clean(new URL(request.url).searchParams.get('w'), 40).toLowerCase();
   const items = await load(env), left = items.filter(x => x.w !== w);
   if (left.length !== items.length) await env.KV.put(KEY, JSON.stringify(left));
