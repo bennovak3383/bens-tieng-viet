@@ -39,13 +39,6 @@ Secrets (AI key) live in Cloudflare only, never in this repo.
 - Voices: `english/audio/` holds one clip per word (`NNNw.mp3`) and per example sentence (`NNNs.mp3`), listed in `english/audio/index.json` by their text. Made with Kokoro (voices af_heart and am_michael, alternating by card).
 - The site's offline worker (`sw.js`) saves pictures the first time they load and never refreshes them, so give a changed picture a new file name.
 
-## English with Grant (Alex's English app, Tagalog help)
-- Live at https://english-with-grant.pages.dev, its own Cloudflare Pages project (`english-with-grant`), built from the `tagalog/` folder only (root directory `tagalog`, builds only when `tagalog/*` changes). Made 2026-12-08 at Ben's request for his friend Grant and Grant's girlfriend Alex.
-- A copy of `english/` with Tagalog wherever An's app shows Vietnamese: card meanings, the rescue phrases, sound tips (F/P and V/B added for Filipino speakers), game names and captions. The parking and night-business decks are left out; business, holiday and topic sentences tied to An's life or Vietnam were rewritten for the Philippines.
-- Pictures: fun emoji-style cartoons (Grant built from his own Memoji), drawn as SVG in `art/` (`chars.py`, `scenes.py`, `make.py`). Covers are `tagalog/img/alex-N.jpg`, Grant's face is `tagalog/img/grant.jpg`, group posters `p-*.jpg` and `c-*.jpg`.
-- Separate from An's app: its own KV namespace `alex-english` (bound as `KV`, key `en:q`), its own `tagalog/functions/api/en/` (look.js asks MyMemory for Tagalog, `tl`), and its own localStorage key `ewg1`. No sign-in: anyone with the link can open it.
-- `art/build_tl.py` built `tagalog/` from `english/` once; edit `tagalog/index.html` directly from now on.
-
 ## Zelus (training and food log) — taken off the site for now
 - Removed on 2026-11-19 at Ben's request, to come back later in its own home. The last version is in git history: commit `3820409` has `zelus/` and `functions/zelus/`.
 - Its saved data was not touched: it is still in the `KV` namespace under keys starting `zl:`.
