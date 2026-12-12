@@ -3254,7 +3254,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=108;
+var Z99V=109;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3418,6 +3418,7 @@ var z80Show103b=z80Show; z80Show=function(w){ z80Show103b.apply(this,arguments);
 var Z108={L:[]};
 try{ fetch('data/thay.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j) return; Z108.L=j.lessons||[]; z108Put() }).catch(function(){}) }catch(e){}
 function z108St(){ return S.set.th108||(S.set.th108={miss:{},done:{}}) }
+function z108See(el){ try{ setTimeout(function(){ if(el&&el.isConnected) el.scrollIntoView({block:'start',behavior:'smooth'}) },80) }catch(e){} }
 function z108Mic(o){ return zMic()?z56Btn(o):null }
 function z108Card(){ var box=h('div',{class:'panel z108',id:'z108'},[z12Head('Bài của thầy','From your teacher'),h('p',{class:'small muted',text:'Your teacher\'s own lessons, in his words. Use them before and after class.'})]);
   Z108.L.forEach(function(L){ var st=z108St(), nm=Object.keys(st.miss).filter(function(k){ return k.indexOf(L.id+':')===0 }).length;
@@ -3453,7 +3454,7 @@ function z108MM(L){ var M=L.mm, body=zOpen(), tok=Z.tok, ti=-1, ai=-1, step=0, h
           else { k.push(h('div',{class:'panel z108sen'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(it.s,21),zPlay(it.s)])])); if(mine) k.push(h('p',{class:'small muted',text:'You said: '+mine}));
             setTimeout(function(){ if(alive()) zSay(it.s) },200); var d=z108St().done; d[L.id+':m:'+ti+':'+ai]=1; save() } }
         var nx=ai+1<T.items.length?h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ ai++; step=1; mine=''; hide=false; draw() }}):(ti+1<M.topics.length?h('button',{class:'btn primary',text:'Chủ đề tiếp · next topic ›',onclick:function(){ ti++; ai=-1; step=0; draw() }}):null);
-        k.push(h('div',{class:'row z108tools'},[h('button',{class:'chip','aria-pressed':String(hide),text:'Ẩn thông tin',onclick:function(){ hide=!hide; draw() }}),h('button',{class:'chip',text:'Thu gọn nhánh',onclick:function(){ ai=-1; step=0; hide=false; draw() }}),nx])) } }
+        k.push(h('div',{class:'row z108tools z108act'},[h('button',{class:'chip','aria-pressed':String(hide),text:'Ẩn thông tin',onclick:function(){ hide=!hide; draw() }}),h('button',{class:'chip',text:'Thu gọn nhánh',onclick:function(){ ai=-1; step=0; hide=false; draw() }}),nx])) } }
     k.push(h('p',{class:'small muted z108foot',text:M.foot}));
     zSwap(body,[h('div',{class:'stack z108mm'},k)]); zDay('th') }
   draw() }
@@ -3481,9 +3482,9 @@ function z108PX(L,items,label){ var body=zOpen(), tok=Z.tok, P=L.px, q=items.sli
       heard.textContent='';
       if(s===0){ out.appendChild(h('div',{class:'panel z108q'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.vi,22),zPlay(x.q.vi)])])); zSay(x.q.vi); s=1;
         mic=z108Mic({label:'🎤 Trả lời · answer it',again:'↻ Answer again',start:function(){ heard.textContent='Listening… answer, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(r){ if(alive()) step(r) }});
-        if(mic) btn.parentNode.insertBefore(mic,btn); btn.textContent=mic?'Show his answer':'I answered · show his answer' }
-      else { out.appendChild(h('div',{class:'panel z108ans'},[h('span',{class:'lbl',text:'Câu trả lời'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.a,20),zPlay(x.q.a)]),h('p',{class:'small muted',text:'His example. Your own true answer counts too.'})])); btn.remove();
-        out.appendChild(h('div',{class:'row z12two'},[h('button',{class:'btn',text:'Not yet',onclick:function(){ st.miss[x.key]=1; save(); if(!redo[x.key]){ redo[x.key]=1; q.push(x) } i++; show() }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ if(!redo[x.key]){ got++; delete st.miss[x.key] } save(); i++; show() }})])) } }
+        if(mic) btn.parentNode.insertBefore(mic,btn); btn.textContent=mic?'Show his answer':'I answered · show his answer'; z108See(btn) }
+      else { out.appendChild(h('div',{class:'panel z108ans'},[h('span',{class:'lbl',text:'Câu trả lời'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.a,20),zPlay(x.q.a)]),h('p',{class:'small muted',text:'His example. Your own true answer counts too.'})])); btn.remove(); z108See(out.lastChild&&out.lastChild.previousSibling||out);
+        out.appendChild(h('div',{class:'row z12two z108act'},[h('button',{class:'btn',text:'Not yet',onclick:function(){ st.miss[x.key]=1; save(); if(!redo[x.key]){ redo[x.key]=1; q.push(x) } i++; show() }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ if(!redo[x.key]){ got++; delete st.miss[x.key] } save(); i++; show() }})])) } }
     btn.textContent=zMic()?'Show the question':'I said it · show the question'; btn.onclick=function(){ step(null) };
     mic=z108Mic({label:'🎤 Hỏi · say the question',again:'↻ Say it again',start:function(){ heard.textContent='Listening… ask it in Vietnamese, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(r){ if(alive()) step(r) }});
     zSwap(body,[h('div',{class:'z108part'},[x.p.img?h('img',{src:x.p.img,alt:''}):null,h('div',{},[h('b',{text:x.p.t}),h('span',{class:'small muted',text:x.p.en})])]),
