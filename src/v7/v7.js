@@ -3254,7 +3254,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=109;
+var Z99V=110;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3487,8 +3487,11 @@ function z108PX(L,items,label){ var body=zOpen(), tok=Z.tok, P=L.px, q=items.sli
         out.appendChild(h('div',{class:'row z12two z108act'},[h('button',{class:'btn',text:'Not yet',onclick:function(){ st.miss[x.key]=1; save(); if(!redo[x.key]){ redo[x.key]=1; q.push(x) } i++; show() }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ if(!redo[x.key]){ got++; delete st.miss[x.key] } save(); i++; show() }})])) } }
     btn.textContent=zMic()?'Show the question':'I said it · show the question'; btn.onclick=function(){ step(null) };
     mic=z108Mic({label:'🎤 Hỏi · say the question',again:'↻ Say it again',start:function(){ heard.textContent='Listening… ask it in Vietnamese, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(r){ if(alive()) step(r) }});
+    /* his slides: tap 1 shows the question, tap 2 the answer. Tapping the English card does the same here. */
+    var card=h('div',{class:'panel fcard z12rc z108en',onclick:function(){ if(btn.isConnected) btn.click() }},[h('div',{class:'z12prompt',text:x.q.en}),heard]);
+    var micSw=zMic()?null:h('button',{class:'chip z108mic',text:'🎤 Turn on the microphone to answer out loud',onclick:function(e){ e.target.disabled=true; micOn().then(function(){ try{ renderMic() }catch(x){} show() },function(){ e.target.textContent='Microphone not allowed here. Tap the card or the button instead.' }) }});
     zSwap(body,[h('div',{class:'z108part'},[x.p.img?h('img',{src:x.p.img,alt:''}):null,h('div',{},[h('b',{text:x.p.t}),h('span',{class:'small muted',text:x.p.en})])]),
-      h('span',{class:'lbl',text:(i<total?(i+1)+' / '+total:'Once more')+' · '+P.flow}),h('div',{class:'panel fcard z12rc z108en'},[h('div',{class:'z12prompt',text:x.q.en}),heard]),mic,btn,out,h('p',{class:'small muted z108foot',text:P.foot})]) }
+      h('span',{class:'lbl',text:(i<total?(i+1)+' / '+total:'Once more')+' · '+P.flow}),card,micSw,mic,out,btn,h('p',{class:'small muted z108foot',text:P.foot})]) }
   show() }
 /* the Home card's "to redo" count stays current after a drill is closed */
 try{ var closeSheet108=closeSheet; closeSheet=function(){ var r=closeSheet108.apply(this,arguments); try{ if($('#z108')) z108Put() }catch(e){} return r } }catch(e){}

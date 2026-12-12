@@ -1008,6 +1008,8 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 110 (12 Dec 2026): Bài của thầy, reflex drill. The show button now sits below what it revealed (it was above the question). Tapping the English card does the next step, like his slides (Nhấp 1 / Nhấp 2). With the microphone off, a chip on the drill turns it on (micOn).
+
 VERSION 109 (12 Dec 2026): Bài của thầy fix. On a phone, after answering, Got it / Not yet (and Tiếp in the mind map) fell below the screen, so it looked stuck. That row is now pinned to the bottom (.z108act, sticky) and each new step scrolls into view (z108See). The English card is shorter on a phone.
 
 VERSION 108 (12 Dec 2026): Bài của thầy · the teacher's own lessons. Ben's teacher builds lessons in ChatGPT + PowerPoint (a mind map deck and an English-to-Vietnamese reflex deck).
