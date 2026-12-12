@@ -3254,7 +3254,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=110;
+var Z99V=111;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3445,16 +3445,16 @@ function z108MM(L){ var M=L.mm, body=zOpen(), tok=Z.tok, ti=-1, ai=-1, step=0, h
       T.items.forEach(function(it,j){ ag.appendChild(h('button',{class:'z108a'+(j===ai?' on':''),text:it.a,onclick:function(){ if(ai===j){ step=Math.min(2,step+1) } else { ai=j; step=1; mine='' } hide=false; draw() }})) }); k.push(ag);
       if(ai<0){ k.push(h('div',{class:'panel z108hint',text:M.topicHint})); k.push(h('div',{class:'panel',text:M.note})) }
       else { var it=T.items[ai];
-        if(!hide){ k.push(h('div',{class:'panel z108kw'},[h('span',{text:'Từ khóa: '}),zVi(it.k,20)]));
+        if(!hide){ k.push(h('div',{class:'panel z108kw'},[h('span',{text:'Từ khóa: '}),zVi(it.k,20,false)]));
           if(step<2){ var heard=h('p',{class:'heard',text:mine});
             k.push(h('div',{class:'panel z108sen muted',text:M.actHint}));
             var mic=z108Mic({label:'🎤 Tự đặt câu · say your own sentence',again:'↻ Say it again',start:function(){ heard.textContent='Listening… say your sentence, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(res){ if(!alive()) return; mine=(res.alts&&res.alts[0])||res.text||''; heard.textContent=mine?'You said: '+mine:'I did not hear anything. Try again, or just say it and look.' }});
             if(mic) k.push(mic); k.push(heard);
             k.push(h('button',{class:'btn wide',text:'Xem câu mẫu · see his sentence',onclick:function(){ step=2; draw() }})) }
-          else { k.push(h('div',{class:'panel z108sen'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(it.s,21),zPlay(it.s)])])); if(mine) k.push(h('p',{class:'small muted',text:'You said: '+mine}));
+          else { k.push(h('div',{class:'panel z108sen'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(it.s,21,false),zPlay(it.s)]),S.set.th108en&&it.sEn?h('p',{class:'z108en2',text:it.sEn}):null])); if(mine) k.push(h('p',{class:'small muted',text:'You said: '+mine}));
             setTimeout(function(){ if(alive()) zSay(it.s) },200); var d=z108St().done; d[L.id+':m:'+ti+':'+ai]=1; save() } }
         var nx=ai+1<T.items.length?h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ ai++; step=1; mine=''; hide=false; draw() }}):(ti+1<M.topics.length?h('button',{class:'btn primary',text:'Chủ đề tiếp · next topic ›',onclick:function(){ ti++; ai=-1; step=0; draw() }}):null);
-        k.push(h('div',{class:'row z108tools z108act'},[h('button',{class:'chip','aria-pressed':String(hide),text:'Ẩn thông tin',onclick:function(){ hide=!hide; draw() }}),h('button',{class:'chip',text:'Thu gọn nhánh',onclick:function(){ ai=-1; step=0; hide=false; draw() }}),nx])) } }
+        k.push(h('div',{class:'row z108tools z108act'},[h('button',{class:'chip','aria-pressed':String(hide),text:'Ẩn thông tin',onclick:function(){ hide=!hide; draw() }}),h('button',{class:'chip',text:'Thu gọn nhánh',onclick:function(){ ai=-1; step=0; hide=false; draw() }}),h('button',{class:'chip','aria-pressed':String(!!S.set.th108en),text:S.set.th108en?'English: on':'English: off',onclick:function(){ S.set.th108en=!S.set.th108en; save(); draw() }}),nx])) } }
     k.push(h('p',{class:'small muted z108foot',text:M.foot}));
     zSwap(body,[h('div',{class:'stack z108mm'},k)]); zDay('th') }
   draw() }
@@ -3462,9 +3462,18 @@ function z108MM(L){ var M=L.mm, body=zOpen(), tok=Z.tok, ti=-1, ai=-1, step=0, h
 /* --- his reflex drill --- */
 function z108All(L){ var a=[]; L.px.parts.forEach(function(p,pi){ p.q.forEach(function(q,qi){ a.push({key:L.id+':'+pi+':'+qi,p:p,n:qi+1,q:q}) }) }); return a }
 function z108Misses(L){ var m=z108St().miss; return z108All(L).filter(function(x){ return m[x.key] }) }
+function z108Dir(){ return S.set.th108dir==='ve'?'ve':'ev' }
+function z108Sw(redraw){ /* the two switches, on the start screen and inside the drill */
+  var ve=z108Dir()==='ve', en=!!S.set.th108en;
+  return h('div',{class:'row z108sw'},[
+    h('button',{class:'chip','aria-pressed':String(!ve),text:'English → Việt',onclick:function(){ S.set.th108dir='ev'; save(); redraw() }}),
+    h('button',{class:'chip','aria-pressed':String(ve),text:'Việt → English',onclick:function(){ S.set.th108dir='ve'; save(); redraw() }}),
+    h('button',{class:'chip','aria-pressed':String(en),text:en?'English: on':'English: off',onclick:function(){ S.set.th108en=!en; save(); redraw() }})]) }
 function z108PXStart(L){ var body=zOpen(), P=L.px, all=z108All(L), sh=!!S.set.th108sh;
   body.appendChild(zTop(L.name+' · phản xạ',null,null));
-  var k=[h('h1',{text:L.name}),h('p',{class:'muted',text:P.flow}),
+  var k=[h('h1',{text:L.name}),
+    h('p',{class:'muted',text:z108Dir()==='ve'?'Việt → English: you hear his Vietnamese and say it in English.':P.flow}),
+    h('span',{class:'lbl',text:'Which way'}),z108Sw(function(){ z108PXStart(L) }),
     h('div',{class:'row'},[h('button',{class:'chip','aria-pressed':String(sh),text:'Trộn · shuffle',onclick:function(e){ sh=!sh; S.set.th108sh=sh; save(); e.target.setAttribute('aria-pressed',String(sh)) }})]),
     h('button',{class:'btn primary wide',text:'Tất cả · all '+all.length+' questions',onclick:function(){ z108PX(L,all) }})];
   var g=h('div',{class:'z18grid'}); P.parts.forEach(function(p,pi){ var it=all.filter(function(x){ return x.p===p }); g.appendChild(h('button',{class:'z18tile',onclick:function(){ z108PX(L,it) }},[h('b',{text:p.t}),h('span',{class:'small muted',text:p.en+' · '+it.length})])) });
@@ -3474,24 +3483,36 @@ function z108PXStart(L){ var body=zOpen(), P=L.px, all=z108All(L), sh=!!S.set.th
 function z108PX(L,items,label){ var body=zOpen(), tok=Z.tok, P=L.px, q=items.slice(), i=0, got=0, total=q.length, redo={}, st=z108St();
   if(S.set.th108sh) q=z7Shuffle(q);
   function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
-  body.appendChild(zTop(label||(L.name+' · phản xạ'),0,['Back',function(){ z108PXStart(L) }]));
-  function end(){ zDay('th'); tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Round done'}),h('div',{class:'score',text:got+' / '+total}),h('p',{class:'muted',text:'questions you could ask from the English, first try.'}),h('button',{class:'btn primary wide',text:'Done',onclick:function(){ closeSheet(); z108Put() }}),h('button',{class:'btn wide',text:'Go again',onclick:function(){ z108PX(L,items,label) }})])]) }
-  function show(){ if(!alive()) return; if(i>=q.length) return end(); var x=q[i], s=0, out=h('div',{class:'stack'}), heard=h('p',{class:'heard'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(Math.min(i,total)/total*100)+'%';
+  function vi(t,en,size,showEn){ return h('div',{class:'panel z108q'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(t,size||22,false),zPlay(t)]),en?h('p',{class:'z108en2',style:showEn?'':'display:none',text:en}):null]) }
+  body.appendChild(zTop(label||(L.name+' · phản xạ'),0,['Back',function(){ SPEECH.lang=''; z108PXStart(L) }]));
+  function end(){ SPEECH.lang=''; zDay('th'); tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Round done'}),h('div',{class:'score',text:got+' / '+total}),h('p',{class:'muted',text:'you had first try.'}),h('button',{class:'btn primary wide',text:'Done',onclick:function(){ closeSheet(); z108Put() }}),h('button',{class:'btn wide',text:'Go again',onclick:function(){ z108PX(L,items,label) }})])]) }
+  function show(){ if(!alive()) return; SPEECH.lang=''; if(i>=q.length) return end(); var x=q[i], ve=z108Dir()==='ve', showEn=!!S.set.th108en, s=0, out=h('div',{class:'stack'}), heard=h('p',{class:'heard'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(Math.min(i,total)/total*100)+'%';
     var mic=null, btn=h('button',{class:'btn wide'});
-    function step(res){ if(mic){ try{ mic.z56.kill() }catch(e){} mic.remove(); mic=null } if(res&&s===0){ try{ var j=zJudge(x.q.vi,res,{},false); out.appendChild(zHeardView(x.q.vi,res,j)) }catch(e){} } else if(res){ var t=(res.alts&&res.alts[0])||res.text||''; out.appendChild(h('p',{class:'small muted',text:'You said: '+(t||'(nothing heard)')})) }
-      heard.textContent='';
-      if(s===0){ out.appendChild(h('div',{class:'panel z108q'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.vi,22),zPlay(x.q.vi)])])); zSay(x.q.vi); s=1;
-        mic=z108Mic({label:'🎤 Trả lời · answer it',again:'↻ Answer again',start:function(){ heard.textContent='Listening… answer, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(r){ if(alive()) step(r) }});
-        if(mic) btn.parentNode.insertBefore(mic,btn); btn.textContent=mic?'Show his answer':'I answered · show his answer'; z108See(btn) }
-      else { out.appendChild(h('div',{class:'panel z108ans'},[h('span',{class:'lbl',text:'Câu trả lời'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.a,20),zPlay(x.q.a)]),h('p',{class:'small muted',text:'His example. Your own true answer counts too.'})])); btn.remove(); z108See(out.lastChild&&out.lastChild.previousSibling||out);
-        out.appendChild(h('div',{class:'row z12two z108act'},[h('button',{class:'btn',text:'Not yet',onclick:function(){ st.miss[x.key]=1; save(); if(!redo[x.key]){ redo[x.key]=1; q.push(x) } i++; show() }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ if(!redo[x.key]){ got++; delete st.miss[x.key] } save(); i++; show() }})])) } }
-    btn.textContent=zMic()?'Show the question':'I said it · show the question'; btn.onclick=function(){ step(null) };
-    mic=z108Mic({label:'🎤 Hỏi · say the question',again:'↻ Say it again',start:function(){ heard.textContent='Listening… ask it in Vietnamese, then tap to stop' },interim:function(t){ heard.textContent=t },done:function(r){ if(alive()) step(r) }});
-    /* his slides: tap 1 shows the question, tap 2 the answer. Tapping the English card does the same here. */
-    var card=h('div',{class:'panel fcard z12rc z108en',onclick:function(){ if(btn.isConnected) btn.click() }},[h('div',{class:'z12prompt',text:x.q.en}),heard]);
+    function said(res){ var t=(res&&res.alts&&res.alts[0])||(res&&res.text)||''; return h('p',{class:'small muted',text:'You said: '+(t||'(nothing heard)')}) }
+    function listen(o){ if(!zMic()) return null; var lang=ve?'en-US':''; return z56Btn({label:o.label,again:o.again,start:function(){ SPEECH.lang=lang; heard.textContent=o.hint },interim:function(t){ heard.textContent=t },done:function(r){ SPEECH.lang=''; if(alive()) step(r) }}) }
+    function step(res){ if(mic){ try{ mic.z56.kill() }catch(e){} mic.remove(); mic=null } heard.textContent='';
+      if(s===0){
+        if(res&&!ve){ try{ var j=zJudge(x.q.vi,res,{},false); out.appendChild(zHeardView(x.q.vi,res,j)) }catch(e){} } else if(res) out.appendChild(said(res));
+        if(ve){ out.appendChild(h('div',{class:'panel z108q'},[h('span',{class:'lbl',text:'In English'}),h('div',{class:'z12prompt',style:'font-size:20px',text:x.q.en})]));
+          out.appendChild(h('span',{class:'lbl',text:'Câu trả lời · now say his answer in English'})); out.appendChild(vi(x.q.a,x.q.aEn,20,false)); zSay(x.q.a) }
+        else { out.appendChild(vi(x.q.vi,x.q.en,22,false)); zSay(x.q.vi) }
+        s=1; mic=listen(ve?{label:'🎤 Say his answer in English',again:'↻ Again',hint:'Listening in English…'}:{label:'🎤 Trả lời · answer it',again:'↻ Answer again',hint:'Listening… answer, then tap to stop'});
+        if(mic) btn.parentNode.insertBefore(mic,btn); btn.textContent=ve?'Show the English':(mic?'Show his answer':'I answered · show his answer'); z108See(btn) }
+      else { if(res) out.appendChild(said(res));
+        if(ve){ var e2=out.querySelector('.z108q:last-child .z108en2')||[].slice.call(out.querySelectorAll('.z108en2')).pop(); if(e2) e2.style.display=''; }
+        else out.appendChild(h('div',{class:'panel z108ans'},[h('span',{class:'lbl',text:'Câu trả lời'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.a,20,false),zPlay(x.q.a)]),x.q.aEn?h('p',{class:'z108en2',style:showEn?'':'display:none',text:x.q.aEn}):null,h('p',{class:'small muted',text:'His example. Your own true answer counts too.'})]));
+        btn.remove(); if(!ve) zSay(x.q.a);
+        out.appendChild(h('div',{class:'row z12two z108act'},[h('button',{class:'btn',text:'Not yet',onclick:function(){ st.miss[x.key]=1; save(); if(!redo[x.key]){ redo[x.key]=1; q.push(x) } i++; show() }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ if(!redo[x.key]){ got++; delete st.miss[x.key] } save(); i++; show() }})]));
+        z108See(out.lastChild.previousSibling||out) } }
+    btn.textContent=ve?'Show the English':(zMic()?'Show the question':'I said it · show the question'); btn.onclick=function(){ step(null) };
+    mic=listen(ve?{label:'🎤 Say it in English',again:'↻ Again',hint:'Listening in English…'}:{label:'🎤 Hỏi · say the question',again:'↻ Say it again',hint:'Listening… ask it in Vietnamese, then tap to stop'});
+    /* his slides: tap 1 shows the question, tap 2 the answer. Tapping the prompt card does the same here. */
+    var card=ve?h('div',{class:'panel fcard z12rc z108en'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(x.q.vi,24,false),zPlay(x.q.vi)]),h('p',{class:'small muted',text:'Say it in English'}),heard])
+      :h('div',{class:'panel fcard z12rc z108en z108tap',onclick:function(){ if(btn.isConnected) btn.click() }},[h('div',{class:'z12prompt',text:x.q.en}),heard]);
     var micSw=zMic()?null:h('button',{class:'chip z108mic',text:'🎤 Turn on the microphone to answer out loud',onclick:function(e){ e.target.disabled=true; micOn().then(function(){ try{ renderMic() }catch(x){} show() },function(){ e.target.textContent='Microphone not allowed here. Tap the card or the button instead.' }) }});
-    zSwap(body,[h('div',{class:'z108part'},[x.p.img?h('img',{src:x.p.img,alt:''}):null,h('div',{},[h('b',{text:x.p.t}),h('span',{class:'small muted',text:x.p.en})])]),
-      h('span',{class:'lbl',text:(i<total?(i+1)+' / '+total:'Once more')+' · '+P.flow}),card,micSw,mic,out,btn,h('p',{class:'small muted z108foot',text:P.foot})]) }
+    zSwap(body,[z108Sw(show),h('div',{class:'z108part'},[x.p.img?h('img',{src:x.p.img,alt:''}):null,h('div',{},[h('b',{text:x.p.t}),h('span',{class:'small muted',text:x.p.en})])]),
+      h('span',{class:'lbl',text:(i<total?(i+1)+' / '+total:'Once more')+' · '+(ve?'TIẾNG VIỆT → ENGLISH':P.flow)}),card,micSw,mic,out,btn,h('p',{class:'small muted z108foot',text:ve?'':P.foot})]);
+    if(ve) setTimeout(function(){ if(alive()) zSay(x.q.vi) },250) }
   show() }
 /* the Home card's "to redo" count stays current after a drill is closed */
-try{ var closeSheet108=closeSheet; closeSheet=function(){ var r=closeSheet108.apply(this,arguments); try{ if($('#z108')) z108Put() }catch(e){} return r } }catch(e){}
+try{ var closeSheet108=closeSheet; closeSheet=function(){ try{ SPEECH.lang='' }catch(e){} var r=closeSheet108.apply(this,arguments); try{ if($('#z108')) z108Put() }catch(e){} return r } }catch(e){}

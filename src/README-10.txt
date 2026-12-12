@@ -1008,6 +1008,10 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 111 (12 Dec 2026): Bài của thầy, Ben's asks. (1) Two ways in the reflex drill: English → Việt (as before) or Việt → English (S.set.th108dir='ve': you hear his Vietnamese question and say it in English, then his answer, and say that in English; the mic listens in English, SPEECH.lang='en-US', reset after). (2) "English: on/off" (S.set.th108en) puts English under his answers (reflex) and his sentences (mind map). The switches sit at the top of the drill and on its start screen.
+- The English under his answers and sentences (aEn, sEn in data/thay.json, and the same lines at the end of src/sent/extra.tsv) was written for the app; his Vietnamese is unchanged.
+- Tapping a word in his lessons now opens the word card (meaning, hear it, save it, whole sentence with English). His Vietnamese is drawn with zVi(...,false): tap-to-play words (colorize tap) stop the click, so the word card never opened. The English→Việt card still moves on when tapped; the Việt→English card does not (its words are tappable).
+
 VERSION 110 (12 Dec 2026): Bài của thầy, reflex drill. The show button now sits below what it revealed (it was above the question). Tapping the English card does the next step, like his slides (Nhấp 1 / Nhấp 2). With the microphone off, a chip on the drill turns it on (micOn).
 
 VERSION 109 (12 Dec 2026): Bài của thầy fix. On a phone, after answering, Got it / Not yet (and Tiếp in the mind map) fell below the screen, so it looked stuck. That row is now pinned to the bottom (.z108act, sticky) and each new step scrolls into view (z108See). The English card is shorter on a phone.

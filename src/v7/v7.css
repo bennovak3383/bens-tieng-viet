@@ -1199,4 +1199,5 @@ h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
 /* 108 fix: the buttons that move you on stay on screen (they fell below the fold on a phone) */
 .z108act{position:sticky;bottom:0;z-index:3;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg,#F3F6FC);box-shadow:0 -10px 14px -10px rgba(20,30,60,.18)}
 @media (max-width:620px){.fcard.z108en{min-height:96px;padding:16px}.z108part img{width:96px;height:44px}}
-.fcard.z108en{cursor:pointer}.z108mic{align-self:center}
+.fcard.z108tap{cursor:pointer}.z108mic{align-self:center}
+.z108sw{flex-wrap:wrap;gap:6px}.z108en2{margin:4px 0 0;text-align:center;color:var(--muted,#5b6478);font-size:15px}
