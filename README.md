@@ -21,6 +21,10 @@ A Vietnamese speaking app (Southern / Saigon accent): sound lessons, Sharp ears,
 
 Secrets (AI key) live in Cloudflare only, never in this repo.
 
+## Bài của thầy (the teacher's own lessons)
+- `data/thay.json` holds the teacher's lessons (mind map + reflex drill), copied word for word from his Google Sheet "Luyện nói – Bài học" in Ben's Drive. Pictures in `img/thay/`. Shown as the "Bài của thầy" card on Home.
+- Never reword his content. To add a lesson, copy his new Sheet tabs into `data/thay.json` (shape in `src/README-10.txt`, version 108), then rebuild the recording list and `sent.json`.
+
 ## Recording lines (native speakers)
 - `data/voice-lines.json` is the list speakers record from. It is built from the app's own content by `python3 src/voice/make_lines.py .` — **run it again after any change to the words, phrases, situations or stories** and commit the result. The recording page picks up the new list straight away.
 - `data/sent.json` is the English of every Vietnamese sentence in the app, shown as "Cả câu · whole sentence" when you tap a word. It is built by `python3 src/sent/make_sent.py .` from the content plus `src/sent/extra.tsv` (hand-written English, which wins) — **run it again after any content change** and commit the result. Add `--gaps` to list lines that still have no English.

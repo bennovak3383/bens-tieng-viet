@@ -1,0 +1,537 @@
+{
+ "note": "Teacher lessons. Built by src/thay/build.py from the teacher's Google Sheet. Wording is the teacher's own: do not edit it here.",
+ "lessons": [
+  {
+   "id": "david",
+   "name": "Một ngày của David",
+   "en": "A day in David's life",
+   "mm": {
+    "title": "MỘT NGÀY CỦA DAVID  •  LUYỆN NÓI",
+    "who": "David",
+    "info": "28 tuổi\nNgười Úc",
+    "img": "img/thay/david.webp",
+    "foot": "Sơ cấp 1–2  •  Chọn chủ đề → hoạt động → từ khóa → câu mẫu",
+    "start": "Chọn một chủ đề để mở các nhánh nhỏ.",
+    "steps": "Quan sát  →  Nhớ từ khóa  →  Tự đặt câu  →  Xem câu mẫu",
+    "topicHint": "Chọn một hoạt động bất kỳ.",
+    "note": "Học viên tự nói trước khi xem câu mẫu.",
+    "actHint": "Nhấp lại vào hoạt động để hiện câu mẫu.",
+    "topics": [
+     {
+      "t": "Thông tin cá nhân",
+      "items": [
+       {
+        "a": "Tên",
+        "k": "David",
+        "s": "Tôi tên là David."
+       },
+       {
+        "a": "Tuổi",
+        "k": "28 tuổi",
+        "s": "Tôi 28 tuổi."
+       },
+       {
+        "a": "Quốc tịch",
+        "k": "Úc",
+        "s": "Tôi là người Úc."
+       },
+       {
+        "a": "Nghề nghiệp",
+        "k": "nhân viên",
+        "s": "Tôi là nhân viên."
+       },
+       {
+        "a": "Nơi làm việc",
+        "k": "Thành phố Hồ Chí Minh",
+        "s": "Hiện nay, tôi đang làm việc ở Thành phố Hồ Chí Minh."
+       },
+       {
+        "a": "Công ty",
+        "k": "Công ty Du lịch Sài Gòn",
+        "s": "Tôi làm việc ở Công ty Du lịch Sài Gòn."
+       },
+       {
+        "a": "Học tiếng Việt",
+        "k": "hiện nay – có",
+        "s": "Có. Hiện nay, tôi đang học tiếng Việt."
+       },
+       {
+        "a": "Trường học",
+        "k": "Đại học Khoa học Xã hội và Nhân văn",
+        "s": "Tôi đang học tiếng Việt ở Trường Đại học Khoa học Xã hội và Nhân văn."
+       }
+      ]
+     },
+     {
+      "t": "Học tiếng Việt",
+      "items": [
+       {
+        "a": "Số ngày",
+        "k": "năm ngày một tuần",
+        "s": "Tôi học tiếng Việt năm ngày một tuần."
+       },
+       {
+        "a": "Ngày học",
+        "k": "thứ Hai – thứ Sáu",
+        "s": "Tôi học từ thứ Hai đến thứ Sáu."
+       },
+       {
+        "a": "Giờ học",
+        "k": "8 giờ sáng – 11 giờ 50 phút trưa",
+        "s": "Mỗi ngày, tôi học từ 8 giờ sáng đến 11 giờ 50 phút trưa."
+       },
+       {
+        "a": "Sĩ số",
+        "k": "12 học viên",
+        "s": "Lớp của tôi có 12 học viên."
+       },
+       {
+        "a": "Quốc tịch",
+        "k": "Úc, Mỹ, Nhật, Hàn Quốc và Pháp",
+        "s": "Các học viên là người Úc, Mỹ, Nhật, Hàn Quốc và Pháp."
+       },
+       {
+        "a": "Lớp học",
+        "k": "rất vui",
+        "s": "Lớp học rất vui."
+       },
+       {
+        "a": "Giáo viên",
+        "k": "rất nhiệt tình",
+        "s": "Giáo viên rất nhiệt tình."
+       },
+       {
+        "a": "Bạn học",
+        "k": "rất thân thiện",
+        "s": "Các bạn học rất thân thiện."
+       },
+       {
+        "a": "Mục đích",
+        "k": "giao tiếp – làm việc tốt hơn",
+        "s": "Tôi học tiếng Việt để giao tiếp với người Việt Nam và làm việc tốt hơn."
+       },
+       {
+        "a": "Thời gian học",
+        "k": "một năm",
+        "s": "Tôi sẽ học tiếng Việt trong một năm."
+       }
+      ]
+     },
+     {
+      "t": "Nơi ở và đi lại",
+      "items": [
+       {
+        "a": "Thành phố",
+        "k": "Thành phố Hồ Chí Minh",
+        "s": "Hiện nay, tôi đang sống ở Thành phố Hồ Chí Minh."
+       },
+       {
+        "a": "Quận",
+        "k": "Quận 3",
+        "s": "Tôi đang sống ở Quận 3."
+       },
+       {
+        "a": "Nơi ở",
+        "k": "căn hộ",
+        "s": "Tôi đang sống ở một căn hộ."
+       },
+       {
+        "a": "Phương tiện",
+        "k": "xe máy",
+        "s": "Tôi thường đi đến trường bằng xe máy."
+       },
+       {
+        "a": "Sau giờ học",
+        "k": "về nhà nghỉ ngơi – đi làm",
+        "s": "Sau khi học tiếng Việt, tôi thường về nhà nghỉ ngơi hoặc đi làm ở công ty."
+       }
+      ]
+     },
+     {
+      "t": "Công việc",
+      "items": [
+       {
+        "a": "Công ty",
+        "k": "Công ty Du lịch Sài Gòn",
+        "s": "Tôi làm việc ở Công ty Du lịch Sài Gòn."
+       },
+       {
+        "a": "Giờ làm việc",
+        "k": "1 giờ rưỡi – 5 giờ rưỡi chiều",
+        "s": "Buổi chiều, tôi làm việc từ 1 giờ rưỡi đến 5 giờ rưỡi."
+       },
+       {
+        "a": "Số ngày",
+        "k": "năm ngày một tuần",
+        "s": "Tôi làm việc năm ngày một tuần."
+       }
+      ]
+     },
+     {
+      "t": "Buổi sáng",
+      "items": [
+       {
+        "a": "Thức dậy",
+        "k": "6 giờ sáng",
+        "s": "Buổi sáng, tôi thường thức dậy lúc 6 giờ sáng."
+       },
+       {
+        "a": "Tập thể dục",
+        "k": "sau khi thức dậy",
+        "s": "Sau khi thức dậy, tôi tập thể dục."
+       },
+       {
+        "a": "Đánh răng",
+        "k": "sau khi thức dậy",
+        "s": "Sau khi thức dậy, tôi đánh răng."
+       },
+       {
+        "a": "Rửa mặt",
+        "k": "sau đó",
+        "s": "Sau đó, tôi rửa mặt."
+       },
+       {
+        "a": "Ăn sáng",
+        "k": "6 giờ 30 – phở, bánh mì hoặc xôi",
+        "s": "Tôi thường ăn sáng lúc 6 giờ 30. Tôi thường ăn phở, bánh mì hoặc xôi."
+       },
+       {
+        "a": "Uống cà phê",
+        "k": "sau khi ăn sáng – một ly cà phê sữa đá",
+        "s": "Sau khi ăn sáng, tôi uống một ly cà phê sữa đá."
+       },
+       {
+        "a": "Tắm",
+        "k": "sau đó",
+        "s": "Sau đó, tôi đi tắm."
+       },
+       {
+        "a": "Chuẩn bị",
+        "k": "đến trường – học tiếng Việt",
+        "s": "Tôi chuẩn bị đến trường để học tiếng Việt."
+       },
+       {
+        "a": "Đi đến trường",
+        "k": "xe máy",
+        "s": "Tôi thường đi đến trường bằng xe máy."
+       },
+       {
+        "a": "Học tiếng Việt",
+        "k": "8 giờ – 11 giờ 30",
+        "s": "Tôi học tiếng Việt từ 8 giờ sáng đến 11 giờ 30 phút trưa."
+       }
+      ]
+     },
+     {
+      "t": "Buổi trưa",
+      "items": [
+       {
+        "a": "Giờ ăn trưa",
+        "k": "12 giờ",
+        "s": "Tôi thường ăn trưa lúc 12 giờ."
+       },
+       {
+        "a": "Nơi ăn",
+        "k": "quán cơm gần trường",
+        "s": "Tôi thường ăn trưa ở một quán cơm gần trường."
+       },
+       {
+        "a": "Món ăn",
+        "k": "cơm – thịt – cá – rau",
+        "s": "Tôi thường ăn cơm với thịt, cá và rau."
+       },
+       {
+        "a": "Hương vị",
+        "k": "rất ngon",
+        "s": "Món ăn ở đó rất ngon."
+       },
+       {
+        "a": "Giá cả",
+        "k": "khá rẻ",
+        "s": "Giá cả ở đó cũng khá rẻ."
+       }
+      ]
+     },
+     {
+      "t": "Buổi chiều",
+      "items": [
+       {
+        "a": "Quán cà phê",
+        "k": "để học tiếng Việt",
+        "s": "Buổi chiều, tôi thường đến quán cà phê để học tiếng Việt."
+       },
+       {
+        "a": "Bạn bè",
+        "k": "một người bạn Việt Nam",
+        "s": "Tôi thường đến quán cà phê với một người bạn Việt Nam."
+       },
+       {
+        "a": "Đồ uống",
+        "k": "cà phê sữa đá – nước cam",
+        "s": "Tôi thường uống cà phê sữa đá hoặc nước cam."
+       }
+      ]
+     },
+     {
+      "t": "Buổi tối",
+      "items": [
+       {
+        "a": "Ăn tối",
+        "k": "ở nhà",
+        "s": "Buổi tối, tôi thường ăn cơm ở nhà."
+       },
+       {
+        "a": "Món ăn",
+        "k": "thịt – cá – rau",
+        "s": "Tôi thường ăn cơm với thịt, cá và rau."
+       },
+       {
+        "a": "Sau bữa tối",
+        "k": "làm bài tập – nghe nhạc – xem phim",
+        "s": "Sau bữa tối, tôi thường làm bài tập tiếng Việt, nghe nhạc hoặc xem phim."
+       },
+       {
+        "a": "Đi ngủ",
+        "k": "11 giờ đêm",
+        "s": "Tôi thường đi ngủ lúc 11 giờ đêm."
+       }
+      ]
+     }
+    ]
+   },
+   "px": {
+    "flow": "ENGLISH → TIẾNG VIỆT → TRẢ LỜI",
+    "foot": "Nhấp 1: câu hỏi tiếng Việt  •  Nhấp 2: câu trả lời",
+    "parts": [
+     {
+      "t": "PHẦN 2. VIỆC HỌC TIẾNG VIỆT",
+      "en": "Learning Vietnamese",
+      "img": "img/thay/p2.webp",
+      "q": [
+       {
+        "en": "How many days a week do you study Vietnamese?",
+        "vi": "Một tuần bạn học tiếng Việt mấy ngày?",
+        "a": "Tôi học tiếng Việt năm ngày một tuần."
+       },
+       {
+        "en": "Which days of the week do you study Vietnamese, from which day to which day?",
+        "vi": "Bạn học tiếng Việt từ thứ mấy đến thứ mấy?",
+        "a": "Tôi học từ thứ Hai đến thứ Sáu."
+       },
+       {
+        "en": "What time do you study Vietnamese from and until each day?",
+        "vi": "Mỗi ngày bạn học tiếng Việt từ mấy giờ đến mấy giờ?",
+        "a": "Mỗi ngày, tôi học từ 8 giờ sáng đến 11 giờ 30 phút trưa."
+       },
+       {
+        "en": "How many students are in your Vietnamese class?",
+        "vi": "Lớp tiếng Việt của bạn có bao nhiêu học viên?",
+        "a": "Lớp của tôi có 12 học viên."
+       },
+       {
+        "en": "What countries are the students in your class from?",
+        "vi": "Các học viên trong lớp bạn là người nước nào?",
+        "a": "Các học viên là người Úc, Mỹ, Nhật, Hàn Quốc và Pháp."
+       },
+       {
+        "en": "What is your Vietnamese class like?",
+        "vi": "Lớp tiếng Việt của bạn thế nào?",
+        "a": "Lớp học rất vui."
+       },
+       {
+        "en": "What is your Vietnamese teacher like?",
+        "vi": "Giáo viên tiếng Việt của bạn thế nào?",
+        "a": "Giáo viên rất nhiệt tình."
+       },
+       {
+        "en": "What are your classmates like?",
+        "vi": "Các bạn học trong lớp bạn thế nào?",
+        "a": "Các bạn học rất thân thiện."
+       },
+       {
+        "en": "Why do you study Vietnamese?",
+        "vi": "Bạn học tiếng Việt để làm gì?",
+        "a": "Tôi học tiếng Việt để giao tiếp với người Việt Nam và làm việc tốt hơn."
+       },
+       {
+        "en": "How long will you study Vietnamese?",
+        "vi": "Bạn sẽ học tiếng Việt trong bao lâu?",
+        "a": "Tôi sẽ học tiếng Việt trong một năm."
+       }
+      ]
+     },
+     {
+      "t": "PHẦN 3. NƠI Ở VÀ ĐI LẠI",
+      "en": "Accommodation and Transportation",
+      "img": "img/thay/p3.webp",
+      "q": [
+       {
+        "en": "Where are you living now?",
+        "vi": "Hiện nay bạn đang sống ở đâu?",
+        "a": "Hiện nay, tôi đang sống ở Thành phố Hồ Chí Minh."
+       },
+       {
+        "en": "Which district of Ho Chi Minh City do you live in?",
+        "vi": "Bạn đang sống ở quận nào của Thành phố Hồ Chí Minh?",
+        "a": "Tôi đang sống ở Quận 3."
+       },
+       {
+        "en": "Do you live in a house or an apartment?",
+        "vi": "Bạn đang sống ở nhà hay căn hộ?",
+        "a": "Tôi đang sống ở một căn hộ."
+       },
+       {
+        "en": "How do you usually get to school?",
+        "vi": "Bạn thường đi đến trường bằng phương tiện gì?",
+        "a": "Tôi thường đi đến trường bằng xe máy."
+       },
+       {
+        "en": "What do you usually do after studying Vietnamese?",
+        "vi": "Sau khi học tiếng Việt, bạn thường làm gì?",
+        "a": "Sau khi học tiếng Việt, tôi thường về nhà nghỉ ngơi hoặc đi làm ở công ty."
+       }
+      ]
+     },
+     {
+      "t": "PHẦN 4. SINH HOẠT BUỔI SÁNG",
+      "en": "Morning Routine",
+      "img": "img/thay/p4.webp",
+      "q": [
+       {
+        "en": "What time do you usually wake up in the morning?",
+        "vi": "Buổi sáng bạn thường thức dậy lúc mấy giờ?",
+        "a": "Buổi sáng, tôi thường thức dậy lúc 6 giờ sáng."
+       },
+       {
+        "en": "What do you usually do after waking up?",
+        "vi": "Sau khi thức dậy, bạn thường làm gì?",
+        "a": "Sau khi thức dậy, tôi thường đánh răng, rửa mặt và ăn sáng."
+       },
+       {
+        "en": "What time do you usually have breakfast?",
+        "vi": "Bạn thường ăn sáng lúc mấy giờ?",
+        "a": "Tôi thường ăn sáng lúc 6 giờ 30."
+       },
+       {
+        "en": "What do you usually eat for breakfast?",
+        "vi": "Bạn thường ăn gì vào bữa sáng?",
+        "a": "Tôi thường ăn phở, bánh mì hoặc xôi."
+       },
+       {
+        "en": "What do you usually do after breakfast?",
+        "vi": "Ăn sáng xong, bạn thường làm gì?",
+        "a": "Ăn sáng xong, tôi thường đi đến trường."
+       }
+      ]
+     },
+     {
+      "t": "PHẦN 5. SINH HOẠT BUỔI TRƯA",
+      "en": "Lunchtime Routine",
+      "img": "img/thay/p5.webp",
+      "q": [
+       {
+        "en": "What time do you usually have lunch?",
+        "vi": "Buổi trưa bạn thường ăn trưa lúc mấy giờ?",
+        "a": "Tôi thường ăn trưa lúc 12 giờ."
+       },
+       {
+        "en": "Where do you usually have lunch?",
+        "vi": "Bạn thường ăn trưa ở đâu?",
+        "a": "Tôi thường ăn trưa ở một quán cơm gần trường."
+       },
+       {
+        "en": "What do you usually eat for lunch?",
+        "vi": "Bạn thường ăn gì vào bữa trưa?",
+        "a": "Tôi thường ăn cơm với thịt, cá và rau."
+       },
+       {
+        "en": "What is the food like there?",
+        "vi": "Món ăn ở đó thế nào?",
+        "a": "Món ăn ở đó rất ngon."
+       },
+       {
+        "en": "What are the prices like there?",
+        "vi": "Giá cả ở đó thế nào?",
+        "a": "Giá cả ở đó cũng khá rẻ."
+       }
+      ]
+     },
+     {
+      "t": "PHẦN 6. SINH HOẠT BUỔI CHIỀU",
+      "en": "Afternoon Routine",
+      "img": "img/thay/p6.webp",
+      "q": [
+       {
+        "en": "What do you usually do in the afternoon?",
+        "vi": "Buổi chiều bạn thường làm gì?",
+        "a": "Buổi chiều, tôi thường đến quán cà phê để học tiếng Việt."
+       },
+       {
+        "en": "Do you often go to a café?",
+        "vi": "Bạn có thường đến quán cà phê không?",
+        "a": "Có, tôi thường đến quán cà phê."
+       },
+       {
+        "en": "Who do you usually go to a café with?",
+        "vi": "Bạn thường đến quán cà phê với ai?",
+        "a": "Tôi thường đến quán cà phê với một người bạn Việt Nam."
+       },
+       {
+        "en": "Do you often study Vietnamese with Vietnamese friends?",
+        "vi": "Bạn có thường học tiếng Việt với bạn người Việt không?",
+        "a": "Có, tôi thường học tiếng Việt với bạn người Việt."
+       },
+       {
+        "en": "What do you usually drink at a café?",
+        "vi": "Bạn thường uống gì ở quán cà phê?",
+        "a": "Tôi thường uống cà phê sữa đá hoặc nước cam."
+       }
+      ]
+     },
+     {
+      "t": "PHẦN 7. SINH HOẠT BUỔI TỐI",
+      "en": "Evening Routine",
+      "img": "img/thay/p7.webp",
+      "q": [
+       {
+        "en": "Where do you usually have dinner?",
+        "vi": "Buổi tối bạn thường ăn tối ở đâu?",
+        "a": "Buổi tối, tôi thường ăn cơm ở nhà."
+       },
+       {
+        "en": "What do you usually eat for dinner?",
+        "vi": "Bạn thường ăn gì vào bữa tối?",
+        "a": "Tôi thường ăn cơm với thịt, cá và rau."
+       },
+       {
+        "en": "Do you often eat at restaurants with friends?",
+        "vi": "Bạn có thường đi ăn ở nhà hàng với bạn bè không?",
+        "a": "Thỉnh thoảng, tôi đi ăn ở nhà hàng với bạn bè."
+       },
+       {
+        "en": "Do you often cook at home?",
+        "vi": "Bạn có thường nấu ăn ở nhà không?",
+        "a": "Không, tôi không thường nấu ăn ở nhà."
+       },
+       {
+        "en": "Why don't you often cook?",
+        "vi": "Tại sao bạn không thường nấu ăn?",
+        "a": "Vì tôi khá bận."
+       },
+       {
+        "en": "What do you usually do after dinner?",
+        "vi": "Sau bữa tối, bạn thường làm gì?",
+        "a": "Sau bữa tối, tôi thường làm bài tập tiếng Việt, nghe nhạc hoặc xem phim."
+       },
+       {
+        "en": "What time do you usually go to bed?",
+        "vi": "Bạn thường đi ngủ lúc mấy giờ?",
+        "a": "Tôi thường đi ngủ lúc 11 giờ đêm."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

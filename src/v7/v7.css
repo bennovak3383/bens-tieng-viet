@@ -1171,3 +1171,28 @@ h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
 .z103sel .z103s{width:100%}
 .z103tip{margin:0;font-size:12.5px;line-height:1.35;color:#C9D4E6}
 .z61story .z61sent{-webkit-user-select:text;user-select:text}
+
+/* ===== 108: Bài của thầy ===== */
+.z108les{display:flex;flex-direction:column;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.z108nm{display:flex;gap:10px;align-items:center}.z108nm b{display:block;font-size:17px}
+.z108av{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.z108btns{display:flex;flex-wrap:wrap;gap:8px}.z108btns .btn{width:auto;flex:1 1 160px}
+.z108title{font-weight:700;text-align:center;font-size:18px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid var(--line)}
+.z108who{display:flex;gap:12px;align-items:center}.z108who img{width:64px;height:64px;border-radius:12px;object-fit:cover}.z108who b{font-size:18px}
+.z108grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.z108t,.z108a{font:inherit;font-weight:700;font-size:14.5px;padding:11px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.z108t.on{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-color:var(--accent)}
+.z108a{background:color-mix(in srgb,#5FA35A 10%,var(--surface))}.z108a.on{background:color-mix(in srgb,#5FA35A 32%,var(--surface));border-color:#5FA35A}
+.panel.z108hint{font-weight:700;text-align:center}.panel.z108steps{text-align:center}
+.panel.z108kw{flex-direction:row!important;align-items:baseline;justify-content:center;gap:6px;font-weight:700;background:color-mix(in srgb,#F2C94C 22%,var(--surface))}
+.panel.z108sen{text-align:center;background:color-mix(in srgb,#F2A27A 16%,var(--surface))}
+.z108tools{flex-wrap:wrap;gap:8px}.z108tools .btn{width:auto;margin-left:auto}
+.z108foot{text-align:center}
+.z108part{display:flex;gap:12px;align-items:center}.z108part img{width:120px;height:54px;object-fit:cover;border-radius:8px;flex:none}.z108part b{display:block}
+@media (min-width:700px){.z108grid{grid-template-columns:repeat(4,1fr)}.z108grid.a{grid-template-columns:repeat(5,1fr)}.z108part img{width:200px;height:88px}}
+.z108{margin:0}
+@media (min-width:1180px){
+  #z-hub{grid-template-areas:"hero rooms" "day rooms" "day tip" "day more" "thay more" "foot foot"}
+  #z-hub>.z108{grid-area:thay}
+}
+.fcard.z108en{min-height:150px}

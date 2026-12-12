@@ -1008,6 +1008,19 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 108 (12 Dec 2026): Bài của thầy · the teacher's own lessons. Ben's teacher builds lessons in ChatGPT + PowerPoint (a mind map deck and an English-to-Vietnamese reflex deck).
+They now live in data/thay.json and show as a "Bài của thầy" card on Home, right under today's lesson (left column on a laptop).
+- HIS WORDING IS KEPT EXACTLY: titles, hint lines, button labels ("Ẩn thông tin", "Thu gọn nhánh"), keywords, sentences, questions, answers. Do not edit them in data/thay.json.
+  Known oddities in his own deck, left as they are: "Giờ học" says 11 giờ 50 in the mind map but 11 giờ 30 elsewhere; the reflex deck starts at Phần 2.
+- Mind map (z108MM): his topics -> activities -> "Từ khóa" -> say your own sentence (mic, not judged: he answers about his own life) -> his sample sentence, played. "Tiếp · next" walks through every activity.
+- Reflex drill (z108PXStart / z108PX): pick all or one part, shuffle switch (S.set.th108sh). English -> say the question (judged against his question with zJudge) -> answer it (heard, not judged) -> his answer.
+  "Not yet" saves the miss (S.set.th108.miss) and brings it back once in the same round; "Ôn câu sai" redoes the misses later. Got it on a first try clears the miss.
+- His source: the Google Sheet "Luyện nói – Bài học" in Ben's Drive (folder "Luyện nói – Một ngày của David"). One tab per lesson part (Mindmap / Phản xạ); same "Tên bài" = one lesson.
+  TO ADD OR UPDATE A LESSON: read his Sheet tabs, then write data/thay.json in the same shape (lessons[]: id, name, en, mm{title,who,info,img,foot,start,steps,topicHint,note,actHint,topics[{t,items[{a,k,s}]}]}, px{flow,foot,parts[{t,en,img,q[{en,vi,a}]}]}).
+  Pictures go in img/thay/ (webp, new file name for a changed picture). Then run make_lines.py and make_sent.py (his lines are part "th_<id>" on the recording page).
+- Code: block 108 at the end of v7.js; CSS block 108 at the end of v7.css. Test: src/tests/t108.py (1440 and 390 px).
+- NOT tested: a real phone, or the microphone with real speech.
+
 VERSION 107 (2026-11-25; 104 to 106 were previews): two ways everywhere, stories too. A highlight that starts or ends inside a word takes the whole word, and the story's own word card makes way for it. Closing or opening a screen clears the highlight and its card. Dialogue lines and reading sentences, where you tap the whole line for its English: once a line is open, tapping a word in it opens the word card (Z103L in block 103b). 1) Tap one word: the word card, as in 103 (word, meaning, hear it, save it, and the whole sentence with its English). In stories the story's own card does the same. 2) Press and drag across a sentence or a few words to highlight them: a card shows what you highlighted, what it means as a whole, a play button and Save. If those exact words have no English, it shows the sentence they are part of with its English, and only as a last resort word by word. The click at the end of a drag no longer opens a word card. A short tip under the word card (first 4 times) points to the second way. Off in hide-text mode.
 - Code: block 103b at the end of v7.js (z103bSel, z103bMean, z103bShow; listens to selectionchange). CSS: .z103sel, .z103tip. Story sentences allow selection (.z61story .z61sent). Test: src/tests/t103.py.
 

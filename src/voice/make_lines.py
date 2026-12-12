@@ -32,6 +32,13 @@ add('z0','Người mới bắt đầu','Beginner path',rows)
 add('b1','12 mẫu câu','12 sentence patterns',[(c['xv'],c['xe']) for c in by('pat') if c.get('xv')])
 for st in json.load(open(repo+'/data/situations.json'))['s']:
     add('t_'+st['id'][:6],'Tình huống: '+st['vi'],'Situation: '+st['en'],[(t[1],t[2]) for t in st['turns']])
+# 108: the teacher's own lessons (data/thay.json): his reflex questions and answers, then his mind-map sentences
+try:
+    for Ls in json.load(open(repo+'/data/thay.json'))['lessons']:
+        rows=[(q['vi'],q['en']) for pt in Ls.get('px',{}).get('parts',[]) for q in pt['q']]+[(q['a'],'') for pt in Ls.get('px',{}).get('parts',[]) for q in pt['q']]
+        rows+=[(it['s'],'') for t in Ls.get('mm',{}).get('topics',[]) for it in t['items']]
+        add('th_'+Ls['id'][:8],'Bài của thầy: '+Ls['name'],"Teacher's lesson: "+Ls.get('en',Ls['name']),rows)
+except FileNotFoundError: pass
 L=[('c1','Ăn uống, nơi chốn, đi lại','Food, places, getting around',['food','place','move']),('c2','Động từ, tính từ','Doing and describing words',['verb','adj']),('c3','Nhà, đồ dùng, gia đình, thời gian','Home, things, family, time',['home','wear','ppl','time']),('c4','Tiền, cơ thể, nghề, màu, con vật','Money, body, jobs, colours, animals',['money','body','job','color','animal'])]
 for pid,vt,et,cs in L:
     rows=[]
