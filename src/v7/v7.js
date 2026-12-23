@@ -3254,7 +3254,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=112;
+var Z99V=113;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3608,3 +3608,13 @@ var z74Items112=z74Items; z74Items=function(){ var G=z74Items112(); try{ G[1][1]
 /* the direct link #opposites (waits for the first-time set-up to finish) */
 function z112Hash(){ if(location.hash!=='#opposites') return; try{ history.replaceState(null,'','#prac') }catch(e){} go('prac'); var n=0; (function w(){ if(S.set.ob7&&$('#sheet').hidden) return z112Start(); if(++n<200) setTimeout(w,900) })() }
 try{ window.addEventListener('hashchange',z112Hash); setTimeout(z112Hash,900) }catch(e){}
+
+/* ===== 113: a copy of your progress as a file (Progress tab, under the online code). Reads only: it never changes or uploads anything ===== */
+function z113Name(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n }; return 'tieng-viet-progress-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json' }
+function z113Data(){ return JSON.stringify({app:'bens-tieng-viet',v:Z99V,savedAt:new Date().toISOString(),state:S}) }
+function z113Save(msg){ var name=z113Name(), txt=z113Data(), done=function(){ S.set.copy113=Date.now(); save(); msg.textContent='Copy made: '+name };
+  try{ var f=new File([txt],name,{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)) return navigator.share({files:[f],title:name}).then(done,function(e){ msg.textContent=e&&e.name==='AbortError'?'Not saved. Nothing changed.':'Could not open the share sheet. Try again on a computer.' }) }catch(e){}
+  try{ var u=URL.createObjectURL(new Blob([txt],{type:'application/json'})), a=h('a',{href:u,download:name}); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u) },4000); done() }catch(e){ msg.textContent='This browser could not make the file.' } }
+function z113Panel(){ var t=S.set.copy113, msg=h('p',{class:'small muted',text:t?'Last copy: '+new Date(t).toLocaleDateString():'No copy made on this device yet.'});
+  return h('div',{class:'panel',id:'z113'},[h('span',{class:'lbl',text:'Keep a copy'}),h('p',{class:'small muted',text:'Makes one small file with all your progress. Save it to Google Drive or Files once a month. It has no recordings and not your sign-in code.'}),h('button',{class:'btn wide',text:'Save a copy of my progress',onclick:function(){ z113Save(msg) }}),msg]) }
+var z8RenderProg113=z8RenderProg; z8RenderProg=function(){ z8RenderProg113(); try{ var el=$('#z-prog'); if(!el||$('#z113')) return; el.insertBefore(z113Panel(),$('#z31fresh')||null) }catch(e){} };

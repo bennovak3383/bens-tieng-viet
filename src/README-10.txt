@@ -1008,6 +1008,10 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 113 (23 Dec 2026): "Save a copy of my progress" on the Progress tab, above Start over. One JSON file {app,v,savedAt,state}; state is S as saved online. Phones open the share sheet, computers download.
+- It only reads. There is no button to put a copy back yet: that would overwrite newer work, so do it by hand if ever needed (state goes back as localStorage[LS], or PUT /api/state with the owner's code).
+- Code: block 113 at the end of v7.js. TESTED: node src/tests/t113.mjs, and the panel seen on the branch preview at phone size. NOT tested: a real iPhone share sheet.
+
 VERSION 112 (23 Dec 2026, live): Từ trái nghĩa · opposites and questions. 45 pairs (data/opposites.json), Saigon words with the Northern word as a note.
 Five steps a pair: see both words -> say the opposite -> tap the words to build the sentence -> answer a question -> hear an answer and ask the question. Also "Hỏi đáp" (10 questions only), all pairs, and the 7 question patterns.
 - Opened from Find anything (extra practice), the Practice page, or the link #opposites. Home is not changed.
