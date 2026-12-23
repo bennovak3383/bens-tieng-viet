@@ -134,6 +134,11 @@ try:
         add('sc_sg','Sài Gòn ngoài đời','Saigon in real life',[r for b in SG['boards'] for it in b['items'] for r in ((it[0],it[1]),(it[3],it[4])) if r[0]])
     except Exception as e: print('saigon lines skipped:',e)
 except FileNotFoundError: pass
+# 112: opposites and questions (added after everything else, so no older line changes its id)
+try:
+    OP=json.load(open(repo+'/data/opposites.json'))
+    add('op','Từ trái nghĩa','Opposites and questions',[r for x in OP['pairs'] for r in [(x['a'],x['aEn']),(x['b'],x['bEn']),(x['sa'],x['saEn']),(x['sb'],x['sbEn'])]+[y for q in x['q'] for y in ((q['q'],q['qEn']),(q['a'],q['aEn']))]])
+except FileNotFoundError: pass
 ks=[p for p in parts if p['id'][0]=='k' and p['id'][1:].isdigit()]; gs={p['id']:p for p in parts if p['id'][0]=='g' and p['id'][1:].isdigit()}
 try: GAT=[(g['id'],g['at']) for g in json.load(open(repo+'/data/core.json')).get('st',[])]
 except FileNotFoundError: GAT=[]

@@ -1008,6 +1008,14 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 112 (23 Dec 2026, branch opposites-questions, NOT live): Từ trái nghĩa · opposites and questions. 45 pairs (data/opposites.json), Saigon words with the Northern word as a note.
+Five steps a pair: see both words -> say the opposite -> tap the words to build the sentence -> answer a question -> hear an answer and ask the question. Also "Hỏi đáp" (10 questions only), all pairs, and the 7 question patterns.
+- Opened from Find anything (extra practice), the Practice page, or the link #opposites. Home is not changed.
+- Reuses: S.srs + gradeCard (ids "opp:<id>"), the English switch of the teacher's lessons (S.set.th108en), the tap-a-word card, zSay (no new recordings: whole clip if there is one, else word clips, else the device's Vietnamese voice).
+- The Vietnamese was written for the app, not by the teacher. To change it: edit data/opposites.json, then run make_sent.py, make_lines.py and offline_list.py.
+- make_lines.py now adds the 323 new lines as the last recording part ("op"). offline.json was out of date (it lacked thay.json and sent.json); rebuilding it put them in.
+- Code: block 112 at the end of v7.js and v7.css. TESTED: node src/tests/t112.mjs (data, and the drill clicked through on a stand-in page). NOT tested: a real browser or phone, the microphone.
+
 VERSION 111 (12 Dec 2026): Bài của thầy, Ben's asks. (1) Two ways in the reflex drill: English → Việt (as before) or Việt → English (S.set.th108dir='ve': you hear his Vietnamese question and say it in English, then his answer, and say that in English; the mic listens in English, SPEECH.lang='en-US', reset after). (2) "English: on/off" (S.set.th108en) puts English under his answers (reflex) and his sentences (mind map). The switches sit at the top of the drill and on its start screen.
 - The English under his answers and sentences (aEn, sEn in data/thay.json, and the same lines at the end of src/sent/extra.tsv) was written for the app; his Vietnamese is unchanged.
 - Tapping a word in his lessons now opens the word card (meaning, hear it, save it, whole sentence with English). His Vietnamese is drawn with zVi(...,false): tap-to-play words (colorize tap) stop the click, so the word card never opened. The English→Việt card still moves on when tapped; the Việt→English card does not (its words are tappable).

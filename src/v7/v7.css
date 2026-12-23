@@ -1201,3 +1201,14 @@ h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
 @media (max-width:620px){.fcard.z108en{min-height:96px;padding:16px}.z108part img{width:96px;height:44px}}
 .fcard.z108tap{cursor:pointer}.z108mic{align-self:center}
 .z108sw{flex-wrap:wrap;gap:6px}.z108en2{margin:4px 0 0;text-align:center;color:var(--muted,#5b6478);font-size:15px}
+/* ===== 112: opposites and questions ===== */
+.z112two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel.z112side{align-items:center;text-align:center;gap:14px;padding:16px 10px}
+.z112ln{width:100%;text-align:center}.z112ln .z108en2{margin-top:2px}.z112side .row{flex-direction:column;gap:6px;align-items:center}
+.z112pat{display:flex;flex-direction:column;gap:2px;align-items:center}.z112pat b{font-size:18px;color:var(--accent)}
+.z112out{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;width:100%;border-bottom:2px dashed var(--line);padding-bottom:6px;font-size:21px;font-weight:700}
+.z112bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.z112w{font:inherit;font-size:19px;font-weight:700;min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.z112w:disabled{opacity:.25}.z112w.bad{border-color:#E2434B;background:#FDE7E8;color:#8E1F27}
+.z112row{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.z112row:first-child{border-top:0}
+.z112ex{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+@media (max-width:620px){.z112two{grid-template-columns:1fr}.z112side .row{flex-direction:row}}

@@ -3254,7 +3254,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=111;
+var Z99V=112;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3516,3 +3516,95 @@ function z108PX(L,items,label){ var body=zOpen(), tok=Z.tok, P=L.px, q=items.sli
   show() }
 /* the Home card's "to redo" count stays current after a drill is closed */
 try{ var closeSheet108=closeSheet; closeSheet=function(){ try{ SPEECH.lang='' }catch(e){} var r=closeSheet108.apply(this,arguments); try{ if($('#z108')) z108Put() }catch(e){} return r } }catch(e){}
+
+/* ===== 112: Từ trái nghĩa · opposites and questions (data/opposites.json, 45 pairs). Five steps for each pair: see both words → say the
+   opposite → build the sentence → answer a question → hear an answer and ask the question. "Hỏi đáp" is questions only.
+   Review dates use the app's own cards (S.srs, ids "opp:<id>", gradeCard). The English switch is the one in the teacher's lessons (S.set.th108en).
+   Opened from Find anything, the Practice page, or the link #opposites. Home is unchanged. ===== */
+var Z112={d:null}, Z112N=5;
+function z112Load(cb){ if(Z112.d) return cb(Z112.d); fetch('data/opposites.json').then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ Z112.d=j; cb(j) }).catch(function(){ cb(null) }) }
+function z112Id(p){ return 'opp:'+p.id }
+function z112Pat(k){ return Z112.d.patterns.filter(function(x){ return x[0]===k })[0] }
+/* due pairs first, then new ones in list order, then the ones due soonest */
+function z112Pick(ps,n){ function due(p){ return S.srs[z112Id(p)].due }
+  var seen=ps.filter(function(p){ return S.srs[z112Id(p)] }).sort(function(a,b){ return due(a)-due(b) }), now=seen.filter(function(p){ return isDue(z112Id(p)) });
+  return now.concat(ps.filter(function(p){ return !S.srs[z112Id(p)] }),seen.filter(function(p){ return now.indexOf(p)<0 })).slice(0,n) }
+/* the steps for one pair; which word, sentence and questions come up changes with each review */
+function z112Steps(p){ var st=S.srs[z112Id(p)], r=st?st.reps+st.lapses:0, n=p.q.length;
+  return [{k:'see',p:p},{k:'opp',p:p,flip:r%2},{k:'bld',p:p,flip:(r+1)%2},{k:'ans',p:p,q:p.q[r%n]},{k:'ask',p:p,q:p.q[(r+1)%n],last:1}] }
+function z112Words(t){ return tokens(t).filter(isWord).map(function(w,i){ return i||/^(Sài|Grab)$/.test(w)?w:w.charAt(0).toLowerCase()+w.slice(1) }) }
+function z112EnSw(redraw){ var en=!!S.set.th108en; return h('button',{class:'chip','aria-pressed':String(en),text:en?'English: on':'English: off',onclick:function(){ S.set.th108en=!en; save(); redraw() }}) }
+function z112Line(t,en,size,force){ return h('div',{class:'z112ln'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(t,size||22,false),zPlay(t)]),en&&(force||S.set.th108en)?h('p',{class:'z108en2',text:en}):null]) }
+
+function z112Start(){ var body=zOpen(), tok=Z.tok; body.appendChild(zTop('Từ trái nghĩa · opposites and questions',null,null)); body.appendChild(h('p',{class:'muted',text:'Loading…'}));
+  z112Load(function(D){ if(tok!==Z.tok||$('#sheet').hidden) return; if(!D){ zSwap(body,[h('p',{class:'muted',text:'The word list did not load. Check the internet and open this again.'}),h('button',{class:'btn wide',text:'Try again',onclick:z112Start})]); return }
+    var ps=D.pairs, seen=ps.filter(function(p){ return S.srs[z112Id(p)] }), due=ps.filter(function(p){ return isDue(z112Id(p)) }).length;
+    var g=h('div',{class:'z18grid'}); D.groups.forEach(function(G){ var it=ps.filter(function(p){ return p.g===G[0] }), n=it.filter(function(p){ return S.srs[z112Id(p)] }).length;
+      g.appendChild(h('button',{class:'z18tile'+(n===it.length?' done':''),onclick:function(){ z112Pairs(it) }},[h('b',{text:G[1]}),h('span',{class:'small muted',text:G[2]+' · '+n+' / '+it.length})])) });
+    zSwap(body,[h('h1',{text:'Từ trái nghĩa'}),h('p',{class:'muted',text:'Learn two opposite words together, put them in a sentence, then answer and ask questions with them.'}),
+      h('div',{class:'row z108sw'},[z112EnSw(z112Start)]),
+      h('button',{class:'btn primary wide',text:'Bắt đầu · start '+Z112N+' pairs',onclick:function(){ z112Pairs(ps) }}),
+      h('button',{class:'btn wide',text:'Hỏi đáp · 10 questions only',onclick:z112QA}),
+      h('p',{class:'small muted',text:seen.length+' of '+ps.length+' pairs started'+(due?' · '+due+' to review':'')}),
+      h('span',{class:'lbl',text:'Or pick a group'}),g,
+      h('button',{class:'btn wide',text:'Xem hết · see all the pairs',onclick:z112List}),
+      h('button',{class:'btn wide',text:'Mẫu câu hỏi · the question patterns',onclick:z112Pats})]) }) }
+function z112List(){ var body=zOpen(), D=Z112.d; body.appendChild(zTop('Từ trái nghĩa · all pairs',null,['Back',z112Start]));
+  D.groups.forEach(function(G){ body.appendChild(h('span',{class:'lbl',text:G[1]+' · '+G[2]})); var box=h('div',{class:'panel z112all'});
+    D.pairs.filter(function(p){ return p.g===G[0] }).forEach(function(p){ box.appendChild(h('div',{class:'z112row'},[h('div',{},[zVi(p.a,19,false),h('span',{class:'small muted',text:p.aEn})]),zPlay(p.a),h('div',{},[zVi(p.b,19,false),h('span',{class:'small muted',text:p.bEn})]),zPlay(p.b)])) }); body.appendChild(box) }) }
+function z112Pats(){ var body=zOpen(), D=Z112.d; body.appendChild(zTop('Mẫu câu hỏi · question patterns',null,['Back',z112Start]));
+  D.patterns.forEach(function(P){ var ex=[]; D.pairs.forEach(function(p){ p.q.forEach(function(q){ if(q.p===P[0]) ex.push(q) }) });
+    body.appendChild(h('div',{class:'panel'},[h('h2',{text:P[1]}),h('p',{class:'small muted',text:P[2]})].concat(ex.slice(0,2).map(function(q){ return h('div',{class:'z112ex'},[z112Line(q.q,q.qEn,19,true),z112Line(q.a,q.aEn,17,true)]) })))) }) }
+
+function z112Pairs(ps){ var L=z112Pick(ps,Z112N), q=[]; L.forEach(function(p){ q=q.concat(z112Steps(p)) }); z112Run(q,'Từ trái nghĩa',function(){ z112Pairs(ps) },L.length) }
+function z112QA(){ var ps=Z112.d.pairs, st=ps.filter(function(p){ return S.srs[z112Id(p)] }), all=[]; (st.length>=5?st:ps).forEach(function(p){ p.q.forEach(function(x){ all.push({p:p,q:x}) }) });
+  z112Run(z7Shuffle(all).slice(0,10).map(function(x,i){ return {k:i%2?'ask':'ans',p:x.p,q:x.q} }),'Hỏi đáp',z112QA,0) }
+function z112Run(q,label,again,nPairs){ var body=zOpen(), tok=Z.tok, i=0, got=0, asked=0, miss={}, mic=null;
+  function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
+  function kill(){ if(mic){ try{ mic.z56.kill() }catch(e){} mic.remove(); mic=null } }
+  function say(t){ setTimeout(function(){ if(alive()) zSay(t) },200) }
+  function next(ok){ var x=q[i]; kill(); if(x.k!=='see'){ asked++; if(ok) got++; else miss[x.p.id]=(miss[x.p.id]||0)+1 }
+    if(x.last) gradeCard(z112Id(x.p),miss[x.p.id]>1?0:miss[x.p.id]?1:2); i++; show() }
+  function end(){ zDay('op'); tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Round done'}),h('div',{class:'score',text:got+' / '+asked}),
+      h('p',{class:'muted',text:nPairs?nPairs+' pairs practised. The ones you missed come back sooner.':'questions you had.'}),h('button',{class:'btn primary wide',text:'Tiếp · another round',onclick:again}),h('button',{class:'btn wide',text:'Done',onclick:z112Start})])]) }
+  function act(kids){ return h('div',{class:'row z12two z108act'},kids) }
+  function grade(){ return act([h('button',{class:'btn',text:'Not yet',onclick:function(){ next(false) }}),h('button',{class:'btn primary',text:'Got it',onclick:function(){ next(true) }})]) }
+  /* say it out loud, then look. target = what the microphone checks against (null: it only writes down what it heard) */
+  function speak(o){ var out=h('div',{class:'stack'}), heard=h('p',{class:'heard'}), btn=h('button',{class:'btn wide',text:zMic()?o.show:'I said it · '+o.show.charAt(0).toLowerCase()+o.show.slice(1),onclick:function(){ reveal(null) }});
+    function reveal(res){ if(!alive()||!btn.parentNode) return; kill(); heard.textContent='';
+      if(res&&o.target){ try{ out.appendChild(zHeardView(o.target,res,zJudge(o.target,res,{},false))) }catch(e){} } else if(res) out.appendChild(h('p',{class:'small muted',text:'You said: '+((res.alts&&res.alts[0])||res.text||'(nothing heard)')}));
+      o.answer.forEach(function(k){ if(k) out.appendChild(k) }); btn.remove(); out.appendChild(grade()); say(o.say); z108See(out.lastChild.previousSibling||out) }
+    mic=z108Mic({label:o.mic,again:'↻ Say it again',start:function(){ heard.textContent='Listening… say it in Vietnamese, then tap to stop' },interim:function(t){ heard.textContent=t },done:reveal});
+    var micSw=zMic()?null:h('button',{class:'chip z108mic',text:'🎤 Turn on the microphone to answer out loud',onclick:function(e){ e.target.disabled=true; micOn().then(function(){ try{ renderMic() }catch(x){} if(alive()) show() },function(){ e.target.textContent='Microphone not allowed here. Say it, then tap the button.' }) }});
+    return [h('div',{class:'panel fcard z12rc z108en'},o.card.concat([heard])),micSw,mic,out,btn] }
+  /* tap the words in order */
+  function build(vi,en){ var W=z112Words(vi), at=0, bad=0, line=h('div',{class:'z112out'}), bank=h('div',{class:'z112bank'}), out=h('div',{class:'stack'}), skip=h('button',{class:'btn wide',text:'Show the sentence',onclick:function(){ bad=9; done() }});
+    function done(){ if(!skip.parentNode) return; bank.remove(); skip.remove(); line.remove(); out.appendChild(h('div',{class:'panel z108q'},[z112Line(vi,'',22)])); say(vi);
+      out.appendChild(h('p',{class:'small muted',style:'text-align:center',text:bad>2?'Say it out loud twice, then go on.':'Đúng rồi! Now say it out loud.'})); out.appendChild(act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ next(bad<=2) }})])) }
+    z7Shuffle(W.map(function(w,k){ return k })).forEach(function(k){ var b=h('button',{class:'z112w',text:W[k],onclick:function(){ if(b.disabled) return;
+        if(W[k]===W[at]){ b.disabled=true; line.appendChild(h('span',{text:W[k]})); at++; if(at===W.length) done() }
+        else { bad++; b.classList.add('bad'); setTimeout(function(){ b.classList.remove('bad') },450) } }}); bank.appendChild(b) });
+    return [h('div',{class:'panel fcard z12rc z108en'},[h('div',{class:'z12prompt',text:en}),line]),bank,out,skip] }
+  function show(){ if(!alive()) return; kill(); if(i>=q.length) return end(); var x=q[i], p=x.p, L, k, bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
+    if(x.k==='see'){ L='1 · Hai từ · see the pair';
+      k=[h('div',{class:'z112two'},[['a','sa'],['b','sb']].map(function(s){ return h('div',{class:'panel z112side'},[z112Line(p[s[0]],p[s[0]+'En'],28,true),z112Line(p[s[1]],p[s[1]+'En'],18,true)]) })),
+        p.n?h('p',{class:'small muted',style:'text-align:center',text:p.n}):null,act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ next(true) }})])]; say(p.a+', '+p.b) }
+    else if(x.k==='opp'){ var A=x.flip?'b':'a', B=x.flip?'a':'b'; L='2 · Trái nghĩa · say the opposite';
+      k=speak({card:[z112Line(p[A],p[A+'En'],30),h('p',{class:'small muted',text:'What is the opposite?'})],target:p[B],mic:'🎤 Say the opposite',show:'Show the opposite',say:p[B],answer:[h('div',{class:'panel z108q'},[z112Line(p[B],p[B+'En'],28,true)])]}); say(p[A]) }
+    else if(x.k==='bld'){ L='3 · Đặt câu · build the sentence'; k=x.flip?build(p.sb,p.sbEn):build(p.sa,p.saEn) }
+    else { var P=z112Pat(x.q.p), hint=h('div',{class:'z112pat'},[h('b',{text:P[1]}),h('span',{class:'small muted',text:P[2]})]);
+      if(x.k==='ans'){ L=(nPairs?'4 · ':'')+'Trả lời · answer the question';
+        k=speak({card:[z112Line(x.q.q,x.q.qEn,24),h('p',{class:'small muted',text:'Answer it in Vietnamese. Try to use '+p.a+' or '+p.b+'.'})],target:null,mic:'🎤 Trả lời · answer',show:'Show an answer',say:x.q.a,
+          answer:[h('div',{class:'panel z108ans'},[h('span',{class:'lbl',text:'One good answer'}),z112Line(x.q.a,x.q.aEn,21),h('p',{class:'small muted',text:'Your own true answer counts too.'})])]}); say(x.q.q) }
+      else { L=(nPairs?'5 · ':'')+'Đặt câu hỏi · ask the question';
+        k=speak({card:[h('span',{class:'lbl',text:'The answer is'}),z112Line(x.q.a,x.q.aEn,24),h('p',{class:'small muted',text:'What was the question?'}),hint],target:x.q.q,mic:'🎤 Hỏi · ask the question',show:'Show the question',say:x.q.q,
+          answer:[h('div',{class:'panel z108q'},[z112Line(x.q.q,x.q.qEn,22)])]}); say(x.q.a) } }
+    zSwap(body,[h('div',{class:'row between'},[h('span',{class:'lbl',text:L}),z112EnSw(show)])].concat(k)) }
+  body.appendChild(zTop(label,0,['Back',z112Start])); show() }
+
+/* where it is listed: the Practice page and Find anything */
+var z8RenderPrac112=z8RenderPrac; z8RenderPrac=function(){ z8RenderPrac112(); try{ var el=$('#z-prac'); if(!el||el.querySelector('.z112pt')) return; el.appendChild(h('button',{class:'btn wide z112pt',onclick:z112Start},[h('b',{text:'Từ trái nghĩa · opposites'}),h('span',{text:' · learn two words together, then ask and answer'})])) }catch(e){} };
+var z74Items112=z74Items; z74Items=function(){ var G=z74Items112(); try{ G[1][1].splice(2,0,['Từ trái nghĩa','Opposites and questions','opposites questions answer ask describe adjectives words trai nghia hoi dap','puzzle-piece',function(){ z112Start() }]) }catch(e){} return G };
+/* the direct link #opposites (waits for the first-time set-up to finish) */
+function z112Hash(){ if(location.hash!=='#opposites') return; try{ history.replaceState(null,'','#prac') }catch(e){} go('prac'); var n=0; (function w(){ if(S.set.ob7&&$('#sheet').hidden) return z112Start(); if(++n<200) setTimeout(w,900) })() }
+try{ window.addEventListener('hashchange',z112Hash); setTimeout(z112Hash,900) }catch(e){}
