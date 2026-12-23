@@ -1008,7 +1008,7 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
-VERSION 112 (23 Dec 2026, branch opposites-questions, NOT live): Từ trái nghĩa · opposites and questions. 45 pairs (data/opposites.json), Saigon words with the Northern word as a note.
+VERSION 112 (23 Dec 2026, live): Từ trái nghĩa · opposites and questions. 45 pairs (data/opposites.json), Saigon words with the Northern word as a note.
 Five steps a pair: see both words -> say the opposite -> tap the words to build the sentence -> answer a question -> hear an answer and ask the question. Also "Hỏi đáp" (10 questions only), all pairs, and the 7 question patterns.
 - Opened from Find anything (extra practice), the Practice page, or the link #opposites. Home is not changed.
 - Reuses: S.srs + gradeCard (ids "opp:<id>"), the English switch of the teacher's lessons (S.set.th108en), the tap-a-word card, zSay (no new recordings: whole clip if there is one, else word clips, else the device's Vietnamese voice).
