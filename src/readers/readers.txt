@@ -1,0 +1,134 @@
+# Short readers for the Truyện room: picture books made from the painted pictures the app already has.
+# Written by Claude, NOT yet checked by Thầy Tâm or any Vietnamese speaker. The app says so on every one.
+# Format:  ## id|title in Vietnamese|title in English|level
+#          @ painting (a file in src/art/canva, without .png): starts a new panel
+#          + new word|meaning
+#          = line|English
+#          ? question|answer|question in English|answer in English
+
+## r1|Mướp ở đâu?|Where is Mướp the cat?|easy
++ con mèo|cat
++ trên|on, on top of
++ dưới|under
++ trong|in, inside
++ ngoài|out, outside
++ thùng|box
++ vườn|garden
++ một lát sau|a little later
+@ tren
+= Lan có một con mèo.|Lan has a cat.
+= Con mèo tên là Mướp.|The cat is called Mướp.
+= Buổi sáng, Mướp ngồi trên bàn.|In the morning, Mướp sits on the table.
+@ duoi
+= Buổi trưa, Lan về nhà.|At noon, Lan comes home.
+= Trên bàn không có mèo.|There is no cat on the table.
+= “Mướp ơi, con ở đâu?”|“Mướp, where are you?”
+= Mướp ở dưới bàn.|Mướp is under the table.
+@ trong
+= Một lát sau, Lan lại không thấy Mướp.|A little later, Lan does not see Mướp again.
+= Mướp ở trong thùng!|Mướp is in the box!
+= Nó thích cái thùng này lắm.|It likes this box a lot.
+@ ngoai
+= Buổi chiều, trong thùng không có mèo.|In the afternoon, there is no cat in the box.
+= Mướp ở ngoài vườn.|Mướp is out in the garden.
+= Lan kêu: “Mướp ơi, vô nhà ăn cơm!”|Lan calls: “Mướp, come in and eat!”
+? Buổi sáng, Mướp ở đâu?|Mướp ở trên bàn.|Where is Mướp in the morning?|Mướp is on the table.
+? Mướp thích cái gì?|Mướp thích cái thùng.|What does Mướp like?|Mướp likes the box.
+? Buổi chiều, Mướp ở trong nhà hay ngoài vườn?|Mướp ở ngoài vườn.|In the afternoon, is Mướp in the house or out in the garden?|Mướp is out in the garden.
+
+## r2|Cái thùng của bà Tư|Mrs. Tư's box|easy
++ giúp|to help
++ nặng|heavy
++ bí mật|secret
++ khỏe|strong, well
++ trái cây|fruit
++ quê|hometown
++ ngọt|sweet
++ no|full, not hungry
+@ oi
+= Bà Tư sống gần nhà Nam.|Old Mrs. Tư lives near Nam's house.
+= Sáng nay bà kêu: “Nam ơi! Giúp bà một chút!”|This morning she calls: “Nam! Help me for a moment!”
+@ giup
+= Trước cửa có một cái thùng lớn.|In front of the door there is a big box.
+= “Nặng quá! Trong này có gì vậy bà?”|“So heavy! What is in here, bà?”
+= Bà cười: “Bí mật!”|She laughs: “It's a secret!”
+@ nang
+= Nam khỏe lắm.|Nam is very strong.
+= Nam mang cái thùng vô nhà cho bà.|Nam carries the box into the house for her.
+@ tatca
+= Bà mở thùng ra. Trời ơi, nhiều trái cây quá!|She opens the box. Wow, so much fruit!
+= “Trái cây ở quê bà đó. Ngọt lắm.”|“It is fruit from my hometown. It is very sweet.”
+= “Cái này cho con.”|“This is for you.”
+@ noroi
+= Buổi trưa, bà nấu phở cho Nam ăn.|At noon, she cooks phở for Nam to eat.
+= Nam ăn hai tô.|Nam eats two bowls.
+= “Con ăn nữa không?”|“Do you want some more?”
+= “Dạ thôi, con no rồi bà ơi!”|“No thank you, bà, I am full!”
+? Ai kêu Nam?|Bà Tư kêu Nam.|Who calls Nam?|Mrs. Tư calls Nam.
+? Trong thùng có gì?|Trong thùng có nhiều trái cây.|What is in the box?|There is a lot of fruit in the box.
+? Nam ăn mấy tô phở?|Nam ăn hai tô phở.|How many bowls of phở does Nam eat?|Nam eats two bowls of phở.
+
+## r3|Lan trễ giờ rồi!|Lan is late!|a bit longer
++ đổ|to spill
++ đồng hồ|clock, watch
++ trễ|late
++ chạy|to run
++ nhảy|to jump
++ đúng|exactly, right
++ không có ai|nobody
++ Chủ nhật|Sunday
+@ do
+= Sáng nay Lan uống cà phê ở nhà.|This morning Lan drinks coffee at home.
+= “Trời ơi! Đổ hết cà phê rồi!”|“Oh no! All the coffee has spilled!”
+@ tre
+= Lan coi đồng hồ.|Lan looks at the clock.
+= “Trễ giờ rồi! Chín giờ mình có lớp tiếng Anh.”|“I am late! I have an English class at nine.”
+= Lan chạy thật nhanh.|Lan runs really fast.
+@ nhay
+= Tối qua trời mưa lớn.|Last night it rained hard.
+= Ngoài đường có nhiều nước.|There is a lot of water on the street.
+= Không sao, Lan nhảy qua.|No problem, Lan jumps over it.
+@ dunggio
+= Đúng chín giờ, Lan tới trường.|At exactly nine o'clock, Lan gets to school.
+= “May quá, không trễ!”|“Lucky! I am not late!”
+@ khongai
+= Nhưng trong lớp không có ai.|But there is nobody in the classroom.
+= Lan coi điện thoại. Hôm nay là Chủ nhật!|Lan looks at her phone. Today is Sunday!
+@ doc
+= Lan cười rồi đi về nhà.|Lan laughs and then goes home.
+= Lan uống một ly cà phê mới và đọc sách.|Lan drinks a new cup of coffee and reads a book.
+? Mấy giờ Lan có lớp?|Chín giờ Lan có lớp.|What time does Lan have class?|Lan has class at nine o’clock.
+? Trong lớp có ai không?|Không, trong lớp không có ai.|Is there anyone in the classroom?|No, there is nobody in the classroom.
+? Tại sao trong lớp không có ai?|Tại vì hôm nay là Chủ nhật.|Why is there nobody in the classroom?|Because today is Sunday.
+
+## r4|Hồ bơi ở đâu?|Where is the swimming pool?|a bit longer
++ bơi|to swim
++ hồ bơi|swimming pool
++ chạy thẳng|go straight (driving)
++ ngã ba|T-junction, where three roads meet
++ quẹo phải|turn right
++ quẹo trái|turn left
++ quay lại|turn back
++ sai đường|the wrong way
+@ nghi
+= Hôm nay trời nóng quá.|It is so hot today.
+= Nam nghĩ: “Đi bơi thôi!”|Nam thinks: “Time for a swim!”
+= Nhưng Nam không biết đường.|But Nam does not know the way.
+@ phai
+= Nam hỏi: “Chị ơi, hồ bơi ở đâu?”|Nam asks: “Excuse me, where is the swimming pool?”
+= “Em chạy thẳng, tới ngã ba thì quẹo phải.”|“Go straight, then turn right at the T-junction.”
+= “Dạ, em cảm ơn chị!”|“Okay, thank you!”
+@ trai
+= Nam chạy xe máy tới ngã ba.|Nam rides his motorbike to the T-junction.
+= Quẹo trái hay quẹo phải? Nam quên rồi.|Turn left or turn right? Nam has forgotten.
+= Nam quẹo trái.|Nam turns left.
+@ quaylai
+= Ở đây không có hồ bơi. Ở đây chỉ có chợ.|There is no pool here. There is only a market here.
+= “Sai đường rồi!”|“This is the wrong way!”
+= Nam quay lại.|Nam turns back.
+@ hoboi
+= Lần này Nam quẹo phải.|This time Nam turns right.
+= “Hồ bơi đây rồi! Nước mát quá!”|“Here is the pool! The water is so cool!”
+? Nam muốn đi đâu?|Nam muốn đi hồ bơi.|Where does Nam want to go?|Nam wants to go to the swimming pool.
+? Tới ngã ba, quẹo trái hay quẹo phải?|Quẹo phải.|At the T-junction, do you turn left or right?|Turn right.
+? Lần đầu Nam quẹo bên nào?|Lần đầu Nam quẹo trái.|Which way does Nam turn the first time?|The first time, Nam turns left.

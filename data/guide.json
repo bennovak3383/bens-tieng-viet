@@ -47,7 +47,7 @@
        "Cảnh · Scenes: tap the people in a picture to hear who they are and what they are doing, then take the check.",
        "Mẫu câu · Build sentences: start with a short sentence and make it longer, one piece at a time.",
        "Trò chơi · Games: match up, flash cards, unjumble and more, with the words from your lesson.",
-       "Truyện · Stories: read and listen. Tap any word for its sound and its meaning.",
+       "Truyện · Stories: short readers with pictures and a 3 minute practice after each one, and the stories from your units. Tap any word for its sound and its meaning.",
        "Nghe · Listening: extra listening practice."
       ]
      },
@@ -208,6 +208,11 @@
      {
       "img": "s-story.jpg",
       "cap": "The story card on the Today page shows which day you’re on."
+     },
+     "Want more to read? Truyện · Stories on the Home page has short readers with a picture for every part. Read one, tap any word you don’t know, then do the 3 minute practice made from that story.",
+     {
+      "img": "s-reader.jpg",
+      "cap": "A short reader. Tap a word to see what it means, and the whole sentence with it."
      }
     ]
    },
@@ -261,6 +266,27 @@
     ]
    },
    {
+    "t": "Quick ways to use it",
+    "vi": "Mẹo nhanh",
+    "b": [
+     {
+      "ul": [
+       "Any word, anywhere: tap a Vietnamese word to hear it and see the English. If the word is on a button or an answer, hold it on your phone, or right-click it on a computer.",
+       "The same small window gives you the whole sentence and its English, and saves the word to your cards.",
+       "A right answer moves on by itself. A wrong one waits until you have read why, and that question comes back once at the end.",
+       "“Hands-free” on the word and question screens goes on by itself: listen, say it out loud, and keep going.",
+       "On a computer you can use the keys: 1, 2, 3 to pick an answer, the space bar to go on, R to hear it again.",
+       "Stopped halfway through a unit? It opens again where you stopped.",
+       "Settings → Fewer taps switches “go on by itself” and “hands-free” on or off."
+      ]
+     },
+     {
+      "img": "s-word.jpg",
+      "cap": "Hold a word on a tile or a button and its small window opens, without pressing the button."
+     }
+    ]
+   },
+   {
     "t": "If something isn’t working",
     "vi": "Khi có lỗi",
     "b": [
@@ -270,6 +296,7 @@
         "No sound",
         "Check the volume. Then tap any play button once: phones only allow sound after a tap."
        ],
+       ["Only some lines are silent", "Newer lines have no recording yet, so the voice of your own computer or phone reads them. If it has no Vietnamese voice, those lines stay silent. You can add one for free. Mac: System Settings › Accessibility › Read & Speak › System voice › Vietnamese. Windows: Settings › Time & language › Speech › Add voices › Vietnamese, or open the app in Microsoft Edge, which has Vietnamese voices built in, and sign in there with your code."],
        [
         "Recording doesn’t work",
         "At the bottom of the Today page, tap “Turn on” next to “Microphone off”, and allow it when the browser asks. Chrome works best."

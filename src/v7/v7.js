@@ -43,7 +43,7 @@ function z7OpenStory(s,ci,onDone){ var body=zOpen(), tok=Z.tok, ch=s.ch[ci], cid
   body.appendChild(after);
   function fin(){ stop(); var r=S.st[cid]||(S.st[cid]={n:0}); r.n++; r.last=Date.now(); zDay('s'); tick(); save(); if(onDone) onDone(); else { var nx=ci+1<s.ch.length?ci+1:-1; zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Chapter read'}),h('h1',{text:r.n===1?'Xong rồi!':'Read '+r.n+' times'}),nx>=0?h('button',{class:'btn primary wide',text:'Next chapter: '+s.ch[nx].t,onclick:function(){ zOpenStory(s,nx) }}):h('p',{class:'muted',text:'That was the last chapter of this story.'}),h('button',{class:'btn wide',text:'Back to stories',onclick:function(){ closeSheet(); location.hash='story' }})])]) } }
   function questions(){ stop(); var qi=0; (function ask(){ if(tok!==Z.tok) return; after.innerHTML=''; if(qi>=ch.qs.length){ fin(); return } var q=ch.qs[qi], view=h('div',{}), out=h('div',{class:'stack'},[view]), hd=h('p',{class:'heard'}), shownA=false, tapq=zMic()?z56Btn({cls:'btn primary',label:'🎤 Tap to answer',again:'↻ Answer again',start:function(){ hd.textContent='Recording… answer, then tap to stop' },interim:function(t){ hd.textContent=t },done:function(res){ if(tok!==Z.tok) return; hd.textContent=''; var j=zJudge(q.a,res,null,false); view.innerHTML=''; view.appendChild(zHeardView(q.a,res,j)); zRecSave({kind:'story',ref:cid,target:q.a,prompt:q.q,heard:j.heard,score:Math.round(j.score*100)/100,ok:j.ok},res.blob); if(!shownA){ shownA=true; show() } }}):null;
-      function show(){ out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap'},[h('div',{style:'flex:1;min-width:0'},[zVi(q.a,20)]),zPlay(q.a)])])); out.appendChild(h('button',{class:'btn primary wide',id:'rf-next',text:qi+1<ch.qs.length?'Next question':'Finish the chapter',onclick:function(){ qi++; ask() }})) }
+      function show(){ out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap'},[h('div',{style:'flex:1;min-width:0'},[zVi(q.a,20),q.aEn?h('div',{class:'small muted',text:q.aEn}):null]),zPlay(q.a)])])); out.appendChild(h('button',{class:'btn primary wide',id:'rf-next',text:qi+1<ch.qs.length?'Next question':'Finish the chapter',onclick:function(){ qi++; ask() }})) }
       after.appendChild(h('div',{class:'panel'},[h('span',{class:'lbl',text:'About the story · '+(qi+1)+' of '+ch.qs.length+' · answer out loud'}),h('div',{class:'row',style:'flex-wrap:nowrap'},[h('div',{style:'flex:1;min-width:0'},[zVi(q.q,22),h('div',{class:'small muted',text:q.en||''})]),zPlay(q.q)]),hd,
         zMic()?tapq:null,h('button',{class:'btn'+(zMic()?'':' primary'),text:'Show the answer',onclick:function(e){ e.target.remove(); if(tapq) tapq.z56.kill(); if(!shownA){ shownA=true; zSay(q.a); show() } }})]));
       after.appendChild(out); try{ after.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){}
@@ -325,7 +325,7 @@ function z8RenderPrac(){ var el=$('#z-prac'); if(!el) return; el.innerHTML=''; v
     tile('👄','Âm · Sounds','Tones, vowels and the spelling rules','Next: '+vn.t,function(){ location.hash='van' },0),
     tile('🃏','Thẻ · Cards','Picture cards, a few new ones a day',fq?fq+' cards ready':'Nothing due',function(){ location.hash='fc' },1),
     tile('🎤','Nói · Speak','Answer questions out loud, scenes',(c.due||0)+' questions due',function(){ location.hash='quest' },2),
-    tile('📖','Truyện · Stories','Short stories, tap any word',nx?('Next: '+nx.s.ch[nx.i].t):'Reread a chapter',function(){ location.hash='story' },3)])) }
+    tile('📖','Truyện · Stories','Short picture stories, then a quick practice',(function(){ var x; try{ x=z116Next('') }catch(e){} x=x||nx; return x?('Next: '+(x.s.ch.length>1?x.s.ch[x.i].t:x.s.t)):'Reread a chapter' })(),function(){ z61List() },3)])) }
 MOREV=['more','today','qa','cards','listen','teach'];
 var PRACV=['prac','van','fc','quest','story','tones'];
 VIEWS.push('prac','prog');
@@ -1035,16 +1035,16 @@ function z26Done(si,ki){ var z=z26St(), sp=Z26.steps[si].stops[ki]; if(sp.type==
 function z26Quiz(items,n,onDone,label){ var body=zOpen(), tok=Z.tok, q=z7Shuffle(items.slice()).slice(0,n), i=0, right=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden } function fin(){ if(onDone) onDone(); else closeSheet() }
   body.appendChild(zTop(label||'Ôn lại · quick review',0,null));
   if(items.length<3){ fin(); return }
-  function end(){ tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Done'}),h('div',{class:'score',text:right+' / '+q.length}),h('p',{class:'muted',text:right>=q.length*.7?'You know these. On you go.':'Not there yet, and that is normal. They come back in the next review.'}),h('button',{class:'btn primary wide',text:'Next',onclick:fin})])]) }
+  function end(){ tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Done'}),h('div',{class:'score',text:right+' / '+z115N(q)}),h('p',{class:'muted',text:right>=z115N(q)*.7?'You know these. On you go.':'Not there yet, and that is normal. They come back in the next review.'}),h('button',{class:'btn primary wide',text:'Next',onclick:fin})])]) }
   function show(){ if(!alive()) return; if(i>=q.length) return end(); var c=q[i], opts=[c], tries=0, done=false, out=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
     while(opts.length<3&&tries++<60){ var o=items[Math.floor(Math.random()*items.length)]; if(!opts.some(function(x){ return x[1]===o[1] })) opts.push(o) } opts.sort(function(){ return Math.random()-.5 }); var at=Math.floor(Math.random()*opts.length), ci=opts.indexOf(c); opts[ci]=opts[at]; opts[at]=c;
-    var list=h('div',{class:'stack'}); opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',text:o[1],onclick:function(){ if(done) return; done=true; var ok=o===c; if(ok) right++; b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') }); out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(c[0],24),zPlay(c[0])]),h('div',{class:'small muted',text:c[1]})])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})) }}); list.appendChild(b) });
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+q.length+' · what does it mean?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear it again'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
+    var list=h('div',{class:'stack'}); opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',text:o[1],onclick:function(){ if(done) return; done=true; var ok=o===c; right+=z115Again(ok,q,i); b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') }); out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(c[0],24),zPlay(c[0])]),h('div',{class:'small muted',text:c[1]})])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})) }}); list.appendChild(b) });
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,q)+' · what does it mean?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear it again'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
   show() }
 function z26Learn(items,onDone,title){ var body=zOpen(), tok=Z.tok, i=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   body.appendChild(zTop(title||'Từ mới · new words',0,null));
   function show(){ if(!alive()) return; if(i>=items.length){ z26Quiz(items,Math.min(8,items.length),onDone,'Kiểm tra · check'); return } var c=items[i], bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/items.length*100)+'%';
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+items.length+' · listen, then say it out loud twice'}),h('div',{class:'panel fcard',style:'align-items:center;text-align:center'},[z12Pic(c[0],'sm'),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[fcViEl(c[0],c[0].length>14?26:40),zPlay(c[0])]),h('div',{class:'z26en',text:c[1]})]),
+    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+items.length+' · listen, then say it out loud twice'}),h('div',{class:'panel fcard wcard',style:'align-items:center;text-align:center'},[z12Pic(c[0],'sm'),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[fcViEl(c[0],c[0].length>14?26:40),zPlay(c[0])]),h('div',{class:'z26en',text:c[1]})]),
       h('button',{class:'btn primary wide',text:'I said it · next',onclick:function(){ i++; show() }}),i>0?h('button',{class:'btn wide',text:'‹ Back',onclick:function(){ i--; show() }}):null]);
     setTimeout(function(){ if(!alive()) return; zSay(c[0],{onend:function(){ setTimeout(function(){ if(alive()&&items[i]===c) zSay(c[0]) },900) }}) },300) }
   show() }
@@ -1153,17 +1153,17 @@ function z27Order(list,next,score){ var body=zOpen(), tok=Z.tok, i=0; function a
   function show(){ if(!alive()) return; if(i>=list.length) return next(); var s=list[i], raw=s[0].split(/\s+/).filter(function(w){ return z27Clean(w) }), want=raw.map(z27Clean), pool=z7Shuffle(raw.map(function(w,k){ return {w:want[k],t:w.replace(/[.,!?…:;“”"]/g,''),k:k} })), got=[], done=false, line=h('div',{class:'z27line'}), tray=h('div',{class:'z27tray'}), out=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/list.length*100)+'%';
     if(want.length>1&&pool.map(function(p){ return p.w }).join(' ')===want.join(' ')) pool.reverse();
     function draw(){ line.innerHTML=''; tray.innerHTML=''; got.forEach(function(p,gi){ line.appendChild(h('button',{class:'z27tile on',text:p.t,onclick:function(){ if(done) return; got.splice(gi,1); draw() }})) }); if(!got.length) line.appendChild(h('span',{class:'small muted',text:'Tap the words in the right order'}));
-      pool.forEach(function(p){ if(got.indexOf(p)>=0) return; tray.appendChild(h('button',{class:'z27tile',text:p.t,onclick:function(){ if(done) return; got.push(p); draw(); if(got.length===want.length) check() }})) }) }
-    function check(){ done=true; var ok=got.map(function(p){ return p.w }).join(' ')===want.join(' '); if(ok) score.o++; score.on++; line.classList.add(ok?'good':'bad');
+      pool.forEach(function(p){ if(got.indexOf(p)>=0) return; tray.appendChild(h('button',{class:'z27tile',text:p.t,onclick:function(){ if(done) return; got.push(p); draw(); if(got.length===want.length) check(); else z115Last(got,pool,want,function(q){ if(done||got.length!==want.length-1) return; got.push(q); draw(); check() }) }})) }) }
+    function check(){ done=true; var ok=got.map(function(p){ return p.w }).join(' ')===want.join(' '); if(i<z115N(list)){ if(ok) score.o++; score.on++ } z115Again(ok,list,i); line.classList.add(ok?'good':'bad');
       out.appendChild(h('div',{class:'panel rf-reveal'},[h('span',{class:'lbl',text:ok?'Right':'It goes like this'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(s[0],22),zPlay(s[0])])])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})); zSay(s[0]) }
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+list.length+' · build the sentence'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'z26en',text:s[1]})]),line,tray,out]); draw() }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,list)+' · build the sentence'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'z26en',text:s[1]})]),line,tray,out]); draw() }
   show() }
 function z27Gap(list,next,score){ var body=zOpen(), tok=Z.tok, i=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden } body.appendChild(zTop('Điền từ · which word fits?',0,null));
   function show(){ if(!alive()) return; if(i>=list.length) return next(); var g=list[i], done=false, out=h('div',{class:'stack'}), grid=h('div',{class:'z25grid'}), opts=[g.k], tries=0, bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/list.length*100)+'%';
-    while(opts.length<3&&tries++<80){ var o=Z27.keys[Math.floor(Math.random()*Z27.keys.length)]; if(opts.indexOf(o)<0&&(' '+z27Clean(g.s[0])+' ').indexOf(' '+o+' ')<0) opts.push(o) } z7Shuffle(opts);
-    opts.forEach(function(o){ var b=h('button',{class:'z25opt',onclick:function(){ if(done) return; done=true; var ok=o===g.k; if(ok) score.g++; score.gn++; b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(grid.children,function(x,k){ if(opts[k]===g.k) x.classList.add('good') });
+    var ks=list.keys&&list.keys.length>3?list.keys:Z27.keys; while(opts.length<3&&tries++<80){ var o=ks[Math.floor(Math.random()*ks.length)]; if(opts.indexOf(o)<0&&(' '+z27Clean(g.s[0])+' ').indexOf(' '+o+' ')<0) opts.push(o) } z7Shuffle(opts);
+    opts.forEach(function(o){ var b=h('button',{class:'z25opt',onclick:function(){ if(done) return; done=true; var ok=o===g.k; if(i<z115N(list)){ if(ok) score.g++; score.gn++ } z115Again(ok,list,i); b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(grid.children,function(x,k){ if(opts[k]===g.k) x.classList.add('good') });
         out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(g.s[0],22),zPlay(g.s[0])]),h('div',{class:'small muted',text:g.s[1]})])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})); zSay(g.s[0]) }},[h('b',{text:o})]); grid.appendChild(b) });
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+list.length+' · pick the missing word'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'vi z27gap',text:g.t}),h('div',{class:'z26en',text:g.s[1]})]),grid,out]) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,list)+' · pick the missing word'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'vi z27gap',text:g.t}),h('div',{class:'z26en',text:g.s[1]})]),grid,out]) }
   show() }
 function z27Say(list,next,score){ var body=zOpen(), tok=Z.tok, i=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden } body.appendChild(zTop('Nói · say it in Vietnamese',0,null));
   function show(){ if(!alive()) return; if(i>=list.length) return next(); var s=list[i], out=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body), btn=h('button',{class:'btn primary wide',text:'I said it · show me',onclick:function(){ btn.remove(); zSay(s[0]);
@@ -1186,7 +1186,7 @@ function z27Unit(ui,onDone){ var u=Z27.units[ui]; if(!u) return; var sc={o:0,on:
     body.appendChild(h('button',{class:'btn wide',text:'Write more sentences for my teacher',onclick:function(){ z27Mine(u,ui,function(){ closeSheet(); zRenderHome() }) }}));
     if(!last) body.appendChild(h('button',{class:'btn wide',text:'Go on to unit '+(ui+2),onclick:function(){ z27Unit(ui+1) }}));
     body.appendChild(h('button',{class:'btn wide',text:'That is enough for today',onclick:function(){ closeSheet(); zRenderHome() }})) }
-  z27Gram(u,ui,function(){ z26Learn(u.w.map(function(w){ return [w[0],w[1]] }),function(){ z27Order(ord,function(){ z27Gap(gaps,function(){ z27Say(say,function(){ z27Mine(u,ui,fin) },sc) },sc) },sc) },'Từ mới · the words for this unit') }) }
+  z115Run(u,ui,[function(n){ z27Gram(u,ui,n) },function(n){ Z39.u=u; z26Learn(u.w.map(function(w){ return [w[0],w[1]] }),n,'Từ mới · the words for this unit') },function(n){ z27Order(ord,n,sc) },function(n){ z27Gap(gaps,n,sc) },function(n){ z27Say(say,n,sc) },function(n){ z27Mine(u,ui,n) }],sc,fin) }
 function z27List(){ var body=zOpen(), k=z27St(), cur=z27Idx(); body.appendChild(zTop('Nền tảng · core course',0,null));
   var tp=z27Top(); var kids=[h('h1',{text:'All units'}),tp?h('p',{class:'small',text:'Most common words: '+tp.n+' of '+tp.of+' started (top-'+tp.top+' list).'}):null,h('p',{class:'small muted',text:'Each unit is one piece of grammar and the common words that go with it. Do them in order; tap any unit to open it or do it again.'})], lv='';
   Z27.units.forEach(function(u,ui){ if(ui>=z27N()){ if(ui===z27N()) kids.push(h('p',{class:'small muted',text:(u.lv==='B1'?'B1 preview · '+(Z27.units.length-ui)+' units · harder grammar for later; opens when you finish A2, or when your teacher opens it':'Level A2 · '+(Z27.units.length-ui)+' units · '+(z27St().t==='A1'?'your teacher will open it when you are ready':'opens when you finish the A1 units, or sooner if your teacher opens it'))})); return } if(u.lv!==lv){ lv=u.lv; kids.push(h('span',{class:'lbl',text:'Level '+lv})) } var d=k.d[u.id];
@@ -1223,11 +1223,11 @@ function z29End(body,title,r,n,onDone,note){ zSwap(body,[h('div',{class:'panel',
 /* hear a sentence from the finished units, pick what it means */
 function z27Hear(onDone,n){ var body=zOpen(), tok=Z.tok, pool=z27Known(), q=z7Shuffle(pool.slice()).slice(0,n||8), i=0, right=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   body.appendChild(zTop('Nghe · listen, only what you have learned',0,null));
-  function show(){ if(!alive()) return; if(i>=q.length){ zDay('kl'); z29Save('h2',right,q.length); return z29End(body,'Listening',right,q.length,onDone) } var c=q[i], opts=[c], tries=0, done=false, out=h('div',{class:'stack'}), list=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
+  function show(){ if(!alive()) return; if(i>=q.length){ zDay('kl'); z29Save('h2',right,z115N(q)); return z29End(body,'Listening',right,z115N(q),onDone) } var c=q[i], opts=[c], tries=0, done=false, out=h('div',{class:'stack'}), list=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
     while(opts.length<3&&tries++<80){ var o=pool[Math.floor(Math.random()*pool.length)]; if(!opts.some(function(x){ return x[1]===o[1] })) opts.push(o) } z7Shuffle(opts);
-    opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',text:o[1],onclick:function(){ if(done) return; done=true; var ok=o===c; if(ok) right++; b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') });
+    opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',text:o[1],onclick:function(){ if(done) return; done=true; var ok=o===c; right+=z115Again(ok,q,i); b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') });
         out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(c[0],22),zPlay(c[0])]),h('div',{class:'small muted',text:'Say it once yourself.'})])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})) }}); list.appendChild(b) });
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+q.length+' · what did you hear?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear it again, as often as you like'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,q)+' · what did you hear?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear it again, as often as you like'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
   show() }
 function z27SayDay(onDone){ var sc={s:0,sn:0}; z27Say(z7Shuffle(z27Known().slice()).slice(0,6),function(){ zDay('ks'); z29Save('s2',sc.s,sc.sn); var body=zOpen(); body.appendChild(zTop('Nói · say it',1,null)); z29End(body,'Speaking',sc.s,sc.sn,onDone) },sc) }
 /* pick the correctly marked word (same task as the first writing part of the test) */
@@ -1235,21 +1235,21 @@ function z29Vars(w){ var b=z25Strip(w), t=toneOf(w.toLowerCase()); if(!/^[\p{L}]
 function z29Write(onDone,n){ var body=zOpen(), tok=Z.tok, items=[], i=0, right=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   z7Shuffle(z27Known().slice()).forEach(function(sn){ if(items.length>=(n||8)) return; var ws=sn[0].split(/\s+/), idx=z7Shuffle(ws.map(function(w,k){ return k })); for(var j=0;j<idx.length;j++){ var raw=ws[idx[j]], w=raw.replace(/[.,!?…:;“”"]/g,''), tail=(raw.match(/[.,!?…:;]+$/)||[''])[0]; if(w.length<2||w!==w.toLowerCase()) continue; var v=z29Vars(w); if(v){ items.push({s:sn,w:w,o:z7Shuffle(v.concat([w])),t:ws.slice(0,idx[j]).concat(['____'+tail]).concat(ws.slice(idx[j]+1)).join(' ')}); break } } });
   body.appendChild(zTop('Dấu · pick the right marks',0,null));
-  function show(){ if(!alive()) return; if(i>=items.length){ zDay('kw'); z29Save('w1',right,items.length); return z29End(body,'Marks',right,items.length,onDone) } var g=items[i], done=false, out=h('div',{class:'stack'}), grid=h('div',{class:'z25grid'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/items.length*100)+'%';
-    g.o.forEach(function(o){ var b=h('button',{class:'z25opt',onclick:function(){ if(done) return; done=true; var ok=o===g.w; if(ok) right++; b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(grid.children,function(x,k){ if(g.o[k]===g.w) x.classList.add('good') });
+  function show(){ if(!alive()) return; if(i>=items.length){ zDay('kw'); z29Save('w1',right,z115N(items)); return z29End(body,'Marks',right,z115N(items),onDone) } var g=items[i], done=false, out=h('div',{class:'stack'}), grid=h('div',{class:'z25grid'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/items.length*100)+'%';
+    g.o.forEach(function(o){ var b=h('button',{class:'z25opt',onclick:function(){ if(done) return; done=true; var ok=o===g.w; right+=z115Again(ok,items,i); b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(grid.children,function(x,k){ if(g.o[k]===g.w) x.classList.add('good') });
         out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(g.s[0],22),zPlay(g.s[0])])])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})); zSay(g.s[0]) }},[h('b',{text:o})]); grid.appendChild(b) });
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+items.length+' · which spelling is right?'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'vi z27gap',text:g.t}),h('div',{class:'z26en',text:g.s[1]})]),grid,out]) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,items)+' · which spelling is right?'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('div',{class:'vi z27gap',text:g.t}),h('div',{class:'z26en',text:g.s[1]})]),grid,out]) }
   if(!items.length){ if(onDone) onDone(); else closeSheet(); return } show() }
 function z29Topics(){ if(!Z29) return []; var done=Object.keys(z27St().d).length, t=Z29.speak.filter(function(x){ return x.gate<=done+1 }); return (Z29.daily?[Z29.daily]:[]).concat(t.length?t:[Z29.speak[0]]) }
 function z29Texts(){ if(!Z29) return []; var done=Object.keys(z27St().d).length, t=Z29.read.filter(function(x){ return x.gate<=done+1 }); return t.length?t:[Z29.read[0]] }
 /* hear a question, pick the reply (first listening part of the test) */
 function z29Hear1(onDone){ var body=zOpen(), tok=Z.tok, all=[], i=0, right=0; z29Topics().forEach(function(t){ t.q.forEach(function(x){ all.push(x) }) }); var q=z7Shuffle(all.slice()).slice(0,8); function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   body.appendChild(zTop('Nghe câu hỏi · hear the question, pick the reply',0,null));
-  function show(){ if(!alive()) return; if(i>=q.length){ z29Save('h1',right,q.length); return z29End(body,'Questions by ear',right,q.length,onDone) } var c=q[i], opts=[c], tries=0, done=false, out=h('div',{class:'stack'}), list=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
+  function show(){ if(!alive()) return; if(i>=q.length){ z29Save('h1',right,z115N(q)); return z29End(body,'Questions by ear',right,z115N(q),onDone) } var c=q[i], opts=[c], tries=0, done=false, out=h('div',{class:'stack'}), list=h('div',{class:'stack'}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
     while(opts.length<3&&tries++<80){ var o=all[Math.floor(Math.random()*all.length)]; if(!opts.some(function(x){ return x[2]===o[2] })) opts.push(o) } z7Shuffle(opts);
-    opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',onclick:function(){ if(done) return; done=true; var ok=o===c; if(ok) right++; b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') });
+    opts.forEach(function(o){ var b=h('button',{class:'btn wide z13opt',onclick:function(){ if(done) return; done=true; var ok=o===c; right+=z115Again(ok,q,i); b.classList.add(ok?'good':'bad'); if(!ok) [].forEach.call(list.children,function(x,k){ if(opts[k]===c) x.classList.add('good') });
         out.appendChild(h('div',{class:'panel rf-reveal'},[h('span',{class:'lbl',text:'The question was'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(c[0],22),zPlay(c[0])]),h('div',{class:'small muted',text:c[1]})])); out.appendChild(h('button',{class:'btn primary wide',text:'Next',onclick:function(){ i++; show() }})) }},[zVi(o[2],18,false)]); list.appendChild(b) });
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+q.length+' · how would you answer?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear the question again'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,q)+' · how would you answer?'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear it again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear the question again'})]),list,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
   show() }
 /* read a short text, answer four questions */
 function z29Read(onDone){ var body=zOpen(), tok=Z.tok, ts=z29Texts(), k=z27St(), seen=(k.exr||0), T=ts[seen%ts.length], i=0, right=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
@@ -1259,16 +1259,16 @@ function z29Read(onDone){ var body=zOpen(), tok=Z.tok, ts=z29Texts(), k=z27St(),
     zSwap(body,[txt,h('span',{class:'lbl',text:'Question '+(i+1)+' of '+T.q.length}),h('div',{class:'vi',style:'font-size:20px',text:c[0]}),list,out]); if(i>0) setTimeout(function(){ var l=$('#sheet-body .lbl:last-of-type'); if(list.scrollIntoView) list.scrollIntoView({block:'center'}) },50) }
   show() }
 /* answer social questions out loud, one topic at a time (first speaking part of the test) */
-function z29Speak(onDone,ti,lim){ var body=zOpen(), tok=Z.tok, ts=z29Topics(), k=z27St(), dl=!!(Z29&&Z29.daily), at=ti!=null?ti%ts.length:(dl&&ts.length>1?1+(k.exs||0)%(ts.length-1):(k.exs||0)%ts.length), T=ts[at], isD=dl&&T===Z29.daily, i=0, right=0; if(lim&&T.q.length>lim) T={vi:T.vi,en:T.en,q:z7Shuffle(T.q.slice()).slice(0,lim)}; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
+function z29Speak(onDone,ti,lim){ var body=zOpen(), tok=Z.tok, ts=z29Topics(), k=z27St(), dl=!!(Z29&&Z29.daily), at=ti!=null?ti%ts.length:(dl&&ts.length>1?1+(k.exs||0)%(ts.length-1):(k.exs||0)%ts.length), T=ts[at], isD=dl&&T===Z29.daily, i=0, right=0; T={vi:T.vi,en:T.en,q:lim&&T.q.length>lim?z7Shuffle(T.q.slice()).slice(0,lim):T.q.slice()}; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   body.appendChild(zTop('Trả lời · answer about yourself · '+T.vi,0,null));
-  function show(){ if(!alive()) return; if(i>=T.q.length){ if(ti==null) k.exs=at; zDay(isD?'kd':'kq'); z29Save(isD?'dq':'s1',right,T.q.length); return z29End(body,T.vi+' · '+T.en,right,T.q.length,onDone,'Tell your teacher which questions you could not answer. These are the questions an examiner, a neighbour or a taxi driver asks first.') } var c=T.q[i], out=h('div',{class:'stack'}), qbox=h('div',{class:'stack'}), heard=h('p',{class:'small muted',text:''}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/T.q.length*100)+'%';
+  function show(){ if(!alive()) return; if(i>=T.q.length){ if(ti==null) k.exs=at; zDay(isD?'kd':'kq'); z29Save(isD?'dq':'s1',right,z115N(T.q)); return z29End(body,T.vi+' · '+T.en,right,z115N(T.q),onDone,'Tell your teacher which questions you could not answer. These are the questions an examiner, a neighbour or a taxi driver asks first.') } var c=T.q[i], out=h('div',{class:'stack'}), qbox=h('div',{class:'stack'}), heard=h('p',{class:'small muted',text:''}), bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/T.q.length*100)+'%';
     function reveal(){ ans.remove(); if(rec) rec.remove(); out.appendChild(h('div',{class:'panel rf-reveal'},[h('span',{class:'lbl',text:'One way to answer · change it so it is true for you'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(c[2],22),zPlay(c[2])]),h('div',{class:'small muted',text:c[3]})]));
-      out.appendChild(h('div',{class:'row'},[h('button',{class:'btn primary',style:'flex:1',text:'I could answer',onclick:function(){ right++; i++; show() }}),h('button',{class:'btn',style:'flex:1',text:'Not yet',onclick:function(){ i++; show() }})])) }
+      out.appendChild(h('div',{class:'row'},[h('button',{class:'btn primary',style:'flex:1',text:'I could answer',onclick:function(){ right+=z115Again(true,T.q,i); i++; show() }}),h('button',{class:'btn',style:'flex:1',text:'Not yet',onclick:function(){ z115Again(false,T.q,i); i++; show() }})])) }
     var showq=h('button',{class:'chip',text:'Show the question',onclick:function(){ showq.remove(); qbox.appendChild(zVi(c[0],22)); qbox.appendChild(h('div',{class:'small muted',text:c[1]})) }});
     var lastR=null; function keep(){ try{ if(rec&&rec.z56) rec.z56.kill(); if(lastR&&lastR.blob) zRecSave({kind:'exam',ref:'x'+at+'_'+i,lv:0,target:c[2],prompt:c[0],heard:(lastR.alts&&lastR.alts[0])||'',score:0,ok:true,ms:lastR.first||0},lastR.blob) }catch(e){} lastR=null }
     var ans=h('button',{class:'btn primary wide',text:'I answered out loud · show an example',onclick:function(){ keep(); reveal() }}), rec=null;
     try{ if(zMic()) rec=z56Btn({cls:'btn wide',label:'🎤 Record my answer for my teacher',again:'↻ Record again',cap:45000,start:function(){ heard.textContent='Recording… answer in a full sentence, then tap to stop' },interim:function(t){ heard.textContent='Heard: '+t },done:function(res){ if(!alive()) return; lastR=res; heard.textContent=((res.alts&&res.alts[0])?'Heard: '+res.alts[0]+'. ':'')+'Recorded. Record again if you like, then show an example. Your last recording goes to your teacher.' }}) }catch(e){}
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+T.q.length+' · listen, then answer out loud in a full sentence'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear the question again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear the question again'}),showq,qbox]),rec,ans,heard,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,T.q)+' · listen, then answer out loud in a full sentence'}),h('div',{class:'panel',style:'align-items:center'},[h('button',{class:'play z13big','aria-label':'Hear the question again',html:PLAY_ICON,onclick:function(){ zSay(c[0]) }}),h('span',{class:'small muted',text:'Tap to hear the question again'}),showq,qbox]),rec,ans,heard,out]); setTimeout(function(){ if(alive()) zSay(c[0]) },300) }
   show() }
 function z29Exam(){ var body=zOpen(), k=z27St(), ex=k.ex||{}, ts=z29Topics(); body.appendChild(zTop('Kiểm tra · can I do it?',0,null));
   function row(key,vi,en,run){ var r=ex[key]; return h('button',{class:'panel z27row',onclick:run},[h('div',{style:'flex:1;min-width:0;text-align:left'},[h('b',{text:vi}),h('div',{class:'small muted',text:en+(r?' · last time '+r.r+'/'+r.n:'')})])]) }
@@ -1383,16 +1383,16 @@ function z39OptOn(u){ var k=z27St(); return !!k.optall||!!(k.opt&&k.opt[u.id]) }
 var fcOn39=fcOn; fcOn=function(c){ if(!fcOn39(c)) return false; if(z39IsOpt(c)&&!z13Started(c)&&!z39OptOn(Z27.units[c.k27])) return false; return true };
 var z27Unit39=z27Unit; z27Unit=function(ui,onDone){ Z39.u=Z27&&Z27.units[ui]; return z27Unit39(ui,onDone) };
 function z39Mark(sent,word){ var t=String(sent), lo=t.toLowerCase(), wd=String(word).toLowerCase(), i=-1, f=0; while((f=lo.indexOf(wd,f))>=0){ var b=f?lo.charAt(f-1):' ', e=lo.charAt(f+wd.length)||' '; if(/[\s“”"'(,.!?…:;-]/.test(b)&&/[\s“”"'),.!?…:;-]/.test(e)){ i=f; break } f++ } if(i<0) return [zVi(t,18)]; return [h('div',{class:'vi z39sent',style:'font-size:18px'},[t.slice(0,i),h('b',{class:'z39hl',text:t.slice(i,i+word.length)}),t.slice(i+word.length)])] }
-function z39Learn(u,onDone){ var body=zOpen(), tok=Z.tok, must=z39Must(u).map(function(i){ return u.w[i] }), opt=u.w.filter(function(w,i){ return z39Must(u).indexOf(i)<0 }), i=0; function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
+function z39Learn(u,onDone){ var body=zOpen(), tok=Z.tok, must=z39Must(u).map(function(i){ return u.w[i] }), opt=u.w.filter(function(w,i){ return z39Must(u).indexOf(i)<0 }), i=z115W(u,null,must.length); function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   body.appendChild(zTop('Từ mới · the words for this unit',0,null));
   function extra(){ if(!opt.length) return onDone(); body=zOpen(); body.appendChild(zTop('Từ mới · optional words',0,null)); var k=z27St(); if(!k.opt) k.opt={}; var list=h('div',{class:'stack'});
     opt.forEach(function(w){ list.appendChild(h('div',{class:'z27ex'},[h('div',{style:'flex:1;min-width:0'},[zVi(w[0],18),h('div',{class:'small muted',text:w[1]})]),zPlay(w[0])])) });
     var add=h('button',{class:'chip','aria-pressed':String(!!k.opt[u.id]),text:k.opt[u.id]?'✓ They will be in my cards':'Add these to my cards',onclick:function(){ k.opt[u.id]=k.opt[u.id]?0:1; save(); add.setAttribute('aria-pressed',String(!!k.opt[u.id])); add.textContent=k.opt[u.id]?'✓ They will be in my cards':'Add these to my cards' }});
     var all=h('button',{class:'chip','aria-pressed':String(!!k.optall),text:'Always add the extra words',onclick:function(){ k.optall=k.optall?0:1; save(); all.setAttribute('aria-pressed',String(!!k.optall)) }});
     zSwap(body,[h('span',{class:'lbl',text:'Also in this unit · optional'}),h('h1',{text:opt.length+' more words'}),h('p',{class:'muted',text:'You do not need these yet. They show up in the drills with their meaning. Add them to your cards if you want more.'}),h('div',{class:'panel'},[list]),h('div',{class:'row'},[add,all]),h('button',{class:'btn primary wide',text:'Next',onclick:onDone})]) }
-  function show(){ if(!alive()) return; if(i>=must.length){ z26Quiz(must.map(function(w){ return [w[0],w[1]] }),Math.min(8,must.length),extra,'Kiểm tra · check'); return } var w=must[i], bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/must.length*100)+'%';
+  function show(){ if(!alive()) return; if(i>=must.length){ z26Quiz(must.map(function(w){ return [w[0],w[1]] }),Math.min(8,must.length),extra,'Kiểm tra · check'); return } z115W(u,i); var w=must[i], bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/must.length*100)+'%';
     var sent=w[2]&&w[2]!==w[0]?h('div',{class:'panel z39ctx'},[h('span',{class:'lbl',text:'In a sentence'}),h('div',{class:'row',style:'flex-wrap:nowrap;align-items:center'},[h('div',{style:'flex:1;min-width:0'},z39Mark(w[2],w[0]).concat([h('div',{class:'small muted',text:w[3]||''})])),zPlay(w[2])])]):null;
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+must.length+' · must-know · listen, then say the word and the sentence out loud'}),h('div',{class:'panel fcard',style:'align-items:center;text-align:center'},[z12Pic(w[0],'sm'),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[fcViEl(w[0],w[0].length>14?26:40),zPlay(w[0])]),h('div',{class:'z26en',text:w[1]})]),sent,
+    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+must.length+' · must-know · listen, then say the word and the sentence out loud'}),h('div',{class:'panel fcard wcard',style:'align-items:center;text-align:center'},[z12Pic(w[0],'sm'),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[fcViEl(w[0],w[0].length>14?26:40),zPlay(w[0])]),h('div',{class:'z26en',text:w[1]})]),sent,
       h('button',{class:'btn primary wide',text:'I said it · next',onclick:function(){ i++; show() }}),i>0?h('button',{class:'btn wide',text:'‹ Back',onclick:function(){ i--; show() }}):null]);
     setTimeout(function(){ if(!alive()) return; zSay(w[0],{onend:function(){ setTimeout(function(){ if(alive()&&must[i]===w&&w[2]) zSay(w[2]) },700) }}) },300) }
   show() }
@@ -1407,13 +1407,13 @@ z27Say=function(list,next,score){ var body=zOpen(), tok=Z.tok, i=0, ui=-1, ref='
     var clip=z13Clip(s[0]); if(clip&&rec) loadBundle(clip[0]).then(function(ab){ return z13Decode(ab.slice(clip[1],clip[1]+clip[2])) }).then(function(b){ model=z13Pitch(b) }).catch(function(){});
     var btn=h('button',{class:'btn primary wide',text:'I said it · show me',onclick:function(){ btn.remove(); zSay(s[0]);
       out.appendChild(h('div',{class:'panel rf-reveal'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(s[0],22),zPlay(s[0])]),h('div',{class:'small muted',text:rec?'Now record it, copying the voice. It goes to your teacher.':'Say it once more with the voice.'})]));
-      var graph=h('div',{}), mark=h('div',{class:'row'},[h('button',{class:'btn primary',style:'flex:1',text:'I had it',onclick:function(){ score.s++; score.sn++; i++; show() }}),h('button',{class:'btn',style:'flex:1',text:'Not yet',onclick:function(){ score.sn++; i++; show() }})]);
+      var graph=h('div',{}), mark=h('div',{class:'row'},[h('button',{class:'btn primary',style:'flex:1',text:'I had it',onclick:function(){ if(i<z115N(list)){ score.s++; score.sn++ } i++; show() }}),h('button',{class:'btn',style:'flex:1',text:'Not yet',onclick:function(){ if(i<z115N(list)) score.sn++; z115Again(false,list,i); i++; show() }})]);
       if(rec){ var r=z36Rec(function(bl){ graph.innerHTML=''; if(!bl) return; sent++;
           try{ zRecSave({kind:'unit',ref:ref,target:s[0],prompt:(ui>=0?'Unit '+(ui+1)+' · ':'')+'say it: '+s[1],ok:true,score:0,heard:'',ms:0},bl) }catch(e){}
           bl.arrayBuffer().then(z13Decode).then(function(b){ graph.appendChild(z13Graph(model,z13Pitch(b))) }).catch(function(){ graph.appendChild(h('p',{class:'small muted',text:'Could not draw the pitch line for this recording.'})) }) });
         out.appendChild(h('div',{class:'panel'},[h('span',{class:'lbl',text:'Record · '+(i+1)+' of '+Math.min(Z40.rec,list.length)+' for your teacher'}),r.el,graph])); }
       out.appendChild(mark) }}); if(bar) bar.style.width=Math.round(i/list.length*100)+'%';
-    zSwap(body,[h('span',{class:'lbl',text:(i+1)+' / '+list.length+' · say it out loud first'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('h1',{style:'font-size:24px',text:s[1]})]),btn,out]) }
+    zSwap(body,[h('span',{class:'lbl',text:z115Lab(i,list)+' · say it out loud first'}),h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('h1',{style:'font-size:24px',text:s[1]})]),btn,out]) }
   show() };
 var z27Unit40=z27Unit; z27Unit=function(ui,onDone){ Z39.last=Z27&&Z27.units[ui]; return z27Unit40(ui,onDone) };
 /* teacher tone marks: a note that starts "Tone to fix:" comes back as a shadowing round on Today */
@@ -1618,10 +1618,10 @@ function z49Retell(s,ci,onDone){ var body=zOpen(), tok=Z.tok, ch=s.ch[ci], cid=z
   (ch.lines||[]).filter(function(l,i){ return i===0||l.p===1||i%3===0 }).slice(0,4).forEach(function(l){ hint.appendChild(h('p',{class:'small muted',text:'… '+l.vi.split(' ').slice(0,3).join(' ')+' …'})) });
   var rec=z36Rec(function(b){ blob=b; if(timer){ clearInterval(timer); timer=null } if(b){ sendB.disabled=false; msg.textContent='Listen back once. Then send it, even if it’s messy. Messy is how it starts.' } });
   rec.el.querySelector('button').addEventListener('click',function(){ if(timer) return; var left=secs; clock.textContent=String(left); clock.classList.add('on'); timer=setInterval(function(){ if(tok!==Z.tok){ clearInterval(timer); return } left--; clock.textContent=left>0?String(left):'Time · finish your sentence'; if(left<=0){ clearInterval(timer); timer=null } },1000) });
-  sendB.onclick=function(){ if(!blob) return; sendB.disabled=true; msg.textContent='Sending…'; zRecSave({kind:'retell',ref:cid,prompt:'Retell'+(round===2?' (second time, faster)':'')+': '+(ch.t||s.t),target:fw.join(', ')},blob).then(function(){ st.r=st.r||Date.now(); st.rd=dayKey(); if(round===2) st.r2=Date.now(); tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Sent to Thầy'}),h('h1',{text:'Giỏi lắm!'}),h('p',{class:'muted',text:round===1?'That was the hard part: making it come out of your mouth. One more thing that builds speed: tell it again, in 45 seconds this time. Same story, less time, fewer pauses.':'Second time is always smoother. That smoothness is what you’re training.'}),round===1?h('button',{class:'btn primary wide',text:'Tell it again · 45 seconds',onclick:function(){ z49Retell(s,ci,onDone) }}):null,h('button',{class:'btn wide',text:'Done',onclick:function(){ if(onDone) onDone(); else closeSheet() }})])]) }).catch(function(e){ sendB.disabled=false; msg.textContent='Not sent: '+(e&&e.message||'check your connection') }) };
+  sendB.onclick=function(){ if(!blob) return; sendB.disabled=true; msg.textContent='Sending…'; zRecSave({kind:'retell',ref:cid,prompt:'Retell'+(round===2?' (second time, faster)':'')+': '+(ch.t||s.t),target:fw.map(function(w){ return z114As(w,ch) }).join(', ')},blob).then(function(){ st.r=st.r||Date.now(); st.rd=dayKey(); if(round===2) st.r2=Date.now(); tick(); save(); zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Sent to Thầy'}),h('h1',{text:'Giỏi lắm!'}),h('p',{class:'muted',text:round===1?'That was the hard part: making it come out of your mouth. One more thing that builds speed: tell it again, in 45 seconds this time. Same story, less time, fewer pauses.':'Second time is always smoother. That smoothness is what you’re training.'}),round===1?h('button',{class:'btn primary wide',text:'Tell it again · 45 seconds',onclick:function(){ z49Retell(s,ci,onDone) }}):null,h('button',{class:'btn wide',text:'Done',onclick:function(){ if(onDone) onDone(); else closeSheet() }})])]) }).catch(function(e){ sendB.disabled=false; msg.textContent='Not sent: '+(e&&e.message||'check your connection') }) };
   zSwap(body,[h('span',{class:'lbl',text:round===1?'Day 3 · say it':'Again, faster'}),h('h1',{text:ch.t||s.t}),
     h('p',{class:'muted',text:round===1?'Tell the story out loud in your own words. 3 to 6 sentences. Broken Vietnamese is fine. The only rule: don’t stop. If a word won’t come, say it another way, or skip it and keep going.':'Same story, 45 seconds. Don’t fix mistakes, just keep going.'}),
-    fw.length?h('div',{class:'panel'},[h('span',{class:'lbl',text:'Try to use your words'}),h('div',{class:'row'},fw.map(function(w){ return h('button',{class:'chip',text:w+(C6.gloss[w]?' · '+C6.gloss[w]:''),onclick:function(){ zSay(w) }}) }))]):null,
+    fw.length?h('div',{class:'panel'},[h('span',{class:'lbl',text:'Try to use your words'}),h('div',{class:'row'},fw.map(function(w){ return h('button',{class:'chip',text:z114As(w,ch)+(C6.gloss[w]?' · '+C6.gloss[w]:''),onclick:function(){ zSay(w) }}) }))]):null,
     clock,rec.el,msg,sendB,
     h('button',{class:'btn wide',text:'Stuck? Peek at how it starts',onclick:function(e){ hint.hidden=!hint.hidden }}),hint,
     h('button',{class:'btn wide',text:'Hear the story once more first',onclick:function(){ rec.stop(); zOpenStory(s,ci,function(){ z49Retell(s,ci,onDone) }) }})]) }
@@ -2043,7 +2043,7 @@ function z60Menu(setId){ var body=zOpen(), sets=z60Sets();
   var cur=sets.filter(function(s){ return s.id===(setId||Z60.sel) })[0]||z60Default(sets); Z60.sel=cur.id;
   body.appendChild(h('div',{class:'stack',style:'gap:2px'},[h('h1',{text:'Pick a game'}),h('p',{class:'muted',text:'Same words, different games. Choose the words, then how to play.'})]));
   var chips=h('div',{class:'z60sets'}); sets.forEach(function(s){ chips.appendChild(h('button',{class:'z60set','aria-pressed':String(s===cur),onclick:function(){ z60Menu(s.id) }},[h('b',{text:s.t}),h('span',{text:s.en||''}),h('small',{text:s.words.length+' words'+(s.sents.length?' · '+s.sents.length+' sentences':'')})])) });
-  body.appendChild(chips); setTimeout(function(){ try{ var on=chips.querySelector('[aria-pressed="true"]'); if(on) chips.scrollLeft=Math.max(0,on.offsetLeft-16) }catch(e){} },0);
+  body.appendChild(chips); setTimeout(function(){ try{ var on=chips.querySelector('[aria-pressed="true"]'); if(on) chips.scrollLeft=Math.max(0,chips.scrollLeft+on.getBoundingClientRect().left-chips.getBoundingClientRect().left-16) }catch(e){} },0);
   var grid=h('div',{class:'z60grid'});
   Z60G.forEach(function(g,i){ var ok=z60Ok(g,cur), b=z60Best(cur,g);
     var el=h('button',{class:'z60g',disabled:!ok,style:'--c:'+g.c+';animation-delay:'+(i*.05)+'s',onclick:function(){ z60Play(g.k,cur) }},[h('div',{class:'pv',html:'<svg viewBox="0 0 120 70">'+g.pv+'</svg>'}),h('div',{class:'tx'},[h('b',{text:g.t}),h('i',{text:g.vi}),h('span',{text:ok?g.d:'Not enough sentences in this set yet.'})])]);
@@ -2077,7 +2077,7 @@ function z60Conf(){ var box=h('div',{class:'z60conf','aria-hidden':'true'}), C=[
 function z60Shake(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(function(){ el.classList.remove('no') },450) }
 
 /* Match up: 6 pairs a round, up to 3 rounds. Each row is a word and a meaning (not its own); a matched pair takes one colour. */
-function z60Match(g,set){ var pool=z60Take(set.words,18), rounds=[]; while(pool.length>=4&&rounds.length<3) rounds.push(pool.splice(0,6));
+function z60Match(g,set){ var pool=z60Take(set.words,18), rounds=[]; while(pool.length>=4&&rounds.length<3) rounds.push(z117Six(pool));
   var total=0; rounds.forEach(function(r){ total+=r.length }); var sh=z60Shell(g,set,total), st=sh.st, ri=0;
   function round(){ var R=rounds[ri], selL=null, selR=null, left=R.length, missed={}, nm=0; sh.stage.innerHTML='';
     sh.stage.appendChild(h('p',{class:'z60tip',text:'Tap a word, then its meaning.'+(rounds.length>1?'  Round '+(ri+1)+' of '+rounds.length:'')}));
@@ -2088,7 +2088,7 @@ function z60Match(g,set){ var pool=z60Take(set.words,18), rounds=[]; while(pool.
       else { missed[a.w.vi]=1; missed[b.w.vi]=1; st.miss++; sh.prog(); sh.wrong(a.el); z60Shake(b.el) } }
     Ls.forEach(function(w,i){ var lb=h('button',{class:'z60tile l'},[h('b',{text:w.vi})]); lb.onclick=function(){ zSay(w.vi); if(selL) selL.el.classList.remove('sel'); selL={w:w,el:lb}; lb.classList.add('sel'); check() };
       var r=Rs[i], rb=h('button',{class:'z60tile r'}); if(z60Has(r.vi)) rb.appendChild(z60Pic(r.vi)); rb.appendChild(h('span',{text:z60En(r.en)})); rb.onclick=function(){ if(selR) selR.el.classList.remove('sel'); selR={w:r,el:rb}; rb.classList.add('sel'); check() };
-      grid.appendChild(lb); grid.appendChild(rb) });
+      grid.appendChild(lb); grid.appendChild(rb) }); z117Dup(grid,'.z60tile.r');
     sh.stage.appendChild(grid) }
   round() }
 
@@ -2113,7 +2113,7 @@ function z60Unj(g,set){ var q=shuffle(set.sents.filter(function(s){ return z60Ch
     var ord=words.map(function(_,k){ return k }), tries=0; do{ ord=shuffle(ord); tries++ }while(tries<8&&words.length>1&&ord.every(function(v,k){ return v===k }));
     var line=h('div',{class:'z60line'}), tray=h('div',{class:'z60tray'}), endEl=h('span',{class:'z60endp',text:end});
     var chk=h('button',{class:'btn primary wide',text:'Kiểm tra · check',disabled:true}), msg=h('p',{class:'z60msg'});
-    function upd(){ chk.disabled=solved||tray.children.length>0 }
+    function upd(){ chk.disabled=solved||tray.children.length>0; var got=[].map.call(line.querySelectorAll('.z60w'),function(x){ return x.textContent }), n=got.length, good=!solved&&n>=words.length-1&&got.join(' ').toLowerCase()===words.slice(0,n).join(' ').toLowerCase(); if(good) setTimeout(function(){ if(solved||line.querySelectorAll('.z60w').length!==n) return; if(tray.children.length===1) line.insertBefore(tray.firstChild,endEl); if(!tray.children.length){ chk.disabled=false; chk.onclick() } },n===words.length?120:260) }
     ord.forEach(function(k,n){ var t=h('button',{class:'z60w',style:'--pb:'+Z60P[n%6]+';--pc:'+Z60D[n%6],text:words[k]}); t.onclick=function(){ if(solved) return; if(t.parentNode===tray) line.insertBefore(t,endEl); else tray.appendChild(t); msg.textContent=''; upd() }; tray.appendChild(t) });
     line.appendChild(endEl);
     function win(shown){ solved=true; line.classList.add('ok'); if(!missed&&!shown) st.ok++; st.done++; sh.prog(); if(!shown) sh.right(line); zSay(s.vi); chk.textContent=i+1<q.length?'Tiếp · next':'Xong · finish'; chk.disabled=false; chk.onclick=function(){ i++; show() }; msg.textContent=shown?'This is the order. Say it out loud.':'Đúng rồi! Say it out loud.' }
@@ -2134,9 +2134,9 @@ function z60Find(g,set){ var W=z60Take(set.words,8), q=shuffle(W), sh=z60Shell(g
 /* Fill the gap: a sentence with one piece missing. The English is underneath. Pick the piece. */
 function z60Gap(g,set){ var known={}; set.words.forEach(function(w){ known[w.vi.toLowerCase()]=1 });
   var items=[]; shuffle(set.sents).forEach(function(s){ if(items.length>=8) return; var ck=z60Chunks(s.vi), c=[]; ck.parts.forEach(function(p,i){ var k=p.toLowerCase().replace(/[,;:“”"()]/g,''); if(known[k]&&i>0) c.push(i) }); if(!c.length) ck.parts.forEach(function(p,i){ if(i>0&&!/[,;:“”"()]/.test(p)) c.push(i) }); if(!c.length||ck.parts.length<3) return; items.push({s:s,ck:ck,i:c[Math.floor(Math.random()*c.length)]}) });
-  var sh=z60Shell(g,set,items.length), st=sh.st, qi=0, bank=[]; set.words.forEach(function(w){ bank.push(w.vi) });
+  var sh=z60Shell(g,set,items.length), st=sh.st, qi=0, bank=[], mean={}; set.words.forEach(function(w){ bank.push(w.vi); mean[w.vi.toLowerCase()]=w.en });
   function show(){ if(qi>=items.length){ sh.finish(); return } var it=items[qi], ans=it.ck.parts[it.i], al=ans.toLowerCase(), done=false, missed=false; sh.stage.innerHTML=''; sh.stage.setAttribute('data-a',ans);
-    var opts=shuffle([ans].concat(shuffle(bank.filter(function(x){ return x.toLowerCase()!==al&&it.ck.parts.map(function(p){ return p.toLowerCase() }).indexOf(x.toLowerCase())<0 })).slice(0,3)));
+    var opts=shuffle([ans].concat(shuffle(bank.filter(function(x){ return x.toLowerCase()!==al&&!z117Same(mean[al],mean[x.toLowerCase()])&&it.ck.parts.map(function(p){ return p.toLowerCase() }).indexOf(x.toLowerCase())<0 })).slice(0,3)));
     var line=h('div',{class:'z60gapl'}), blank=h('span',{class:'z60blank',text:'\u00a0'}); it.ck.parts.forEach(function(p,i){ if(i) line.appendChild(document.createTextNode(' ')); if(i===it.i) line.appendChild(blank); else line.appendChild(h('span',{text:p})) }); line.appendChild(h('span',{text:it.ck.end}));
     var nextB=h('button',{class:'btn primary wide',text:qi+1<items.length?'Tiếp · next':'Xong · finish',hidden:true,onclick:function(){ qi++; show() }}), og=h('div',{class:'z60opts two'});
     opts.forEach(function(o,n){ var b=h('button',{class:'z60opt gap',style:'--pb:'+Z60P[n%6]+';--pc:'+Z60D[n%6]},[h('span',{text:o})]); b.setAttribute('data-k',o); b.onclick=function(){ if(done) return; if(o===ans){ done=true; b.classList.add('ok'); blank.textContent=ans; blank.classList.add('ok'); if(!missed) st.ok++; st.done++; sh.prog(); sh.right(line); zSay(it.s.vi); nextB.hidden=false } else { missed=true; st.miss++; sh.prog(); sh.wrong(b); b.classList.add('bad') } }; og.appendChild(b) });
@@ -2147,12 +2147,12 @@ function z60Gap(g,set){ var known={}; set.words.forEach(function(w){ known[w.vi.
 function z60Listen(g,set){ var ws=z60Take(set.words,set.sents.length>=4?6:10).map(function(w){ return {vi:w.vi,en:z60En(w.en),k:'w'} }), ss=set.sents.length>=4?shuffle(set.sents.filter(function(s){ return s.en })).slice(0,4).map(function(s){ return {vi:s.vi,en:s.en,k:'s'} }):[];
   var q=ws.concat(ss), sh=z60Shell(g,set,q.length), st=sh.st, i=0;
   function show(){ if(i>=q.length){ sh.finish(); return } var it=q[i], pool=(it.k==='w'?set.words.map(function(w){ return {vi:w.vi,en:z60En(w.en)} }):set.sents.filter(function(s){ return s.en })).filter(function(x){ return x.vi!==it.vi&&x.en!==it.en });
-    var opts=shuffle([it].concat(shuffle(pool).slice(0,it.k==='w'?3:2))), done=false; sh.stage.innerHTML=''; sh.stage.setAttribute('data-a',it.en);
+    var opts=shuffle([it].concat(it.k==='w'?z117Pick(it,shuffle(pool),3):shuffle(pool).slice(0,2))), done=false; sh.stage.innerHTML=''; sh.stage.setAttribute('data-a',it.en);
     var big=h('button',{class:'z60spk','aria-label':'Play',html:'<svg viewBox="0 0 48 48" width="54" height="54"><path d="M8 18 h8 l11 -9 v30 l-11 -9 h-8 Z" fill="#fff"/><path d="M33 17 q6 7 0 14 M38 11 q11 13 0 26" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>',onclick:function(){ zSay(it.vi) }});
     var reveal=h('div',{class:'z60rev'}), nextB=h('button',{class:'btn primary wide',text:i+1<q.length?'Tiếp · next':'Xong · finish',hidden:true,onclick:function(){ i++; show() }});
     var ol=h('div',{class:'z60opts'+(it.k==='w'?' two':'')});
     opts.forEach(function(o){ var b=h('button',{class:'z60opt'}); if(it.k==='w'&&z60Has(o.vi)) b.appendChild(z60Pic(o.vi)); b.appendChild(h('span',{text:o.en})); b.onclick=function(){ if(done) return; done=true; var ok=o===it; b.classList.add(ok?'ok':'bad'); if(ok){ st.ok++; sh.right(b) } else { st.miss++; sh.wrong(b); [].forEach.call(ol.children,function(c,k){ if(opts[k]===it) c.classList.add('ok') }) }
-        st.done++; sh.prog(); reveal.appendChild(h('b',{text:it.vi})); reveal.appendChild(h('span',{text:it.en})); nextB.hidden=false; if(!ok) zSay(it.vi) }; ol.appendChild(b) });
+        st.done++; sh.prog(); reveal.appendChild(h('b',{text:it.vi})); reveal.appendChild(h('span',{text:it.en})); nextB.hidden=false; if(!ok) zSay(it.vi) }; ol.appendChild(b) }); z117Dup(ol,'.z60opt');
     sh.stage.appendChild(h('div',{class:'z60lis'},[h('div',{class:'z60ring'},[big]),h('span',{class:'lbl',text:(it.k==='w'?'Nghe · which word is it?':'Nghe · what does it mean?')+'  '+(i+1)+' / '+q.length})])); sh.stage.appendChild(ol); sh.stage.appendChild(reveal); sh.stage.appendChild(nextB);
     setTimeout(function(){ if(sh.alive()&&!done) zSay(it.vi) },250) }
   show() }
@@ -2190,15 +2190,15 @@ function z61List(){ var body=zOpen(); body.classList.add('z60b'); body.appendChi
 function z61Read(s,ci){ z61Gloss(); var body=zOpen(), tok=Z.tok, ch=s.ch[ci], cid=zChId(s,ci), showEn=false, playing=false, run=0, sent=[], ens=[]; body.classList.add('z60b'); body.classList.add('z61r');
   function alive(){ return tok===Z.tok&&!$('#sheet').hidden&&document.body.contains(story) }
   body.appendChild(h('div',{class:'sess-top'},[h('button',{class:'x',text:'‹ Stories',onclick:function(){ z61List() }}),h('span',{style:'flex:1'}),h('button',{class:'x',text:'Close',onclick:closeSheet})]));
-  body.appendChild(h('div',{class:'stack',style:'gap:2px'},[h('span',{class:'lbl',text:s.ch.length>1?(s.t+' · '+(ci+1)+' / '+s.ch.length):'Truyện · story'}),h('h1',{text:ch.t}),ch.en?h('p',{class:'muted',text:ch.en}):null]));
-  var playB=h('button',{class:'z61play'}), enB=h('button',{class:'chip','aria-pressed':'false',text:'English'}), hideB=h('button',{class:'chip z68hide','aria-pressed':'false',text:'Ẩn chữ · hide text'}), hideN=h('p',{class:'small muted z68hn',hidden:true,text:'Text hidden. Just listen. Tap “Hiện chữ · show text” when you want to check.'}), slowB=h('button',{class:'chip','aria-pressed':String((S.set.speed||1)<=.75),text:'Slow'});
-  function lab(){ playB.innerHTML=(playing?'<svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="4" width="5" height="16" rx="1.500" fill="#fff"/><rect x="14" y="4" width="5" height="16" rx="1.500" fill="#fff"/></svg><span>Dừng · pause</span>':'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4 L20 12 L7 20 Z" fill="#fff"/></svg><span>Nghe · play the story</span>') }
+  body.appendChild(z116Head(s,ch,h('div',{class:'stack',style:'gap:2px'},[h('span',{class:'lbl',text:s.ch.length>1?(s.t+' · '+(ci+1)+' / '+s.ch.length):(s.rd?'Đọc ngắn · short reader':'Truyện · story')}),h('h1',{text:ch.t}),ch.en?h('p',{class:'muted',text:ch.en}):null])));
+  var playB=h('button',{class:'z61play'}), enB=h('button',{class:'chip','aria-pressed':'false',text:'English'}), hideB=h('button',{class:'chip z68hide','aria-pressed':'false',html:'<em>Ẩn chữ · </em>hide text'}), hideN=h('p',{class:'small muted z68hn',hidden:true,text:'Text hidden. Just listen. Tap “Hiện chữ · show text” when you want to check.'}), slowB=h('button',{class:'chip','aria-pressed':String((S.set.speed||1)<=.75),text:'Slow'});
+  function lab(){ playB.innerHTML=(playing?'<svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="4" width="5" height="16" rx="1.500" fill="#fff"/><rect x="14" y="4" width="5" height="16" rx="1.500" fill="#fff"/></svg><span>Dừng<em> · pause</em></span>':'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4 L20 12 L7 20 Z" fill="#fff"/></svg><span>Nghe<em> · play the story</em></span>') }
   function stop(){ run++; playing=false; lab(); try{ ZS.tok++; stopAudio(); if(speechOK) speechSynthesis.cancel() }catch(e){} sent.forEach(function(x){ x.classList.remove('on') }) }
   function playFrom(i){ stop(); playing=true; lab(); var my=run; (function nx(){ if(my!==run||!alive()) return; if(i>=sent.length){ stop(); return } sent.forEach(function(x){ x.classList.remove('on') }); var el=sent[i]; el.classList.add('on'); try{ el.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} zSay(ch.lines[i].vi,{onend:function(){ if(my!==run) return; i++; setTimeout(nx,380) }}) })() }
   playB.onclick=function(){ if(playing) stop(); else playFrom(0) };
   enB.onclick=function(){ showEn=!showEn; enB.setAttribute('aria-pressed',String(showEn)); ens.forEach(function(e){ e.hidden=!showEn }) };
   slowB.onclick=function(){ var slow=slowB.getAttribute('aria-pressed')!=='true'; S.set.speed=slow?.75:1; save(); slowB.setAttribute('aria-pressed',String(slow)) };
-  function blind(on){ Z68.blind=!!on; story.classList.toggle('z68blind',!!on); hideB.setAttribute('aria-pressed',String(!!on)); hideB.textContent=on?'Hiện chữ · show text':'Ẩn chữ · hide text'; hideN.hidden=!on; enB.disabled=!!on; if(on){ pop.hidden=true; ens.forEach(function(e){ e.hidden=true }) } else ens.forEach(function(e){ e.hidden=!showEn }) }
+  function blind(on){ Z68.blind=!!on; story.classList.toggle('z68blind',!!on); hideB.setAttribute('aria-pressed',String(!!on)); hideB.innerHTML=on?'<em>Hiện chữ · </em>show text':'<em>Ẩn chữ · </em>hide text'; hideN.hidden=!on; enB.disabled=!!on; if(on){ pop.hidden=true; ens.forEach(function(e){ e.hidden=true }) } else ens.forEach(function(e){ e.hidden=!showEn }) }
   hideB.onclick=function(){ blind(!Z68.blind) };
   lab(); body.appendChild(h('div',{class:'z61bar'},[playB,hideB,enB,slowB])); body.appendChild(hideN);
   var story=h('div',{class:'z61story nocolor'}), pop=h('div',{class:'z61pop',hidden:true});
@@ -2209,17 +2209,20 @@ function z61Read(s,ci){ z61Gloss(); var body=zOpen(), tok=Z.tok, ch=s.ch[ci], ci
     pop.appendChild(h('button',{class:'z61ps',onclick:function(){ zSay(l.vi) }},[h('span',{html:PLAY_ICON}),h('div',{},[h('b',{text:l.vi}),l.en?h('span',{text:l.en}):null])]));
     try{ var n103=S.set.tip103||0; if(n103<4){ S.set.tip103=n103+1; pop.appendChild(h('p',{class:'z103tip',text:'Tip: press and drag across a sentence to see what it means as a whole.'})) } }catch(e){}
     if(g&&!S.w[key]) pop.appendChild(h('button',{class:'chip z61sv',text:'+ Save to my cards',onclick:function(ev){ S.w[key]={n:1,reps:0,due:Date.now(),vi:l.vi,en:l.en||'',cid:cid,t:s.t}; save(); ev.target.textContent='Saved ✓'; ev.target.disabled=true }}));
-    zSay(String(phrase).toLowerCase()) }
+    z120Near(pop,sp); zSay(String(phrase).toLowerCase()) }
   function paras(){ if(ch.lines.some(function(l){ return l.p===1 })) return z7Paras(ch); var out=[], cur=null; ch.lines.forEach(function(l,i){ var q=/^[“"]/.test(l.vi), pq=i>0&&/^[“"]/.test(ch.lines[i-1].vi); if(i===0||cur.length>=3||q||pq){ cur=[]; out.push(cur) } cur.push(i) }); return out }
   function tidy(el){ var ns=[].slice.call(el.childNodes); ns.forEach(function(n,i){ if(n.nodeType!==3) return; if(/[“(]\s+$/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/\s+$/,''); var nx=ns[i+1]; if(/[“(]$/.test(n.nodeValue)&&nx&&nx.nodeType===3&&!nx.nodeValue.trim()) nx.nodeValue='' }) }
   paras().forEach(function(idx){ var p=h('p',{class:'z61p'}), en=h('p',{class:'z61en',hidden:true}), et=[];
     idx.forEach(function(li){ var l=ch.lines[li], sp=h('span',{class:'z61sent'},[zGlossSpans(l.vi,function(a,b,c){ tap(a,b,c,li) })]); tidy(sp); sent[li]=sp; p.appendChild(sp); p.appendChild(document.createTextNode(' ')); if(l.en) et.push(l.en) });
-    en.textContent=et.join(' '); ens.push(en); story.appendChild(p); story.appendChild(en) });
+    en.textContent=et.join(' '); ens.push(en); var pc=z116Pic(s,ch,ci,idx); if(pc) story.appendChild(h('div',{class:'z116row'},[z116Img(pc,'z116im'),h('div',{class:'z116tx'},[p,en])])); else { story.appendChild(p); story.appendChild(en) } });
   body.appendChild(story); body.appendChild(pop); if(Z68.blind) blind(true);
   if(ch.qs&&ch.qs.length){ var qs=h('div',{class:'z61qs'},[h('h2',{text:'Câu hỏi · questions'})]); ch.qs.forEach(function(q){ var a=h('div',{class:'z61a',hidden:true},[h('b',{text:q.a||''})]);
       qs.appendChild(h('div',{class:'z61q'},[h('div',{class:'z61qr'},[h('button',{class:'play','aria-label':'Hear the question',html:PLAY_ICON,onclick:function(){ zSay(q.q) }}),h('div',{},[h('b',{text:q.q}),q.en?h('span',{text:q.en}):null])]),h('button',{class:'chip',text:'Say your answer, then tap to check',onclick:function(ev){ a.hidden=false; ev.target.hidden=true; if(q.a) zSay(q.a) }}),a])) }); body.appendChild(qs) }
   var nextI=ci+1<s.ch.length?ci+1:-1;
-  body.appendChild(h('button',{class:'btn primary wide',text:nextI>=0?'Xong · next chapter':'Xong · I read it',onclick:function(){ stop(); (S.st[cid]||(S.st[cid]={n:0})).n++; save(); if(nextI>=0) z61Read(s,nextI); else z61List() }})) }
+  function fin(){ stop(); (S.st[cid]||(S.st[cid]={n:0})).n++; tick(); save() } /* v114: reading counts for the streak too */
+  var nx=nextI>=0?null:z116Next(s.id);
+  if(z116Can(ch)) body.appendChild(h('button',{class:'btn wide z116go',onclick:function(){ fin(); z116Prac(s,ci) }},[h('b',{text:'Luyện · practise this story'}),h('span',{text:'About 3 minutes: build its sentences, fill in the words, say them'})]));
+  body.appendChild(h('button',{class:'btn primary wide',text:nextI>=0?'Xong · next chapter':(nx?'Xong · next: '+nx.s.t:'Xong · I read it'),onclick:function(){ fin(); if(nextI>=0) z61Read(s,nextI); else if(nx) z61Read(nx.s,nx.i); else z61List() }})) }
 Z59.act.sto=function(){ z61List() };
 
 
@@ -2366,7 +2369,7 @@ function z63Svg(sc,mini){ var id='z63k'+sc.id+(mini?'m':''), o='<svg viewBox="0 
 var Z63IC={book:'<path d="M24 13 q-8 -5 -17 -3 v26 q9 -2 17 3 q8 -5 17 -3 V10 q-9 -2 -17 3 Z M24 13 v26"/>',pot:'<path d="M9 22 h30 v8 a10 10 0 0 1 -10 10 h-10 a10 10 0 0 1 -10 -10 Z M5 22 h38 M17 14 q-3 -4 0 -8 M25 14 q-3 -4 0 -8 M33 14 q-3 -4 0 -8"/>',pencil:'<path d="M10 38 l3 -10 l19 -19 l7 7 l-19 19 Z M28 13 l7 7 M10 38 h28"/>',tv:'<rect x="6" y="11" width="36" height="24" rx="4"/><path d="M17 41 h14 M24 35 v6 M20 20 l8 3.500 l-8 3.500 Z"/>',steth:'<path d="M12 6 v12 a8 8 0 0 0 16 0 V6 M20 26 v6 a8 8 0 0 0 16 0 v-4"/><circle cx="36" cy="24" r="4"/>',paper:'<path d="M12 6 h18 l8 8 v28 h-26 Z M30 6 v8 h8 M18 22 h14 M18 29 h14 M18 36 h8"/>',bed:'<path d="M5 36 V14 M5 28 h38 v8 M43 28 v-4 a6 6 0 0 0 -6 -6 H19 v10"/><circle cx="12" cy="22" r="3.500"/>',pill:'<rect x="6" y="16" width="36" height="16" rx="8" transform="rotate(-30 24 24)"/><path d="M19 15.500 l9 15.500"/>',board:'<rect x="6" y="8" width="36" height="24" rx="3"/><path d="M14 40 l6 -8 M34 40 l-6 -8 M13 16 h14 M13 22 h9"/>',laptop:'<rect x="10" y="10" width="28" height="20" rx="3"/><path d="M4 36 h40 l-4 -6 h-32 Z"/>',meet:'<circle cx="14" cy="14" r="5"/><circle cx="34" cy="14" r="5"/><path d="M6 30 q0 -8 8 -8 q8 0 8 8 M26 30 q0 -8 8 -8 q8 0 8 8 M8 38 h32 M24 30 v8"/>',phone:'<path d="M12 6 q-6 2 -4 10 q5 18 22 24 q8 2 10 -4 l-8 -7 l-5 4 q-8 -4 -11 -12 l4 -5 Z"/>',tray:'<path d="M6 30 h36 M10 30 q14 -24 28 0 M24 12 v-3 M18 38 h12 M24 30 v8"/>',eat:'<path d="M8 24 h32 a16 16 0 0 1 -32 0 Z M30 6 L20 24 M36 8 L24 24"/>',cup:'<path d="M10 14 h24 l-3 26 h-18 Z M34 20 h4 a4 4 0 0 1 0 10 h-5 M14 22 h16"/>',knife:'<path d="M10 40 L34 8 q6 10 -4 20 l-8 2 Z M10 40 l8 -10"/>',car:'<path d="M6 30 v-6 l6 -2 l5 -10 h14 l5 10 l6 2 v6 Z M6 30 h36"/><circle cx="14" cy="32" r="4"/><circle cx="34" cy="32" r="4"/>',up:'<path d="M10 40 h8 v-10 h8 v-10 h8 v-10 h6 M30 20 l8 -8 M38 20 v-8 h-8"/>',down:'<path d="M10 8 h8 v10 h8 v10 h8 v10 h6 M30 32 l8 8 M38 32 v8 h-8"/>',money:'<rect x="5" y="13" width="38" height="22" rx="4"/><circle cx="24" cy="24" r="6"/><path d="M11 19 v10 M37 19 v10"/>',cart:'<path d="M4 8 h6 l5 22 h22 l4 -16 H12"/><circle cx="18" cy="38" r="3"/><circle cx="34" cy="38" r="3"/>',box:'<path d="M6 16 l18 -8 l18 8 v18 l-18 8 l-18 -8 Z M6 16 l18 8 l18 -8 M24 24 v18"/>',run:'<circle cx="30" cy="9" r="4"/><path d="M14 22 l8 -6 l8 2 l4 8 l7 2 M26 18 l-4 12 l8 6 l-2 8 M22 30 l-6 6 h-8"/>',walk:'<circle cx="25" cy="8" r="4"/><path d="M25 14 v14 l6 14 M25 28 l-7 14 M17 22 l8 -6 l8 6"/>',ball:'<circle cx="24" cy="24" r="16"/><path d="M24 14 l8 6 l-3 9 h-10 l-3 -9 Z M24 8 v6 M38 18 l-6 2 M34 38 l-5 -9 M14 38 l5 -9 M10 18 l6 2"/>',bench:'<path d="M6 22 h36 M6 28 h36 M10 28 v12 M38 28 v12 M10 22 v-8 M38 22 v-8 M6 14 h36"/>',flex:'<path d="M6 24 h36 M10 16 v16 M38 16 v16 M4 20 v8 M44 20 v8"/>',key:'<circle cx="15" cy="24" r="8"/><path d="M23 24 h20 M36 24 v7 M42 24 v5"/>',bellh:'<path d="M8 34 h32 M10 34 a14 14 0 0 1 28 0 M24 20 v-5 M20 15 h8 M6 40 h36"/>',cal:'<rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19 h34 M16 6 v8 M32 6 v8 M16 28 l5 5 l10 -10"/>',bag:'<rect x="10" y="16" width="28" height="26" rx="4"/><path d="M18 16 v-6 h12 v6 M10 26 h28"/>'};
 function z63Ic(k,c){ return '<svg viewBox="0 0 48 48" fill="none" stroke="'+(c||'#18203A')+'" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round">'+(Z63IC[k]||Z63IC.paper)+'</svg>' }
 function z63Sents(sc){ var out=[]; sc.people.forEach(function(p){ var a=sc.actions.filter(function(x){ return x.k===p.act })[0]; out.push({vi:'Đây là '+z63Lc(p.subj)+'.',en:'This is '+z63Lc(p.ens)+'.',p:p}); if(a) out.push({vi:p.subj+' đang '+a.k+'.',en:p.ens+' is '+a.ing+'.',p:p,a:a}) }); return out }
-Z60.extra.push(function(){ if(!Z63.d) return []; return Z63.d.scenes.map(function(sc){ return {id:'S'+sc.id,t:sc.vi,en:'Scene · '+sc.en,words:sc.people.map(function(p){ return {vi:p.k,en:p.en,ex:'Đây là '+z63Lc(p.subj)+'.',exen:'This is '+z63Lc(p.ens)+'.',pic:z63Av(p.look)} }).concat(sc.actions.map(function(a){ return {vi:a.k,en:a.en,ex:'',exen:'',pic:z70Img(a.k)||z63Ic(a.ic,sc.c)} })),sents:z63Sents(sc).filter(function(s){ return s.vi.split(/\s+/).length>=3 }).map(function(s){ return {vi:s.vi,en:s.en} })} }) });
+Z60.extra.push(function(){ if(!Z63.d) return []; return Z63.d.scenes.map(function(sc){ return {id:'S'+sc.id,t:sc.vi,en:'Scene · '+sc.en,words:sc.people.map(function(p){ return {vi:p.k,en:p.en,ex:'Đây là '+z63Lc(p.subj)+'.',exen:'This is '+z63Lc(p.ens)+'.',pic:(/^x-c-/.test((Z70.map||{})[z70Key(p.k)]||'')?z70Img(p.k):'')||z63Av(p.look)} }).concat(sc.actions.map(function(a){ return {vi:a.k,en:a.en,ex:'',exen:'',pic:z70Img(a.k)||z63Ic(a.ic,sc.c)} })),sents:z63Sents(sc).filter(function(s){ return s.vi.split(/\s+/).length>=3 }).map(function(s){ return {vi:s.vi,en:s.en} })} }) });
 function z63Menu(){ z63Load(function(){ var body=zOpen(); body.classList.add('z60b'); body.appendChild(zTop('Cảnh · scenes',null,null));
   body.appendChild(h('div',{class:'stack',style:'gap:2px'},[h('h1',{text:'Who is this?'}),h('p',{class:'muted',text:'Tap the people in the picture. Hear who they are and what they are doing.'})]));
   var g=h('div',{class:'z63menu'}); Z63.d.scenes.forEach(function(sc){ var st=(S.set.s63||{})[sc.id];
@@ -2518,20 +2521,24 @@ var Z70L=(function(){ var A={hair:'short',shirt:'#2F7BF6'}, C={hair:'pony',shirt
     'học sinh':S,'sinh viên':S,'học viên':{hair:'pony',shirt:'#12A26E'},'bác sĩ':D,'đầu bếp':{hair:'short',shirt:'#FFFFFF',hat:'chef'},'lễ tân':{hair:'pony',shirt:'#2B3A67',tie:'#FFC83D'},'tài xế':{hair:'short',shirt:'#2F7BF6',hat:'cap',hatc:'#2B3A67'},
     'khách':{hair:'short2',shirt:'#F0527A'},'khách hàng':{hair:'long',shirt:'#0FA8A1'},'hành khách':{hair:'long',shirt:'#F0527A'},'bệnh nhân':{hair:'short2',shirt:'#BFD9FF'},'đồng nghiệp':{hair:'long',shirt:'#12A26E'}} })();
 function z70Key(vi){ return String(vi||'').toLowerCase().normalize('NFC') }
+/* v114: a painted picture (x-c-…) wins over the code-drawn figure of that person */
+function z70Ppl(k){ return Z70L[k]&&!(Z70.map&&String(Z70.map[k]||'').indexOf('x-c-')===0)?Z70L[k]:null }
 function z70Has(vi){ var k=z70Key(vi); return !!(Z70L[k]||(Z70.map&&Z70.map[k])||z70Card(k)) }
-function z70Slug(f){ return f?'<img class="z70i" src="img/p/'+f+'.webp" alt="" loading="lazy" decoding="async" draggable="false">':'' }
+/* v114: a painting fills its box; a single object (a key, a bus) stands on a soft painted backdrop: zb-t table, zb-r room, zb-p park, zb-h hill, zb-s sky, zb-w water, zb-d street, zb-n plain */
+function z70Slug(f){ return f?'<img class="z70i'+(f.indexOf('x-')===0?'':' zb zb-'+((Z70.bg||{})[f]||'t'))+'" src="img/p/'+f+'.webp" alt="" loading="lazy" decoding="async" draggable="false">':'' }
 function z70Emo(g){ return Z70.emo&&Z70.emo[String(g||'').replace(/\ufe0f/g,'').trim()]||'' }
 /* older decks mark a card with an emoji instead of a drawing: use the matching picture for those words too */
 function z70Card(k){ if(!Z70.ce){ if(!Z70.emo||typeof C7==='undefined'||!C7.cards||!C7.cards.length) return ''; Z70.ce={}; C7.cards.forEach(function(c){ var f=z70Emo(c.e); if(f&&c.vi){ var q=z70Key(c.vi); if(!Z70.ce[q]) Z70.ce[q]=f } }) } return Z70.ce[k]||'' }
-function z70Img(vi){ var k=z70Key(vi); if(Z70L[k]) return z63Av(Z70L[k]); return z70Slug(Z70.map&&Z70.map[k]||z70Card(k)) }
-var z12Pic70=z12Pic; z12Pic=function(vi,cls){ var p=''; try{ p=z70Img(vi) }catch(e){} if(!p) return z12Pic70(vi,cls); return h('div',{class:'fcpic z12pic '+(cls||'')+' z70p'+(Z70L[z70Key(vi)]?' ppl':''),'aria-hidden':'true',html:p}) };
+function z70Img(vi){ var k=z70Key(vi); if(z70Ppl(k)) return z63Av(Z70L[k]); return z70Slug(Z70.map&&Z70.map[k]||z70Card(k)) }
+var z12Pic70=z12Pic; z12Pic=function(vi,cls){ var p=''; try{ p=z70Img(vi) }catch(e){} if(!p) return z12Pic70(vi,cls); return h('div',{class:'fcpic z12pic '+(cls||'')+' z70p'+(z70Ppl(z70Key(vi))?' ppl':''),'aria-hidden':'true',html:p}) };
 var z60Has70=z60Has; z60Has=function(vi){ return z60Has70(vi)||z70Has(vi) };
 /* menu boxes: every tile gets a picture — by its emoji if it has one, else by its title, else by a pictured word inside the title */
 function z70Tile(t,used){ t=z70Key(t).replace(/\s+/g,' ').trim(); if(!t) return ''; var T=Z70.tile||{}, a=[t].concat(t.split(' · ')), i, n, k, p;
   for(i=0;i<a.length;i++) if(T[a[i]]) return z70Slug(T[a[i]]);
   var m=/^nền tảng (\d+)$/.exec(t);
   if(m&&typeof Z27!=='undefined'&&Z27.units){ var u=Z27.units[+m[1]-1], first='';
-    if(u&&u.w) for(i=0;i<u.w.length;i++){ k=z70Key(u.w[i][0]); if(Z70L[k]) continue; p=z70Slug(Z70.map&&Z70.map[k]); if(!p) continue; if(!first) first=p; if(used&&used[p]) continue; if(used) used[p]=1; return p }
+    if(u&&u.w&&Z70.map&&used) for(i=0;i<u.w.length;i++){ k=String(Z70.map[z70Key(u.w[i][0])]||''); if(k.indexOf('x-c-')!==0) continue; p=z70Slug(k); if(used[p]) continue; used[p]=1; return p } /* v114: a painted one first */
+    if(u&&u.w) for(i=0;i<u.w.length;i++){ k=z70Key(u.w[i][0]); if(z70Ppl(k)) continue; p=z70Slug(Z70.map&&Z70.map[k]); if(!p) continue; if(!first) first=p; if(used&&used[p]) continue; if(used) used[p]=1; return p }
     return first||z70Slug(T['nền tảng']) }
   var ws=a[1]?a[1].split(' '):t.split(' ');
   for(n=Math.min(4,ws.length);n>=2;n--) for(i=0;i+n<=ws.length;i++){ k=ws.slice(i,i+n).join(' '); if(T[k]) return z70Slug(T[k]); if(Z70.map&&Z70.map[k]) return z70Slug(Z70.map[k]) }
@@ -2539,13 +2546,15 @@ function z70Tile(t,used){ t=z70Key(t).replace(/\s+/g,' ').trim(); if(!t) return 
   return '' }
 function z70Deco(){ Z70.q=0; if(!Z70.map) return; var used={};
   [].forEach.call(document.querySelectorAll('.gpic:not(.z70g)'),function(e){ try{
-    var p='', tx=e.textContent; if(tx) p=z70Slug(z70Emo(tx));
-    if(!p){ var par=e.parentNode, b=par&&(par.querySelector('b')||par.querySelector('h2,h3')); if(b) p=z70Tile(b.textContent,used) }
-    if(p){ e.innerHTML=p; e.classList.add('z70g') } else if(!tx) e.classList.add('z70g','z70none') }catch(x){} });
-  [].forEach.call(document.querySelectorAll('.settile:not(.z70s)'),function(t){ try{ t.classList.add('z70s'); if(t.querySelector('.gpic,.z12pic,.z70i,svg')) return; var b=t.querySelector('b'); var p=b&&z70Tile(b.textContent,used); if(p) t.insertBefore(h('span',{class:'gpic z70g','aria-hidden':'true',html:p}),t.firstChild) }catch(x){} }) }
+    var p='', tx=e.textContent, par=e.parentNode, b=par&&(par.querySelector('b')||par.querySelector('h2,h3')), own=b&&z117Own(b.textContent); p=z70Slug(own||(tx&&((Z70.ico||{})[tx.replace(/\ufe0f/g,'').trim()]||z70Emo(tx)))||'');
+    if(!p&&b) p=z70Tile(b.textContent,used);
+    if(p){ e.innerHTML=p; e.classList.add('z70g'); if(par&&par.classList.contains('settile')&&par.firstElementChild===e) par.classList.add('z117') } else if(!tx) e.classList.add('z70g','z70none') }catch(x){} });
+  [].forEach.call(document.querySelectorAll('.settile:not(.z70s)'),function(t){ try{ t.classList.add('z70s'); if(t.querySelector('.gpic,.z12pic,.z70i,svg')) return; var b=t.querySelector('b'); var p=b&&z70Tile(b.textContent,used); if(p){ t.insertBefore(h('span',{class:'gpic z70g','aria-hidden':'true',html:p}),t.firstChild); t.classList.add('z117') } }catch(x){} }) }
+/* the painting named for this menu box, if there is one: whole title first, then each part of it */
+function z117Own(t){ t=z70Key(t).replace(/\s+/g,' ').trim(); var T=Z70.tile||{}, a=[t].concat(t.split(' · ')), i; for(i=0;i<a.length;i++) if(T[a[i]]&&T[a[i]].indexOf('x-c-')===0) return T[a[i]]; return '' }
 function z70Kick(){ if(Z70.q) return; Z70.q=1; (window.requestAnimationFrame||setTimeout)(z70Deco) }
 try{ new MutationObserver(z70Kick).observe(document.documentElement,{childList:true,subtree:true}) }catch(e){}
-fetch('data/pics.json').then(function(r){ return r.json() }).then(function(j){ Z70.map=j.map||{}; Z70.emo=j.emo||{}; Z70.tile=j.tile||{}; Z70.vague=j.vague||[]; Z70.kw=j.kw||{}; Z70.sym=j.sym||[]; Z70.ok=j.ok||[]; Z70.no=j.no||[]; /* v83, v84, v86 */ try{ renderAll() }catch(e){} z70Kick() }).catch(function(){ Z70.map={} });
+fetch('data/pics.json').then(function(r){ return r.json() }).then(function(j){ Z70.map=j.map||{}; Z70.emo=j.emo||{}; Z70.tile=j.tile||{}; Z70.ico=j.ico||{}; Z70.bg=j.bg||{}; Z70.vague=j.vague||[]; Z70.kw=j.kw||{}; Z70.sym=j.sym||[]; Z70.ok=j.ok||[]; Z70.no=j.no||[]; /* v83, v84, v86 */ try{ renderAll() }catch(e){} z70Kick() }).catch(function(){ Z70.map={} });
 
 /* ===== 71 · the last old drawings, brought up to the shaded style =====
    Thầy Tâm (Home welcome, game mascot, the round avatar) is now one of our shaded people with a waving arm.
@@ -2862,7 +2871,7 @@ function z74Review(o){ o=(o&&o.pool)?o:{}; /* v81: o = {pool,R,title,n,done,back
   if(P.length<4){ stage.appendChild(h('div',{class:'panel'},[h('p',{text:'Finish your first lesson and the review opens with its words.'}),h('button',{class:'btn primary wide',text:'OK',onclick:closeSheet})])); return }
   var q=P.map(function(x){ return {x:x,s:(R.miss[x.vi]||0)*3+Math.random()*2+(1-x.o/P.length)} }).sort(function(a,b){ return b.s-a.s }).slice(0,o.n||12).map(function(a){ return a.x }); q=shuffle(q);
   var qi=0, ok=0, missed=[];
-  function others(it,n){ return shuffle(P.filter(function(x){ return x!==it&&x.en!==it.en&&x.vi.toLowerCase()!==it.vi.toLowerCase() })).slice(0,n) }
+  function others(it,n){ return z117Pick(it,shuffle(P.filter(function(x){ return x!==it&&x.en!==it.en&&x.vi.toLowerCase()!==it.vi.toLowerCase() })),n) }
   function kindOf(it,i){ var parts=it.xv?z74Parts(it.xv):[], hasW=it.xv&&it.xv.toLowerCase().indexOf(it.vi.toLowerCase())>=0&&it.xv.split(/\s+/).length>=3, k=['hear','gap','pick','order'][i%4]; if(k==='gap'&&!hasW) k='pick'; if(k==='order'&&!(parts.length>=3&&parts.length<=8)) k='hear'; return k }
   function ask(){ if(qi>=q.length){ fin(); return } var it=q[qi], kind=kindOf(it,qi), done=false, miss=false, rev=h('div',{class:'z62rev'});
     function right(){ done=true; ok+=miss?0:1; if(miss){ missed.push(it); R.miss[it.vi]=(R.miss[it.vi]||0)+1 } else if(R.miss[it.vi]){ R.miss[it.vi]--; if(R.miss[it.vi]<=0) delete R.miss[it.vi] } qi++; try{ z60Fx('ok') }catch(e){}
@@ -2877,7 +2886,7 @@ function z74Review(o){ o=(o&&o.pool)?o:{}; /* v81: o = {pool,R,title,n,done,back
           if(put.length===parts.length){ if(put.map(function(x){ return x.w }).join(' ')===parts.join(' ')){ line.classList.add('right'); right() } else { wrong(line); setTimeout(function(){ if(!alive()||done) return; put=[]; line.innerHTML=''; [].forEach.call(bank.children,function(c){ c.disabled=false }) },700) } } }; bank.appendChild(b) }) }
     else { var opts=shuffle([it].concat(others(it,3)));
       if(kind==='hear') stage.appendChild(h('button',{class:'z60hear',style:'align-self:center',html:PLAY_ICON+'<span>Nghe lại · hear it again</span>',onclick:function(){ zSay(it.vi) }}));
-      else if(kind==='pick'){ var c=h('div',{class:'z74clue big'}); try{ if(z74Help()!=='en'&&z70Has(it.vi)) c.appendChild(z12Pic(it.vi,'sm')) }catch(e){} if(!(z74Help()==='pic'&&c.firstChild)) c.appendChild(h('b',{text:it.en})); stage.appendChild(c) }
+      else if(kind==='pick'){ var c=h('div',{class:'z74clue big'}); try{ if(z74Help()!=='en'&&z70Has(it.vi)&&!(z74Help()==='pic'&&z83Vague(it.vi))) c.appendChild(z12Pic(it.vi,'sm')) }catch(e){} if(!(z74Help()==='pic'&&c.firstChild)) c.appendChild(h('b',{text:it.en})); stage.appendChild(c) }
       else { var ix=it.xv.toLowerCase().indexOf(it.vi.toLowerCase()); stage.appendChild(h('div',{class:'z74clue big'},[h('b',{text:it.xv.slice(0,ix)+'_____'+it.xv.slice(ix+it.vi.length)}),h('span',{text:it.xe||''})])) }
       var g=h('div',{class:'z73opts word'}); opts.forEach(function(o){ var b=h('button',{class:'z73o z74o','data-k':o.vi},[h('b',{text:kind==='hear'?o.en:o.vi})]); b.onclick=function(){ if(done||b.classList.contains('wrong')) return; if(o===it){ b.classList.add('right'); right() } else { b.classList.add('wrong'); wrong(b) } }; g.appendChild(b) }); stage.appendChild(g);
       if(kind==='hear') zSay(it.vi) }
@@ -3165,7 +3174,7 @@ function z80Book(){ var body=zOpen(); body.classList.add('z60b'); body.appendChi
 var z59Hub80=z59Hub; z59Hub=function(){ z59Hub80(); try{ var hub=$('#z-hub'); if(!hub) return; hub.classList.add('z80');
     var day=hub.querySelector('.z59day'), grid=hub.querySelector('.z59grid'); if(day&&grid){ hub.insertBefore(day,grid); var hd=day.querySelector('.z59dh'), pth=z80Path(); if(pth&&hd) day.insertBefore(pth,hd.nextSibling) }
     if(grid&&!hub.querySelector('.z80rooms')) hub.insertBefore(h('h2',{class:'z80rooms',text:'Luyện tập · practice rooms'}),grid);
-    if(!S.set.tip80&&grid) hub.insertBefore(h('p',{class:'z80tip',text:'Mẹo · tip: tap any Vietnamese word in a sentence to hear it and see what it means.'}),hub.querySelector('.z80rooms'));
+    if(!S.set.tip80&&grid) hub.insertBefore(h('p',{class:'z80tip',text:'Mẹo · tip: tap any Vietnamese word to hear it and see the English. If the word is on a button, hold it, or right-click it.'}),hub.querySelector('.z80rooms'));
     var m=hub.querySelector('.z59more.z74strip'); if(m&&!m.querySelector('.z74-book')){ var b=h('button',{class:'z74b z74-book',onclick:function(){ z80Book() }},[h('span',{class:'pi',html:z70Slug('books')}),h('b',{text:'Sổ tay'}),h('small',{text:'Handbook'})]); m.insertBefore(b,m.querySelector('.z74-all')) } }catch(e){} };
 try{ var I80=z74Items; z74Items=function(){ var a=I80(); try{ a[0][1].push(['Sổ tay','Handbook: tones, patterns, word list','handbook reference tones patterns dictionary word list so tay look up','books',function(){ z80Book() }]) }catch(e){} return a } }catch(e){}
 
@@ -3254,7 +3263,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=113;
+var Z99V=114;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -3327,7 +3336,7 @@ var speak101=speak; speak=function(text,o){ var c=z102List(text); Z102V=c?pick(c
    The sentence is read from the whole block of text around the word, so bold words, links or a "Name:" in front do not break it. */
 var Z103={s:null,busy:null};
 function z103Load(){ if(Z103.s) return Promise.resolve(Z103.s); if(Z103.busy) return Z103.busy;
-  try{ Z103.busy=fetch('data/sent.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.s) throw 0; Z103.s=j.s; return j.s }).catch(function(){ Z103.busy=null; return null }) }catch(e){ Z103.busy=null; return Promise.resolve(null) } return Z103.busy }
+  try{ Z103.busy=fetch('data/sent.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.s) throw 0; Z103.s=j.s; Z103.w=j.w||{}; Z103.o=j.o||{}; Z103.z={}; String(j.z||'').split(' ').forEach(function(k){ if(k) Z103.z[k]=1 }); try{ z114Gloss() }catch(e){} return j.s }).catch(function(){ Z103.busy=null; return null }) }catch(e){ Z103.busy=null; return Promise.resolve(null) } return Z103.busy }
 function z103Name(t){ return String(t||'').replace(/^\s*[^:“”"|·]{1,24}:\s+(?=\S)/,'') }
 function z103En(t){ var k=z79K(t); if(!k) return ''; var s=Z103.s||{}; if(s[k]) return s[k]; var k2=z79K(z103Name(t)); if(k2&&s[k2]) return s[k2];
   try{ var cs=(S.set.myc13||[]).concat(C7.cards||[]); for(var i=0;i<cs.length;i++){ var c=cs[i]; if(c&&c.vi&&c.en&&(z79K(c.vi)===k||z79K(c.vi)===k2)) return String(c.en) } }catch(e){} return '' }
@@ -3355,7 +3364,7 @@ var z80Show103=z80Show; z80Show=function(w){ var f=w&&w.range?z103Find(w):null; 
   try{ var p=Z80.pop; if(!p||!f) return; var row=p.querySelector('.z80row');
     if(row) Array.prototype.slice.call(row.querySelectorAll('.chip')).forEach(function(c){ if(/^▶ /.test(c.textContent||'')) c.remove() });   /* the old "▶ the whole line" chip: the sentence box below plays it too */
     var box=z103Box(f); if(row){ p.insertBefore(box,row); if(!row.children.length) row.remove() } else p.appendChild(box) }catch(e){} };
-try{ setTimeout(function(){ z103Load() },6000) }catch(e){}
+try{ setTimeout(function(){ z103Load() },1200) }catch(e){}
 
 /* ===== 103b · Highlight to see the whole meaning. Everywhere in the app, stories too: tap one word for that word (as before),
    or press and drag to highlight a sentence or a few words and see what they mean together. The meaning comes from data/sent.json:
@@ -3536,11 +3545,14 @@ function z112Words(t){ return tokens(t).filter(isWord).map(function(w,i){ return
 function z112EnSw(redraw){ var en=!!S.set.th108en; return h('button',{class:'chip','aria-pressed':String(en),text:en?'English: on':'English: off',onclick:function(){ S.set.th108en=!en; save(); redraw() }}) }
 function z112Line(t,en,size,force){ return h('div',{class:'z112ln'},[h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(t,size||22,false),zPlay(t)]),en&&(force||S.set.th108en)?h('p',{class:'z108en2',text:en}):null]) }
 
+/* v114: a picture for each word of the pair. pa / pb in data/opposites.json = the picture to use when the word's own one is missing or does not show the contrast */
+function z112Im(p,k,cls){ try{ var f=p['p'+k]||z117Src(p[k]); return f?h('div',{class:'fcpic z12pic '+(cls||'sm')+' z70p z112im','aria-hidden':'true',html:z70Slug(f)}):null }catch(e){ return null } }
+var Z112C={do:'x-c-moi',ng:'x-c-vui',no:'x-c-rong',y:'x-c-k-ngon',v:'x-c-mo2'};
 function z112Start(){ var body=zOpen(), tok=Z.tok; body.appendChild(zTop('Từ trái nghĩa · opposites and questions',null,null)); body.appendChild(h('p',{class:'muted',text:'Loading…'}));
   z112Load(function(D){ if(tok!==Z.tok||$('#sheet').hidden) return; if(!D){ zSwap(body,[h('p',{class:'muted',text:'The word list did not load. Check the internet and open this again.'}),h('button',{class:'btn wide',text:'Try again',onclick:z112Start})]); return }
     var ps=D.pairs, seen=ps.filter(function(p){ return S.srs[z112Id(p)] }), due=ps.filter(function(p){ return isDue(z112Id(p)) }).length;
-    var g=h('div',{class:'z18grid'}); D.groups.forEach(function(G){ var it=ps.filter(function(p){ return p.g===G[0] }), n=it.filter(function(p){ return S.srs[z112Id(p)] }).length;
-      g.appendChild(h('button',{class:'z18tile'+(n===it.length?' done':''),onclick:function(){ z112Pairs(it) }},[h('b',{text:G[1]}),h('span',{class:'small muted',text:G[2]+' · '+n+' / '+it.length})])) });
+    var g=h('div',{class:'z18grid z112g'}); D.groups.forEach(function(G){ var it=ps.filter(function(p){ return p.g===G[0] }), n=it.filter(function(p){ return S.srs[z112Id(p)] }).length;
+      g.appendChild(h('button',{class:'z18tile'+(n===it.length?' done':''),onclick:function(){ z112Pairs(it) }},[z112Im({pc:Z112C[G[0]]},'c'),h('b',{text:G[1]}),h('span',{class:'small muted',text:G[2]+' · '+n+' / '+it.length})])) });
     zSwap(body,[h('h1',{text:'Từ trái nghĩa'}),h('p',{class:'muted',text:'Learn two opposite words together, put them in a sentence, then answer and ask questions with them.'}),
       h('div',{class:'row z108sw'},[z112EnSw(z112Start)]),
       h('button',{class:'btn primary wide',text:'Bắt đầu · start '+Z112N+' pairs',onclick:function(){ z112Pairs(ps) }}),
@@ -3582,15 +3594,15 @@ function z112Run(q,label,again,nPairs){ var body=zOpen(), tok=Z.tok, i=0, got=0,
     function done(){ if(!skip.parentNode) return; bank.remove(); skip.remove(); line.remove(); out.appendChild(h('div',{class:'panel z108q'},[z112Line(vi,'',22)])); say(vi);
       out.appendChild(h('p',{class:'small muted',style:'text-align:center',text:bad>2?'Say it out loud twice, then go on.':'Đúng rồi! Now say it out loud.'})); out.appendChild(act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ next(bad<=2) }})])) }
     z7Shuffle(W.map(function(w,k){ return k })).forEach(function(k){ var b=h('button',{class:'z112w',text:W[k],onclick:function(){ if(b.disabled) return;
-        if(W[k]===W[at]){ b.disabled=true; line.appendChild(h('span',{text:W[k]})); at++; if(at===W.length) done() }
+        if(W[k]===W[at]){ b.disabled=true; line.appendChild(h('span',{text:W[k]})); at++; if(at===W.length) done(); else if(at===W.length-1){ var r=[].filter.call(bank.children,function(x){ return !x.disabled })[0]; if(r) r.click() } }   /* v114: the last word drops in by itself */
         else { bad++; b.classList.add('bad'); setTimeout(function(){ b.classList.remove('bad') },450) } }}); bank.appendChild(b) });
     return [h('div',{class:'panel fcard z12rc z108en'},[h('div',{class:'z12prompt',text:en}),line]),bank,out,skip] }
   function show(){ if(!alive()) return; kill(); if(i>=q.length) return end(); var x=q[i], p=x.p, L, k, bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
     if(x.k==='see'){ L='1 · Hai từ · see the pair';
-      k=[h('div',{class:'z112two'},[['a','sa'],['b','sb']].map(function(s){ return h('div',{class:'panel z112side'},[z112Line(p[s[0]],p[s[0]+'En'],28,true),z112Line(p[s[1]],p[s[1]+'En'],18,true)]) })),
+      k=[h('div',{class:'z112two'},[['a','sa'],['b','sb']].map(function(s){ return h('div',{class:'panel z112side'},[z112Im(p,s[0]),z112Line(p[s[0]],p[s[0]+'En'],28,true),z112Line(p[s[1]],p[s[1]+'En'],18,true)]) })),
         p.n?h('p',{class:'small muted',style:'text-align:center',text:p.n}):null,act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ next(true) }})])]; say(p.a+', '+p.b) }
     else if(x.k==='opp'){ var A=x.flip?'b':'a', B=x.flip?'a':'b'; L='2 · Trái nghĩa · say the opposite';
-      k=speak({card:[z112Line(p[A],p[A+'En'],30),h('p',{class:'small muted',text:'What is the opposite?'})],target:p[B],mic:'🎤 Say the opposite',show:'Show the opposite',say:p[B],answer:[h('div',{class:'panel z108q'},[z112Line(p[B],p[B+'En'],28,true)])]}); say(p[A]) }
+      k=speak({card:[z112Im(p,A),z112Line(p[A],p[A+'En'],30),h('p',{class:'small muted',text:'What is the opposite?'})],target:p[B],mic:'🎤 Say the opposite',show:'Show the opposite',say:p[B],answer:[h('div',{class:'panel z108q'},[z112Im(p,B),z112Line(p[B],p[B+'En'],28,true)])]}); say(p[A]) }
     else if(x.k==='bld'){ L='3 · Đặt câu · build the sentence'; k=x.flip?build(p.sb,p.sbEn):build(p.sa,p.saEn) }
     else { var P=z112Pat(x.q.p), hint=h('div',{class:'z112pat'},[h('b',{text:P[1]}),h('span',{class:'small muted',text:P[2]})]);
       if(x.k==='ans'){ L=(nPairs?'4 · ':'')+'Trả lời · answer the question';
@@ -3599,7 +3611,7 @@ function z112Run(q,label,again,nPairs){ var body=zOpen(), tok=Z.tok, i=0, got=0,
       else { L=(nPairs?'5 · ':'')+'Đặt câu hỏi · ask the question';
         k=speak({card:[h('span',{class:'lbl',text:'The answer is'}),z112Line(x.q.a,x.q.aEn,24),h('p',{class:'small muted',text:'What was the question?'}),hint],target:x.q.q,mic:'🎤 Hỏi · ask the question',show:'Show the question',say:x.q.q,
           answer:[h('div',{class:'panel z108q'},[z112Line(x.q.q,x.q.qEn,22)])]}); say(x.q.a) } }
-    zSwap(body,[h('div',{class:'row between'},[h('span',{class:'lbl',text:L}),z112EnSw(show)])].concat(k)) }
+    zSwap(body,[h('div',{class:'row between'},[h('span',{class:'lbl',text:L}),/^(see|bld)$/.test(x.k)?null:z112EnSw(show)])].concat(k)) }   /* v114: these two steps always show the English, so no switch there */
   body.appendChild(zTop(label,0,['Back',z112Start])); show() }
 
 /* where it is listed: the Practice page and Find anything */
@@ -3618,3 +3630,342 @@ function z113Save(msg){ var name=z113Name(), txt=z113Data(), done=function(){ S.
 function z113Panel(){ var t=S.set.copy113, msg=h('p',{class:'small muted',text:t?'Last copy: '+new Date(t).toLocaleDateString():'No copy made on this device yet.'});
   return h('div',{class:'panel',id:'z113'},[h('span',{class:'lbl',text:'Keep a copy'}),h('p',{class:'small muted',text:'Makes one small file with all your progress. Save it to Google Drive or Files once a month. It has no recordings and not your sign-in code.'}),h('button',{class:'btn wide',text:'Save a copy of my progress',onclick:function(){ z113Save(msg) }}),msg]) }
 var z8RenderProg113=z8RenderProg; z8RenderProg=function(){ z8RenderProg113(); try{ var el=$('#z-prog'); if(!el||$('#z113')) return; el.insertBefore(z113Panel(),$('#z31fresh')||null) }catch(e){} };
+
+/* ===== 114 · every word, everywhere =====
+   Asked by Ben (25 Dec 2026): go through the missing English meanings and the tap-to-translate behaviour.
+   Before: tapping a word in a drill only played it, words on buttons and answers could not be looked up at all, a phrase could run
+   across a comma, about 430 words had no meaning, and story words used a smaller word list than the rest of the app.
+   Now there is one word list (cards, units, glosses, plus "w" and "o" in data/sent.json, made from src/sent/words.tsv) and one card:
+     - tap a word in any text, drills included
+     - press and hold (or right-click) a word on a button, an answer, or a line that does something else when tapped
+     - once a question is answered, a normal tap on an answer opens the card too
+     - tap the same word again inside a phrase for just that one word; the parts of a phrase are listed under it
+     - on a laptop the card opens next to the word, on a phone at the bottom; Esc closes the card first, not the whole lesson
+   Words of a hidden story (Z68.blind) stay hidden. Test: src/tests/t114.mjs, audit of every screen: src/tests/audit114.mjs */
+var Z114={cur:null,r:null,sw:0,tm:0,h:null,g:null,d:null,raf:0};
+var Z114W=/[^\s.,!?…;:"“”„()\[\]{}·•|\/\\—–\-+=<>→←↑↓▶✓✕×*&%$#@~^0-9]+/g;
+/* words that are written the same in English: in a text without Vietnamese marks around them they are English */
+var Z114EN={}; 'a ai an at atm ban bay ben bi bun ca can canada california arizona con david do em gay gym ha hana hang hay ho him in jake karaoke kia la landmark len leo long lung may me menu mike no o on online peter phoenix piano pin sang say shipper sim size so song sung taxi ten the them then thin thu tim tin to tom ton tong tranh u vi walker wifi yoga zalo grab am'.split(' ').forEach(function(w){ Z114EN[w]=1 });
+var Z114ST={}; 'the and for you with not are was that this from who what very has have its can too more'.split(' ').forEach(function(w){ Z114ST[w]=1 });
+function z114Vn(w){ return Z80VN.test(String(w).normalize('NFC')) }
+/* the one word list */
+var z80Dict114=z80Dict; z80Dict=function(){ var d=z80Dict114(); if(Z103.w&&Z114.d!==d){ Object.keys(Z103.o||{}).forEach(function(k){ d[k]=Z103.o[k] }); Object.keys(Z103.w).forEach(function(k){ if(!d[k]) d[k]=Z103.w[k] }); Z114.d=d } return d };
+function z114Gloss(){ if(!Z103.w||typeof C6==='undefined'||!C6.gloss||Z114.g===C6.gloss) return; try{ z61Gloss() }catch(e){} var G=C6.gloss; Object.keys(Z103.o||{}).forEach(function(k){ G[k]=Z103.o[k] }); Object.keys(Z103.w).forEach(function(k){ if(!G[k]) G[k]=Z103.w[k] }); Z114.g=G }
+var zGlossSpans114=zGlossSpans; zGlossSpans=function(){ try{ z114Gloss() }catch(e){} return zGlossSpans114.apply(this,arguments) };
+/* the text of the block around a text node (inline pieces joined, a line break where a block or a <br> ends), with a map back to the nodes */
+function z114Block(node,off){ var b=node.parentNode; while(b&&b!==document.body&&b.nodeType===1&&z103Inline(b)) b=b.parentNode; if(!b||b===document.body) b=node.parentNode;
+  var T='', map=[], pos=-1, last=null, tw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null), n;
+  while((n=tw.nextNode())){ if(n.nodeType===1){ if(n.tagName==='BR') T+='\n'; continue }
+    var p=n.parentNode; while(p&&p!==b&&z103Inline(p)) p=p.parentNode; if(last!==null&&p!==last) T+='\n'; last=p; if(n===node) pos=T.length+off; map.push([T.length,n]); T+=n.nodeValue }
+  return pos<0?null:{t:T,p:pos,m:map} }
+z103Text=function(node,off){ var r=z114Block(node,off); return r?{t:r.t,p:r.p}:null };
+function z114Pt(m,i,end){ for(var k=m.length-1;k>=0;k--) if(end?i>m[k][0]:i>=m[k][0]) return [m[k][1],Math.min(i-m[k][0],m[k][1].nodeValue.length)]; return [m[0][1],0] }
+function z114Sent(en){ return /[.?!]\)?$/.test(String(en).trim())||/\b(I|you|he|she|we|they|it's|I'm|you're|is|are|am)\b/.test(String(en).split(';')[0]) }   /* a whole sentence on a card, not a word */
+function z114Stem(v){ var o={}; String(v).replace(/\([^)]*\)/g,'').toLowerCase().replace(/[a-z]{3,}/g,function(x){ if(!Z114ST[x]) o[x.replace(/(ing|ed|es|s|y|ie|e)$/,'')]=1; return x }); return o }
+function z114Share(a,b){ var x=z114Stem(a), y=z114Stem(b); return Object.keys(x).some(function(k){ return y[k] }) }
+function z114Short(en){ var s=String(en).split(';').slice(0,2).join(';').trim(); if(s.length>34) s=String(en).split(';')[0].trim(); return s.length>40?s.slice(0,38).replace(/\s+\S*$/,'')+'…':s }
+/* the word at a place in the text: the longest known word or phrase that holds it, never across a comma, a dot or a line */
+function z114Read(node,off,sure){ var B=z114Block(node,off); if(!B) return null; var T=B.t, toks=[], m, ti=-1, i; Z114W.lastIndex=0;
+  while((m=Z114W.exec(T))) toks.push({w:m[0],a:m.index,b:m.index+m[0].length});
+  for(i=0;i<toks.length;i++) if(B.p>=toks[i].a&&B.p<=toks[i].b){ ti=i; break } if(ti<0) return null;
+  function cut(j){ var s=T.slice(toks[j].b,toks[j+1].a); return /[^\s\-]/.test(s)||/\n/.test(s) }
+  var lo=ti, hi=ti; while(lo>0&&!cut(lo-1)) lo--; while(hi<toks.length-1&&!cut(hi)) hi++;
+  var D=z80Dict(), K=toks.map(function(t){ return z79K(t.w) });
+  if(!sure&&!z114Vn(toks[ti].w)){ if(!D[K[ti]]) return null; var marks=false, odd=false, plain=true;
+    for(i=lo;i<=hi;i++){ if(z114Vn(toks[i].w)) marks=true; else if(!D[K[i]]) odd=true; if(!Z114EN[K[i]]) plain=false }
+    if(odd){ if(Z114EN[K[ti]]||!((ti>lo&&z114Vn(toks[ti-1].w))||(ti<hi&&z114Vn(toks[ti+1].w)))) return null } else if(!marks&&plain) return null }
+  var seg=T.slice(toks[lo].a,toks[hi].b).replace(/\s+/g,' ').trim();
+  function word(a,b){ var g=document.createRange(), s=z114Pt(B.m,toks[a].a,false), e=z114Pt(B.m,toks[b].b,true); g.setStart(s[0],s[1]); g.setEnd(e[0],e[1]);
+    var w={vi:T.slice(toks[a].a,toks[b].b).replace(/\s+/g,' '),en:D[K.slice(a,b+1).join(' ')]||'',range:g,line:seg}; if(!w.en&&a===b&&/^[A-ZÀ-ỸĐ]/.test(w.vi)) w.name=1; return w }
+  var best=null; for(var len=Math.min(4,hi-lo+1);len>=2&&!best;len--) for(var a=Math.max(lo,ti-len+1);a<=ti&&a+len-1<=hi;a++){ var e0=D[K.slice(a,a+len).join(' ')]; if(e0&&!(len>2&&z114Sent(e0))){ best=[a,a+len-1]; break } }
+  var one=word(ti,ti); if(!best) return one.en?one:z114Half(one,K[ti],node);
+  var w=word(best[0],best[1]), n=best[1]-best[0]+1, parts=[];
+  if(n===2){ var p1=D[K[best[0]]], p2=D[K[best[1]]]; if(p1&&p2&&(z114Share(w.en,p1)||z114Share(w.en,p2))) parts=[[best[0],best[0]],[best[1],best[1]]] }
+  else for(i=best[0];i<=best[1];){ for(len=Math.min(n-1,best[1]-i+1);len>1;len--) if(D[K.slice(i,i+len).join(' ')]) break; if(D[K.slice(i,i+len).join(' ')]) parts.push([i,i+len-1]); i+=len }
+  var fam={whole:function(){ var x=word(best[0],best[1]); x.fam=fam; x.one=one; return x },en:w.en,vi:w.vi,parts:parts.map(function(q){ var x=word(q[0],q[1]); return {vi:x.vi,en:x.en,go:function(){ x.fam=fam; x.part=1; return x }} })};
+  w.fam=fam; if(one.en||one.name){ one.fam=fam; one.part=1; w.one=one } return w }
+/* a tile can hold half of a word that means nothing on its own (phê, gòn, xế): say which word it belongs to, first the one whose other half is on the same screen */
+function z114Half(w,k,node){ try{ var D=z80Dict(), cap=/^[A-ZÀ-ỸĐ]/.test(w.vi); if(Z114.hd!==D||Z114.hw!==Z103.w){ var H={}; Object.keys(D).forEach(function(x){ var p=x.split(' '); if(p.length>1&&p.length<5&&!(p.length>2&&z114Sent(D[x]))) p.forEach(function(q){ (H[q]=H[q]||[]).push(x) }) }); Z114.hd=D; Z114.hw=Z103.w; Z114.hm=H }
+    if((Z103.z||{})[k]){ w.name=0; w.snd=1; return w } var L=Z114.hm[k]; if(!L) return w; var e=node.nodeType===1?node:node.parentNode, box=(e.closest&&e.closest('#sheet-body,.view'))||document.body, t=z79K(box.textContent), n=function(x){ return x.split(' ').length };
+    var fit=L.filter(function(x){ return x.split(' ').every(function(q){ return t.indexOf(q)>=0 }) }); if(cap&&!fit.length) return w;
+    var x=(fit.length?fit:L).slice().sort(function(a,b){ return n(a)-n(b) })[0], en=D[x], vi=cap&&/^[A-ZÀ-ỸĐ]/.test(en)?x.split(' ').map(function(q){ return q.charAt(0).toUpperCase()+q.slice(1) }).join(' '):x;
+    w.name=0; w.half={vi:vi,en:en}; w.part=1; w.fam={vi:vi,en:en,parts:[],whole:function(){ return {vi:vi,en:en,range:w.range,line:w.line} }} }catch(e){} return w }
+/* what is written under the finger. It measures the words themselves, so it also works on buttons, where the browser gives no text position */
+function z114Hit(x,y,el){ el=el||document.elementFromPoint(x,y); if(!el||el.nodeType!==1||(el.closest&&el.closest('input,textarea,select,.zhid:not(.on),.z7q.hid,.zblind'))) return null;   /* hidden words stay hidden */
+  function inside(rs){ for(var i=0;i<rs.length;i++) if(x>=rs[i].left-3&&x<=rs[i].right+3&&y>=rs[i].top-3&&y<=rs[i].bottom+3) return true; return false }
+  var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), g=document.createRange(), n, k=0, m;
+  while((n=tw.nextNode())&&k++<900){ if(!/\S/.test(n.nodeValue)) continue; g.selectNodeContents(n); if(!inside(g.getClientRects())) continue;
+    Z114W.lastIndex=0; while((m=Z114W.exec(n.nodeValue))){ g.setStart(n,m.index); g.setEnd(n,m.index+m[0].length); if(inside(g.getClientRects())) return {n:n,o:m.index} } }
+  return null }
+function z114Sure(n){ var e=n.parentNode; return !!(e&&e.closest&&e.closest('.z27tile,.z60tile.l,.vi,.tapw,.zw,[lang="vi"],.w0,.w1,.w2,.w3,.w4,.w5')) }   /* text the app itself wrote as Vietnamese */
+z80At=function(x,y,el){ var p=z114Hit(x,y,el); return p?z114Read(p.n,p.o,z114Sure(p.n)):null };
+function z114Same(a,b){ return !!(a&&b&&a.startContainer===b.startContainer&&a.startOffset===b.startOffset&&a.endContainer===b.endContainer&&a.endOffset===b.endOffset) }
+/* the card: next to the word on a wide screen, at the bottom on a phone */
+function z114Place(){ var p=Z80.pop, r=Z114.r; if(!p) return; var wide=false; try{ wide=matchMedia('(min-width:900px)').matches }catch(e){} var b=null; if(wide&&r) try{ var rs=r.getClientRects(); b=rs.length?rs[0]:null }catch(e){}
+  if(!b||(!b.width&&!b.height)){ p.classList.remove('z114near','up'); p.style.left=p.style.top=p.style.right=p.style.bottom=''; return }
+  if(b.bottom<0||b.top>innerHeight){ z80Hide(); return }
+  p.classList.add('z114near'); var W=p.offsetWidth, H=p.offsetHeight, x=Math.max(12,Math.min(innerWidth-W-12,b.left+b.width/2-W/2)), y=b.bottom+12, up=false;
+  if(y+H>innerHeight-10){ if(b.top-H-12>8){ y=b.top-H-12; up=true } else { y=Math.max(8,innerHeight-H-10); if(b.right+W+14<innerWidth) x=b.right+14; else if(b.left-W-14>0) x=b.left-W-14 } }
+  p.classList.toggle('up',up); p.style.left=Math.round(x)+'px'; p.style.top=Math.round(y)+'px'; p.style.right=p.style.bottom='auto'; p.style.setProperty('--ax',Math.round(Math.max(18,Math.min(W-18,b.left+b.width/2-x)))+'px') }
+function z114Dress(w,held){ var p=Z80.pop; if(!p||!w) return; Z114.cur=w; Z114.r=w.range||null; var none=function(){ if(!w.half&&!w.en&&w.range) z114Half(w,z79K(w.vi),w.range.startContainer); return w.half?'part of “'+w.half.vi+'” · '+z114Short(w.half.en):w.snd?'for sound practice, no meaning here':w.name?'a name':'no note for this word yet' }, sp=p.querySelector('.z61pw div span');
+  if(sp&&!w.en){ sp.textContent=Z103.w?none():'…'; if(!Z103.w) z103Load().then(function(){ if(Z80.pop!==p) return; sp.textContent=z80Dict()[z79K(w.vi)]||none(); z114Place() }) }
+  var se=p.querySelector('.z103s'), sv=se&&se.querySelector('b'), sx=se&&se.querySelector('.z103e'); function wbw(){ if(!sx||(sx.textContent&&sx.textContent!=='…')) return; var t=z114Words(sv.textContent); if(t){ sx.textContent='Word by word: '+t; sx.className='z103e z103no'; sx.hidden=false } }
+  if(se){ if(Z103.s) wbw(); else z103Load().then(function(){ setTimeout(function(){ if(Z80.pop===p){ wbw(); z114Place() } },30) }) }
+  var f=w.fam; if(f){ var L=(w.part?[{vi:f.vi,en:f.en,go:f.whole}]:[]).concat(f.parts); if(L.length>(w.part?0:1)) p.insertBefore(h('div',{class:'z114p'},L.map(function(q){ var on=w.part&&q.vi===w.vi; return h('button',{class:'z114c'+(on?' on':''),onclick:function(ev){ ev.stopPropagation(); z80Show(q.go()) }},[h('b',{text:q.vi}),h('span',{text:z114Short(q.en)})]) })),p.querySelector('.z61pw').nextSibling) }
+  try{ if(!held&&(S.set.tip103||0)>=4&&(S.set.tip114||0)<3&&!p.querySelector('.z103tip')){ S.set.tip114=(S.set.tip114||0)+1; save(); p.appendChild(h('p',{class:'z103tip',text:'Tip: words on buttons and answers work too. Press and hold one, or right-click it.'})) } }catch(e){}
+  z114Place() }
+var z80Hide114=z80Hide; z80Hide=function(){ Z114.cur=null; Z114.r=null; return z80Hide114.apply(this,arguments) };
+var z80Show114=z80Show; z80Show=function(w,held){ var c=Z80.pop&&Z114.cur; if(w&&w.one&&c&&z114Same(c.range,w.range)) w=w.one; z80Show114.call(this,w); try{ z114Dress(w,held) }catch(e){} };
+var z103bShow114=z103bShow; z103bShow=function(t,r){ z103bShow114.apply(this,arguments); try{ if(Z80.pop&&Z80.pop.classList.contains('z103sel')){ Z114.r=r; z114Place(); if(!Z103.s) z103Load().then(z114Place) } }catch(e){} };
+/* the whole sentence around a word. Notes in English that hold a Vietnamese word ("Ask Thầy Tâm to check them.") are not a sentence to translate:
+   there it takes just the Vietnamese stretch. Labels with a number, a tick or a plus sign use the English of the label itself. No English at all: word by word. */
+var Z114FN={}; 'the is are of and to with for in on at this that it you your my a an not has have he she they we i be do'.split(' ').forEach(function(w){ Z114FN[w]=1 });
+function z114Eng(t){ var D=z80Dict(), n=0, sc=0, m; var re=new RegExp(Z114W.source,'g'); while((m=re.exec(t))){ n++; var x=m[0]; if(z114Vn(x)) continue; var k=z79K(x); if(Z114FN[k]){ sc+=D[k]?.5:1; continue } if(D[k]||x.length<3) continue; sc+=/^[A-Z]/.test(x)?.5:1 } return n>0&&(sc>=2||sc/n>=.25) }
+function z114Run(T,p){ var D=z80Dict(), toks=[], m, i, ti=-1, re=new RegExp(Z114W.source,'g'); while((m=re.exec(T))) toks.push({w:m[0],a:m.index,b:m.index+m[0].length}); for(i=0;i<toks.length;i++) if(p>=toks[i].a&&p<=toks[i].b){ ti=i; break } if(ti<0) return '';
+  function ok(j){ var x=toks[j].w; return z114Vn(x)||(D[z79K(x)]&&!Z114EN[z79K(x)]) } function cut(j){ return /[^\s,\-0-9]|\n/.test(T.slice(toks[j].b,toks[j+1].a)) }
+  var lo=ti, hi=ti; while(lo>0&&!cut(lo-1)&&ok(lo-1)) lo--; while(hi<toks.length-1&&!cut(hi)&&ok(hi+1)) hi++; return T.slice(toks[lo].a,toks[hi].b).replace(/\s+/g,' ').trim() }
+function z114As(w,ch){ try{ var T=(ch.lines||[]).map(function(l){ return l.vi }).join(' \n '), L=T.toLowerCase(), i=-1; while((i=L.indexOf(w,i+1))>=0){ if(/[\p{L}]/u.test(T[i-1]||'')||/[\p{L}]/u.test(T[i+w.length]||'')) continue; if(i&&!/(^|[.?!:“"\n])\s*[“"]?$/.test(T.slice(0,i))) return T.substr(i,w.length) } if(/^[^;(]*\(a (family )?name\)/.test(C6.gloss[w]||'')) return w.charAt(0).toUpperCase()+w.slice(1) }catch(e){} return w }   /* saved words are kept in small letters: show one the way the story writes it (người Úc) */
+function z114First(en){ var x=String(en||''), y=x.replace(/\([^)]*\)/g,'').split(/[;,]/)[0].trim(); return y||x.replace(/[()]/g,'').split(/[;,]/)[0].trim() }
+/* the learner's own answers (name, district, job … filled into a sentence by the app): the English is filled in the same way. Only an exact match counts. */
+var Z114ME={ten:'My name is {name}.',nuoc:'I’m from {country}.','den-tu':'I come from {home}.',song:'I live in {district}.',c20:'I’m living in {district}.',tuoi:'I’m {age} years old.','sinh-nam':'I was born in {year}.',nghe:'I’m {job}.','so-dt':'My phone number is {phone}.',dv1:'I live in the {building} apartment building, {district}.',dv2:'{building} apartment building, {street} Street, {district}.',dv3:'I’m on floor {floor}.',dv4:'Room number {apt}.',dv7:'That’s right. I’m {name}.',dv9:'The apartment building is on {street} Street.'};
+function z114Me(t){ try{ var f=function(x){ return z79K(x).replace(/^(dạ )?(em|anh|chị|mình|con) /,'tôi ') }, k=f(t), D=z80Dict(); if(!k||!S.me||!C6.tpl) return ''; for(var id in Z114ME){ var vi=C6.tpl[id]&&zFill(C6.tpl[id]); if(!vi||f(vi)!==k) continue;
+    return Z114ME[id].replace(/\{(\w+)\}/g,function(_,q){ var v=String(S.me[q]).trim(), en=z114First(D[z79K(v)]); if(q==='district') return v.replace(/^(quận|q\.)\s*/i,'District '); if(q==='country') return en||v; if(q==='job') return en?(/^(a|an|the) /.test(en)?'':/^[aeiou]/i.test(en)?'an ':'a ')+en:v; return v }) } }catch(e){} return '' }
+var z103En114=z103En; z103En=function(t){ var en=z103En114(t); if(en) return en; t=String(t||'').trim(); var x=t.replace(/^[\s+▶→•✓:"“\-]+|[\s✓✕×›→"”\-]+$/g,'').trim(); if(x!==t){ en=z103En114(x); if(en) return en }
+  en=z114Me(x); if(en) return en;
+  var m=x.match(/^(\D+?)\s+(\d+)(?:\s*\/\s*\d+)?$/); if(m){ en=z103En114(m[1])||z114First(z80Dict()[z79K(m[1])]); if(en) return en.charAt(0).toUpperCase()+en.slice(1)+' '+m[2] }
+  m=z79K(x).match(/^(đây|đó|kia) là (.+)$/); if(m){ en=z114First(z80Dict()[m[2]]); if(en) return (m[1]==='đây'?'This is ':'That is ')+(/^(a|an|the|some) /.test(en)?'':/^[aeiou]/i.test(en)?'an ':'a ')+en+'.' }
+  var ps=x.match(/[^.!?…]+[.!?…]*[”"’)]*/g)||[]; if(ps.length>1){ var all=[]; if(ps.every(function(p){ p=p.trim(); if(!/[^\s.!?…”"’)]/.test(p)) return true; var e=z103En114(p)||z103En114(p.replace(/^[“"]+|[”"]+$/g,'')); if(e) all.push(String(e).replace(/^[“"]+|[”"]+$/g,'')); return !!e })&&all.length) return all.join(' ') }
+  return '' };
+z103Find=function(w){ try{ var r=w.range, at=z103Text(r.startContainer,r.startOffset); if(!at) return null; var cs=z103Cands(at.t,at.p), wk=z79K(w.vi), run=z114Run(at.t,at.p); if(run) cs.push({t:run,wide:0});
+    cs=cs.filter(function(x){ var k=z79K(x.t); return k&&k!==wk&&k.split(' ').length>1&&Z80VN.test(x.t)&&x.t.length<=220 }); if(!cs.length) return null;
+    for(var i=0;i<cs.length;i++){ var en=z103En(cs[i].t); if(en) return {vi:z103Name(cs[i].t),en:String(en).replace(/^[“"]+|[”"]+$/g,'')} }
+    var o=cs.filter(function(x){ return !x.wide&&x.t.length<=160&&!z114Eng(x.t) })[0]; return o?{vi:z103Name(o.t).replace(/^[\s+▶→•✓]+|[\s✓✕×›→]+$/g,''),en:'',all:cs.map(function(x){ return x.t })}:null }catch(e){ return null } };
+function z114Words(t){ try{ var D=z80Dict(), w=String(t).match(Z114W)||[], out=[], i=0; while(i<w.length){ var hit=null; for(var L=Math.min(4,w.length-i);L>=1&&!hit;L--){ var ph=w.slice(i,i+L).join(' '), g=D[z79K(ph)]; if(g&&!(L>2&&z114Sent(g))) hit=[ph,z114First(g),L] } if(hit){ out.push(hit[0]+' = '+hit[1]); i+=hit[2] } else i++ } return out.join(' · ') }catch(e){ return '' } }
+function z114Off(){ return typeof Z68!=='undefined'&&Z68.blind&&!$('#sheet').hidden }
+function z114Quiet(){ try{ if(LR.stopFn) LR.stopFn(); WB.tok++; $$('.tapw.now').forEach(function(x){ x.classList.remove('now') }) }catch(e){} }
+/* a question that has been answered: its answers are now something to read, not to press */
+function z114Done(b){ if(!b||b.classList.contains('primary')||b.closest('.z80pop')) return false; var g=b.parentNode; return !!(g&&(b.classList.contains('good')||b.classList.contains('bad')||b.classList.contains('ok')||/opt/.test(b.className))&&g.querySelector('.good,.ok')) }
+try{
+  document.addEventListener('click',function(e){ try{ if(Z114.sw){ var late=Date.now()-Z114.sw>900; Z114.sw=0; if(!late){ e.stopImmediatePropagation(); e.preventDefault(); return } }   /* the click that ends a press-and-hold presses nothing */
+      if(e.defaultPrevented||z114Off()) return; var t=e.target; if(!t||!t.closest||t.closest('.z80pop')) return; var tw=t.closest('.tapw'), w=null;
+      if(tw&&tw.firstChild&&tw.firstChild.nodeType===3) w=z114Read(tw.firstChild,0,true); else { var b=t.closest('button'); if(b&&z114Done(b)) w=z80At(e.clientX,e.clientY,b) }
+      if(w){ e.stopPropagation(); e.preventDefault(); z114Quiet(); z80Show(w) } }catch(x){} },true);
+  document.addEventListener('pointerdown',function(e){ clearTimeout(Z114.tm); Z114.h=null; try{ if(e.button||z114Off()) return; var t=e.target; if(!t||!t.closest||t.closest('.z80pop,.z61story,input,textarea,select,canvas,[contenteditable]')||!z80Busy(t)) return;
+      var x=e.clientX, y=e.clientY; Z114.h=[x,y]; Z114.tm=setTimeout(function(){ try{ var w=z80At(x,y); if(!w) return; Z114.held=Date.now(); z114Quiet(); z80Show(w,true) }catch(q){} },420) }catch(q){} },true);
+  document.addEventListener('pointermove',function(e){ if(Z114.h&&(Math.abs(e.clientX-Z114.h[0])>9||Math.abs(e.clientY-Z114.h[1])>9)){ clearTimeout(Z114.tm); Z114.h=null } },{capture:true,passive:true});
+  document.addEventListener('pointerup',function(){ clearTimeout(Z114.tm); if(Z114.held){ Z114.held=0; Z114.sw=Date.now() } Z114.h=null },true);
+  document.addEventListener('pointercancel',function(){ clearTimeout(Z114.tm); Z114.h=null; Z114.held=0 },true);
+  document.addEventListener('contextmenu',function(e){ try{ if(z114Off()) return; var t=e.target; if(!t||!t.closest||t.closest('.z80pop,.z61story,input,textarea,select,[contenteditable]')||!z80Busy(t)) return; if(Z114.held){ e.preventDefault(); return }
+      var w=z80At(e.clientX,e.clientY); if(w){ e.preventDefault(); clearTimeout(Z114.tm); z114Quiet(); z80Show(w,true) } }catch(q){} },true);
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&Z80.pop){ e.stopImmediatePropagation(); e.preventDefault(); z80Hide(); Z103b.last=''; try{ getSelection().removeAllRanges() }catch(x){} } },true);
+  ['scroll','resize'].forEach(function(v){ window.addEventListener(v,function(){ if(!Z80.pop||Z114.raf) return; Z114.raf=requestAnimationFrame(function(){ Z114.raf=0; try{ z114Place() }catch(x){} }) },{capture:true,passive:true}) });
+}catch(e){}
+
+/* ===== 115 · fewer taps, more learning =====
+   Asked by Ben (25 Dec 2026): improve the click-through and the efficiency, so it is a better way to learn.
+   1. After a right answer the app says the word or sentence once more and then moves on by itself; the Next button fills up while it waits.
+      Any tap, key or scroll stops it, a wrong answer always waits for you, and it can be turned off (S.set.an115=0, also in Settings).
+   2. What you miss comes back once at the end of the same drill (z115Again). It does not change the score.
+   3. A core unit remembers the step and the word where you stopped (S.set.k27.p), so closing it half way loses nothing.
+   4. New words and say-it questions can run hands-free (S.set.hf115): it leaves time to say them out loud, then goes on or shows the answer.
+   5. Keys on a laptop: 1-9 pick an answer, R hears it again, space goes on. Space no longer skips a question that is not answered yet.
+   6. On a phone, Home has a start button at the top; before, it was below the six rooms. */
+var Z115={v:null,t:0,btn:null,last:null,q:0};
+function z115N(q){ return q.n0||q.length }
+/* putting words in order: when every word so far is right, the last one drops in by itself */
+function z115Last(got,pool,want,put){ if(got.length!==want.length-1||got.some(function(p,i){ return p.w!==want[i] })) return; var r=pool.filter(function(p){ return got.indexOf(p)<0 })[0]; if(r) setTimeout(function(){ put(r) },260) }
+function z115Again(ok,q,i){ if(q.n0==null) q.n0=q.length; if(ok) return i<q.n0?1:0; if(i<q.n0) q.push(q[i]); return 0 }
+function z115Lab(i,q){ return i>=z115N(q)?'Once more · the ones you missed':(i+1)+' / '+z115N(q) }
+function z115Pos(u){ var k=z27St(), p=k.p; return p&&u&&p.u===u.id&&Date.now()-p.t<21*864e5?p:null }
+function z115W(u,i,n){ var p=z115Pos(u); if(i==null) return p&&p.i===1&&p.w>0&&p.w<n?p.w:0; if(p&&p.i===1){ p.w=i; p.t=Date.now(); save() } }
+function z115Run(u,ui,steps,sc,fin){ var k=z27St(), p=z115Pos(u), back=p&&p.i>0&&p.i<steps.length;
+  function dots(i){ try{ var tp=$('#sheet-body .sess-top'); if(!tp||tp.querySelector('.z115d')) return; var d=h('div',{class:'z115d','aria-label':'Step '+(i+1)+' of '+steps.length}); steps.forEach(function(x,n){ d.appendChild(h('i',{class:n<i?'ok':n===i?'on':''})) }); tp.appendChild(d) }catch(e){} }
+  function go(i){ if(i>=steps.length){ delete z27St().p; return fin() } z27St().p={u:u.id,i:i,w:z115W(u,null,99),t:Date.now(),sc:sc}; save(); steps[i](function(){ go(i+1) }); dots(i); if(back){ back=false; note(i) } }
+  function note(i){ try{ var tp=$('#sheet-body .sess-top'); if(tp) tp.appendChild(h('p',{class:'z115b'},[document.createTextNode('Carrying on where you stopped: step '+(i+1)+' of '+steps.length+'. '),h('button',{class:'chip',text:'Start this unit again',onclick:function(){ delete z27St().p; save(); z27Unit(ui,Z115.done||undefined) }})])) }catch(e){} }
+  if(back) Object.keys(sc).forEach(function(x){ if(p.sc&&+p.sc[x]) sc[x]=+p.sc[x] }); go(back?p.i:0) }
+var z27Unit115=z27Unit; z27Unit=function(ui,onDone){ Z115.done=onDone||null; return z27Unit115(ui,onDone) };
+/* the voice: when did the last line start, and has it finished */
+var zSay115=zSay; zSay=function(text,o){ var me={s:Date.now(),e:0,t:String(text).normalize('NFC').trim()}, p={}, k; Z115.v=me; for(k in (o||{})) p[k]=o[k]; var oe=p.onend; p.onend=function(){ me.e=Date.now(); if(oe) oe.apply(this,arguments) }; return zSay115(text,p) };
+function z115Vis(e){ if(!e||e.hidden||e.disabled) return false; var r=e.getBoundingClientRect(); return r.width>0&&r.height>0 }
+function z115Stop(){ clearTimeout(Z115.t); var b=Z115.btn; Z115.btn=null; if(b){ b.classList.remove('z115w','z115go') } }
+function z115Laptop(){ try{ return matchMedia('(hover:hover) and (pointer:fine)').matches }catch(e){ return false } }
+/* the answers on screen that can still be picked */
+function z115Opts(){ var sh=$('#sheet'); if(!sh||sh.hidden||sh.querySelector('.fcgrade,.z115set')) return []; var a=[].filter.call(sh.querySelectorAll('.z13opt,.z25opt,.z10opt,.z60opt'),z115Vis); if(a.length){ if([].some.call(sh.querySelectorAll('.btn.primary'),function(b){ return z115Vis(b)&&!/Hear it again|Nghe lại/.test(b.textContent) })) return []; return a.some(function(b){ return /\b(good|ok)\b/.test(b.className) })?[]:a.length>9?[]:a }
+  var y=[].filter.call(sh.querySelectorAll('.btn.primary'),function(b){ return /^I (had it|could answer)$/.test(b.textContent)&&z115Vis(b) })[0]; return y?[].filter.call(y.parentNode.children,z115Vis):[] }
+function z115Keys(){ var a=z115Laptop()?z115Opts():[]; [].forEach.call($('#sheet').querySelectorAll('[data-k115]'),function(b){ if(a.indexOf(b)<0) b.removeAttribute('data-k115') }); a.forEach(function(b,i){ if(b.getAttribute('data-k115')!==String(i+1)) b.setAttribute('data-k115',String(i+1)) });
+  if(a.length>1&&(S.set.k115||0)<15&&!$('#sheet-body .z115h')){ S.set.k115=(S.set.k115||0)+1; $('#sheet-body').appendChild(h('p',{class:'z115h',text:'Keys: 1 to '+a.length+' to answer · R to hear it again · space to go on'})) } }
+function z115State(){ var b=Z115.last, sb=$('#sheet-body'); if(!b||!sb||b.classList.contains('z60show')) return ''; if(/opt\b/.test(b.className)&&b.isConnected) return /\b(good|ok)\b/.test(b.className)?'right':/\bbad\b/.test(b.className)?'wrong':''; var l=sb.querySelector('.z27line,.z60line'); return l?(/\b(good|ok)\b/.test(l.className)?'right':/\bbad\b/.test(l.className)?'wrong':''):'' }
+function z115Said(){ var sb=$('#sheet-body'), r=sb.querySelectorAll('.rf-reveal .vi'), g=sb.querySelector('.z60rev b'); return r.length?r[r.length-1].textContent:g?g.textContent:'' }
+function z115Note(b,hf,on){ if(!b.isConnected||b.parentNode.querySelector('.z115n')) return; if(!hf){ if(on){ if((S.set.n115||0)>=10) return; S.set.n115=(S.set.n115||0)+1 } else { if((S.set.f115||0)>=4) return; S.set.f115=(S.set.f115||0)+1 } }
+  var key=hf?'hf115':'an115', p=h('p',{class:'z115n'},[document.createTextNode(on?(hf?(/next$/.test(b.textContent)?'Hands-free: listen, say it out loud, and it goes on. ':'Hands-free: say it out loud, then the answer shows. '):'After a right answer it goes on by itself. Any tap stops it. '):''),h('button',{class:'chip',text:on?'Turn off':(hf?(/next$/.test(b.textContent)?'Hands-free: go on by itself':'Hands-free: show it by itself'):'Go on by itself after a right answer'),onclick:function(ev){ ev.stopPropagation(); S.set[key]=on?0:1; S.set.n115=0; S.set.f115=0; save(); z115Stop(); p.remove(); if(!on) z115Auto(b,hf); else z115Note(b,hf,false) }})]); p.z115b=b; b.parentNode.insertBefore(p,b.nextSibling) }
+function z115Auto(b,hf){ if(!b.isConnected) return; var on=hf?!!S.set.hf115:S.set.an115!==0; z115Note(b,hf,on); if(!on) return; z115Stop(); Z115.btn=b; b.classList.add('z115w'); var t0=Date.now(), game=!!$('#sheet-body').classList.contains('z60play'), quiet=hf?1250:140;
+  var txt=hf?[].map.call($('#sheet-body').querySelectorAll('.fcard .vi,.z39ctx .vi,.z39ctx .row'),function(x){ return x.textContent }).join(' '):z115Said(), n=(txt.match(Z114W)||[]).length||3, ms=hf?(/answered/.test(b.textContent)?9000:/show me/.test(b.textContent)?Math.max(4500,Math.min(9000,2500+450*(($('#sheet-body h1')||b).textContent.split(/\s+/).length))):Math.max(1800,Math.min(5200,900+300*n))):game?Math.max(650,Math.min(1800,350+130*n)):Math.max(900,Math.min(3000,600+220*n));
+  (function wait(){ if(Z115.btn!==b) return; if(!b.isConnected||$('#sheet').hidden||Z80.pop){ z115Stop(); return } var v=Z115.v, now=Date.now(), mine=v&&v.s>=t0-500, busy=mine&&!v.e&&now-v.s<15000, since=mine&&v.e?now-v.e:now-t0;
+    if(busy||since<quiet||(hf&&!mine&&now-t0<(/next$/.test(b.textContent)?3500:900))){ Z115.t=setTimeout(wait,110); return }
+    b.style.setProperty('--d',ms+'ms'); b.classList.add('z115go'); Z115.t=setTimeout(function(){ if(Z115.btn!==b) return; var ok=z115Vis(b)&&b.isConnected&&!Z80.pop&&!document.hidden; z115Stop(); if(ok) b.click() },ms) })() }
+/* looks at the screen after every change: numbers the answers, sees when a question has just been answered */
+function z115Look(){ Z115.q=0; try{ var sh=$('#sheet'); if(!sh||sh.hidden){ z115Stop(); return } [].forEach.call(sh.querySelectorAll('.z115n'),function(n){ if(n.z115b&&!n.z115b.isConnected) n.remove() }); z115Keys(); var bs=[].filter.call(sh.querySelectorAll('.btn.primary'),z115Vis), b=bs[bs.length-1]; if(!b) return; var t=b.textContent.trim();
+    if(/^I (said it · (next|show me)$|answered out loud)/.test(t)){ if(!b.z115){ b.z115=1; z115Auto(b,true) } return }
+    if(b.z115||!/^(next|tiếp · next( ›)?|xong · finish)$/i.test(t)) return; var st=z115State(); if(!st) return; b.z115=1;
+    var said=z115Said(), v=Z115.v; if(said&&!(v&&Date.now()-v.s<300)) zSay(said);
+    try{ var r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8) b.scrollIntoView({block:'end',behavior:'smooth'}) }catch(e){}
+    if(st==='right') z115Auto(b,false) }catch(e){} }
+try{ new MutationObserver(function(){ if(!Z115.q){ Z115.q=1; setTimeout(z115Look,0) } }).observe($('#sheet'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','disabled']});
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest?e.target.closest('button'):null; if(b&&b.closest('#sheet')&&!b.classList.contains('primary')) Z115.last=b },true);
+  document.addEventListener('pointerdown',function(){ if(Z115.btn) z115Stop() },true);
+  ['wheel','touchmove'].forEach(function(v){ document.addEventListener(v,function(){ if(Z115.btn) z115Stop() },{capture:true,passive:true}) });
+  window.addEventListener('keydown',function(e){ try{ var sh=$('#sheet'), t=e.target; if(!sh||sh.hidden||e.ctrlKey||e.metaKey||e.altKey||(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')||t.isContentEditable))) return; if(!/^(Shift|Control|Alt|Meta)$/.test(e.key)&&Z115.btn&&e.key!==' '&&e.key!=='Enter') z115Stop();
+      if((typeof RF!=='undefined'&&RF)||sh.querySelector('.fcgrade,#rf-repeat')) return;
+      if(/^[1-9]$/.test(e.key)){ var o=z115Opts()[+e.key-1]; if(o){ e.preventDefault(); e.stopImmediatePropagation(); o.click() } return }
+      if(e.key==='r'||e.key==='R'){ var c=[].filter.call(sh.querySelectorAll('.z13big,.z60spk,button'),function(b){ return z115Vis(b)&&(b.matches('.z13big,.z60spk')||/Hear it again|Nghe lại/.test(b.textContent)) }), rv=[].filter.call(sh.querySelectorAll('.rf-reveal .play'),z115Vis), pl=rv[rv.length-1]||c[0]||[].filter.call(sh.querySelectorAll('.play'),z115Vis)[0]; if(pl&&!document.onkeydown){ e.preventDefault(); e.stopImmediatePropagation(); pl.click() } return }
+      if((e.key===' '||e.key==='Enter')&&!sh.querySelector('#rf-next')){ var f=document.activeElement; if(f&&f.tagName==='BUTTON'&&sh.contains(f)&&f.matches(':focus-visible')&&z115Vis(f)&&!/opt\b/.test(f.className)){ e.stopImmediatePropagation(); return }   /* reached with the Tab key: that button, not the last one */
+        var bs=sh.querySelectorAll('.btn.primary'), lb=bs[bs.length-1]; if(lb&&!z115Vis(lb)){ var vb=[].filter.call(bs,z115Vis).pop(); e.preventDefault(); e.stopImmediatePropagation(); if(vb) vb.click() } } }catch(x){} },true) }catch(e){}
+/* settings */
+var openSettings115=openSettings; openSettings=function(){ openSettings115(); try{ var b=$('#sheet-body'); if(!b||b.querySelector('.z115set')) return; var row=h('div',{class:'row'});
+    [['an115','Go on by itself after a right answer',function(){ return S.set.an115!==0 }],['hf115','Hands-free: new words and say-it questions',function(){ return !!S.set.hf115 }]].forEach(function(x){ var c=h('button',{class:'chip',text:x[1],'aria-pressed':String(x[2]()),onclick:function(){ S.set[x[0]]=x[2]()?0:1; save(); c.setAttribute('aria-pressed',String(x[2]())) }}); row.appendChild(c) });
+    b.insertBefore(h('div',{class:'panel z115set'},[h('span',{class:'lbl',text:'Fewer taps'}),row,h('p',{class:'small muted',text:'Any tap, key or scroll stops it. A wrong answer always waits for you. Hands-free gives you time to say it, then goes on or shows the answer. Keys on a laptop: 1 to 9 pick an answer, R hears it again, space goes on.'})]),b.children[2]||null) }catch(e){} };
+/* phone: start from the top of Home */
+var z59Hub115=z59Hub; z59Hub=function(){ z59Hub115(); try{ var hub=$('#z-hub'), grid=hub&&hub.querySelector('.z59grid'), day=hub&&hub.querySelector('.z59day'), go=day&&day.querySelector('.btn.primary'); if(!grid||!go) return; var old=hub.querySelector('.z115s'); if(old) old.remove();
+    var p=z27St().p, u=p&&Z27&&Z27.units[z27Idx()], half=u&&p.u===u.id&&p.i>0; if(half) go.textContent='Tiếp tục · carry on (step '+(p.i+1)+' of 6)';
+    var ti=day.querySelector('h2,h3'), b=h('button',{class:'z115s',onclick:function(){ go.click() }},[h('span',{class:'z115p',html:PLAY_ICON}),h('span',{},[h('b',{text:go.textContent}),h('small',{text:ti?ti.textContent:''})])]); grid.parentNode.insertBefore(b,grid) }catch(e){} };
+
+
+/* ===== 116 · v114: short readers, pictures inside the stories, practice from the story you just read, sharper painted pictures =====
+   Readers: data/readers.json, made by src/readers/make_readers.py from src/readers/readers.txt (four short ones, a painting for each part,
+   written by Claude, not teacher-checked yet: the list says so). The same file names a cover for every older story and paintings for some of
+   their paragraphs. Readers are never locked and are not part of the daily path. "Read" is kept where all stories keep it: S.st[id:chapter].
+   Practice results: S.set.p116[id:chapter] = best % (a new key; nothing existing changes). */
+var Z116={d:null,q:[],on:0};
+function z116Fl(){ var q=Z116.q.splice(0); q.forEach(function(f){ try{ f() }catch(e){} }) }
+function z116Load(cb){ if(Z116.d){ if(cb) cb(); return } if(cb) Z116.q.push(cb); if(Z116.on) return; Z116.on=1;
+  fetch('data/readers.json').then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ Z116.d=j; z116Fl() }).catch(function(){ Z116.on=0; z116Fl() }) }
+function z116Gl(){ if(Z116.g||!Z116.d) return; try{ (Z116.d.r||[]).forEach(function(r){ (r.w||[]).forEach(function(w){ var k=z70Key(w[0]); if(!C6.gloss[k]) C6.gloss[k]=w[1] }) }); Z116.g=1 }catch(e){} }
+var z61Gloss116=z61Gloss; z61Gloss=function(){ z61Gloss116(); z116Gl() };
+function z116S(r){ if(!r._s) r._s={id:r.id,t:r.t,en:r.en,rd:1,core:0,lv:0,pic:'',ch:[{t:r.t,en:r.en,pic:'',w:r.w,new:r.w.map(function(x){ return x[0] }),lines:r.l.map(function(l,i){ return {vi:l.vi,en:l.en,pic:l.pic||'',p:i===0||l.pic?1:0} }),qs:r.q}]}; return r._s }
+var z61All116=z61All; z61All=function(){ return ((Z116.d||{}).r||[]).map(z116S).concat(z61All116()) };
+function z116Img(n,cls){ var im=h('img',{class:cls,src:'img/p/x-c-'+n+'.webp',alt:'',decoding:'async',draggable:'false'}); im.onerror=function(){ im.remove() }; return im }
+function z116Cov(s){ var r=s.rd&&s.ch[0].lines[0].pic, c=((Z116.d||{}).cov||{})[s.id]; return r||(c&&c[0])||'' }
+/* the painting that goes with a paragraph: the reader's own, or the one named for an older story */
+function z116Pic(s,ch,ci,idx){ try{ if(ch.lines[idx[0]].pic) return ch.lines[idx[0]].pic; if(ci||s.rd) return ''; var m=((Z116.d||{}).par||{})[s.id]; if(!m) return ''; for(var i=0;i<idx.length;i++) if(m[idx[i]]) return m[idx[i]] }catch(e){} return '' }
+function z116Head(s,ch,ti){ var box=h('div',{class:'z116h'}), c=s.rd?'':z116Cov(s), nw=(ch.w||(ch.new||[]).map(function(w){ return [w,C6.gloss[z70Key(w)]||''] })).filter(function(w){ return w[1] }).slice(0,10);
+  box.appendChild(h('div',{class:'z116ht'},[c?z116Img(c,'z116hi'):null,ti]));
+  if(nw.length) box.appendChild(h('div',{class:'z116nw'},[h('span',{class:'lbl',text:'Từ mới · new words, tap to hear'})].concat(nw.map(function(w){ return h('button',{class:'z116w',onclick:function(){ zSay(w[0]) }},[h('b',{text:w[0]}),h('span',{text:w[1]})]) }))));
+  if(s.rd) box.appendChild(h('p',{class:'small muted',text:'New story. Thầy Tâm has not checked it yet.'})); return box }
+/* the next story that is open and has an unread chapter, looking after the given one first */
+function z116Next(id){ var a=z61All().filter(function(s){ return !s.lock }), k=0, i, j, s; for(i=0;i<a.length;i++) if(a[i].id===id) k=i+1;
+  for(i=0;i<a.length;i++){ s=a[(k+i)%a.length]; if(s.id===id) continue; for(j=0;j<s.ch.length;j++) if(!zRead(zChId(s,j))) return {s:s,i:j} } return null }
+function z116Card(s,nx){ var n=s.ch.length, rd=s.ch.map(function(c,i){ return !!zRead(zChId(s,i)) }), k=rd.filter(Boolean).length, at=Math.max(0,rd.indexOf(false)), c=z116Cov(s), best=(S.set.p116||{})[zChId(s,0)], isN=nx&&nx.s.id===s.id;
+  var sub=s.lock?'Opens after unit '+s.lock:n>1?(k?k+' of '+n+' chapters read':n+' chapters'):(k?'Read'+(best!=null?' · practice '+best+'%':''):s.ch[0].lines.length+' sentences');
+  var card=h('div',{class:'z61s z116c'+(s.lock?' lock':'')+(k===n?' ok':'')+(isN?' nx':'')},[
+    h('button',{class:'z116o','aria-label':'Read '+s.t,onclick:function(){ if(!s.lock) z61Read(s,at) }},[h('span',{class:'z116i'},[c?z116Img(c,'z116ii'):null,k===n?h('i',{text:'✓'}):null]),h('span',{class:'z61t'},[isN?h('em',{text:'Đọc tiếp · read this next'}):null,h('b',{text:s.t}),h('span',{text:String(s.en||'').split(' · ')[0]}),h('small',{text:sub})])])]);
+  if(s.lock) card.firstChild.disabled=true;
+  else { var row=h('div',{class:'z61ch'}); s.ch.forEach(function(ch,i){ row.appendChild(h('button',{class:rd[i]?'done':'',onclick:function(){ z61Read(s,i) }},n>1?[document.createTextNode((i+1)+' · '+ch.t),rd[i]?h('i',{text:' ✓'}):null]:rd[i]?[document.createTextNode('Đọc lại'),h('em',{text:' · again'})]:[document.createTextNode('Đọc · read')])) }); card.appendChild(row) }
+  return card }
+function z116List(){ z61Gloss(); var body=zOpen(); body.classList.add('z60b'); body.classList.add('z116l'); body.appendChild(zTop('Truyện · stories',null,null)); var all=z61All(), nx=z116Next('');
+  body.appendChild(h('div',{class:'stack',style:'gap:2px'},[h('h1',{text:'Pick a story'}),h('p',{class:'muted',text:'Read it, and tap any word to hear it and see what it means.'})]));
+  [['Đọc ngắn · short readers','A picture for every part, then a 3 minute practice. New: Thầy Tâm has not checked these yet.',function(s){ return s.rd }],['Theo bài · stories from your units','Made only from words you have learned. The next one opens as you finish units.',function(s){ return s.core }],['Của tôi · my own texts','Stories and texts you added.',function(s){ return s.mine }],['Truyện dài · longer stories','Read a chapter at a time.',function(s){ return !s.rd&&!s.core&&!s.mine }]].forEach(function(g){ var a=all.filter(g[2]); if(!a.length) return;
+    body.appendChild(h('div',{class:'z116s'},[h('h2',{text:g[0]}),h('p',{class:'small muted',text:g[1]})])); var l=h('div',{class:'z61list z116g'+(a.some(function(s){ return s.ch.length>1 })?'':' z116sh')}); a.forEach(function(s){ l.appendChild(z116Card(s,nx)) }); body.appendChild(l) });
+  if(!all.length) body.appendChild(h('div',{class:'panel'},[h('p',{text:'Stories open as you finish units.'})]));
+  body.appendChild(h('div',{class:'z117more'},[h('button',{class:'btn wide',text:'Add my own story or text',onclick:function(){ zAddStory() }}),h('button',{class:'btn wide',text:'The older story page',onclick:function(){ closeSheet(); location.hash='story' }})])) }
+z61List=function(){ z116Load(z116List) };
+/* practice made from the chapter's own sentences: build 4, fill in 4, say 3 */
+function z116Ls(ch){ var out=[]; (ch.lines||[]).forEach(function(l){ if(!l.en) return; var c=function(t){ return String(t).replace(/[“”"]/g,'').replace(/\s+/g,' ').trim() }, v=c(l.vi), n=v.split(' ').length; if(/[.!?…]\s+\S/.test(v)) return; out.push({s:[v,c(l.en)],n:n}) }); return out }
+function z116Can(ch){ return z116Ls(ch).filter(function(x){ return x.n>=3&&x.n<=10 }).length>=4 }
+function z116Prac(s,ci){ var ch=s.ch[ci], cid=zChId(s,ci), sc={o:0,on:0,g:0,gn:0,s:0,sn:0}, L=z116Ls(ch), sh=function(a,b){ return z7Shuffle(L.filter(function(x){ return x.n>=a&&x.n<=b }).map(function(x){ return x.s })) };
+  var ord=sh(4,8); if(ord.length<4) ord=ord.concat(sh(3,10).filter(function(x){ return ord.indexOf(x)<0 })); ord=ord.slice(0,4);
+  var keys=(ch.w?ch.w.map(function(w){ return w[0] }):(ch.new||[])).map(z27Clean), gaps=z27Gaps({key:keys,ex:L.map(function(x){ return x.s }),w:[]}), one={};
+  if(gaps.length<4){ var used=gaps.map(function(g){ return g.s }); gaps=gaps.concat(z27Gaps({key:Z27.keys.filter(function(k){ return k.length>1 }),ex:L.map(function(x){ return x.s }).filter(function(x){ return used.indexOf(x)<0 }),w:[]})) }
+  gaps=z7Shuffle(gaps).sort(function(a,b){ return (keys.indexOf(b.k)>=0)-(keys.indexOf(a.k)>=0) }).filter(function(g){ if(one[g.k]>=2) return false; one[g.k]=(one[g.k]||0)+1; return true }).slice(0,4); gaps.keys=keys.length>3?keys:null;
+  var say=sh(3,8).filter(function(x){ return ord.indexOf(x)<0 }).slice(0,3); if(say.length<3) say=say.concat(ord.slice(0,3-say.length));
+  function end(){ var r=sc.o+sc.g+sc.s, n=sc.on+sc.gn+sc.sn, pc=n?Math.round(r/n*100):0, m=S.set.p116||(S.set.p116={}), nx=ci+1<s.ch.length?{s:s,i:ci+1}:z116Next(s.id); m[cid]=Math.max(m[cid]||0,pc); tick(); save();
+    var body=zOpen(); body.appendChild(zTop('Luyện · practice',1,null));
+    body.appendChild(h('div',{class:'panel z116e',style:'align-items:center;text-align:center'},[z116Cov(s)?z116Img(z116Cov(s),'z116hi'):null,h('span',{class:'lbl',text:s.t}),h('div',{class:'score',text:r+' / '+n}),h('p',{class:'muted',text:pc>=80?'Giỏi lắm! You can use these sentences now.':'Good work. Read it once more tomorrow and it will stick.'})]));
+    if(nx) body.appendChild(h('button',{class:'btn primary wide',text:(nx.s.id===s.id?'Next chapter: '+nx.s.ch[nx.i].t:'Next story: '+nx.s.t),onclick:function(){ z61Read(nx.s,nx.i) }}));
+    body.appendChild(h('button',{class:'btn wide',text:'Read this one again',onclick:function(){ z61Read(s,ci) }})); body.appendChild(h('button',{class:'btn wide',text:'All stories',onclick:function(){ z61List() }})) }
+  function st3(){ if(say.length) z27Say(say,end,sc); else end() } function st2(){ if(gaps.length) z27Gap(gaps,st3,sc); else st3() } if(ord.length) z27Order(ord,st2,sc); else st2() }
+/* the reader hides the speed row; take its class off again when another screen opens */
+var zOpen116=zOpen; zOpen=function(){ var b=zOpen116.apply(this,arguments); try{ b.classList.remove('z61r'); b.classList.remove('z116l') }catch(e){} return b };
+var closeSheet116=closeSheet; closeSheet=function(){ var r=closeSheet116.apply(this,arguments); try{ $('#sheet-body').classList.remove('z116l') }catch(e){} return r };
+/* devices keep saved copies of the pictures: drop the old small paintings once, so the sharper ones (same names) are fetched. Only pictures. */
+function z116Pics(){ try{ if(!window.caches||localStorage.getItem('btv_pic116')) return; caches.open('btv-1').then(function(c){ return c.keys().then(function(ks){ return Promise.all(ks.filter(function(q){ return /\/img\/(p\/x-c-|guide\/)/.test(q.url) }).map(function(q){ return c.delete(q) })) }) }).then(function(gone){ localStorage.setItem('btv_pic116','1'); if(gone&&gone.length){ try{ delete S.set.off76; save(); if(typeof z76Can==='function'&&z76Can()&&!/[?&]nosw=1/.test(location.search)) setTimeout(function(){ z76Save() },1500) }catch(e){} } }).catch(function(){}) }catch(e){} }
+setTimeout(function(){ z116Load(); z116Pics() },1600);
+
+/* ===== 117 · v114 · better looking menus: the picture is the cover of its box; single objects stand on a painted backdrop (img/p/bg-*.webp, src/art/backs.py) ===== */
+var Z117={open:{}};
+/* side menu: with no Practice tab on show, the rooms (cards, stories, sounds ...) belong to Home */
+var go117=go; go=function(v){ var r=go117.apply(this,arguments); try{ z117Nav() }catch(e){} return r };
+function z117Nav(){ var t=$$('.tab').filter(function(x){ return x.getClientRects().length }); if(!t.length||t.some(function(x){ return x.getAttribute('aria-current')==='page' })) return; var v=$$('.view').filter(function(x){ return !x.hidden })[0], k=v&&v.getAttribute('data-view'), hub=t.filter(function(x){ return x.dataset.go==='hub' })[0]; if(hub&&PRACV.indexOf(k)>=0) hub.setAttribute('aria-current','page') }
+/* full rows on the laptop: 9 boxes in 3 x 3, 8 in 4 x 2, 6 in 3 x 2 */
+function z117Cols(g){ var n=g.children.length, w=g.clientWidth; if(w<700||n<6){ g.style.gridTemplateColumns=''; return } var c=n===6||n===9?3:n===5||n===10||n===15?5:4; if(w>1080&&n>9) c++; g.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))' }
+function z117Grids(){ $$('#z-prac .setgrid,#z-more .setgrid,#v-quest .setgrid').forEach(z117Cols) }
+/* Cards page: your level and the next one, the rest folded; the 51 course decks folded under one line. A tap on a deck picture shows its words. */
+function z117Fold(id,sum,box){ var d=h('details',{class:'z117f'},[h('summary',{},sum),box]); if(Z117.open[id]) d.open=true; d.addEventListener('toggle',function(){ Z117.open[id]=d.open; if(d.open) try{ z70Kick() }catch(e){} }); return d }
+function z117Cards(){ var el=$('#z-fc'); if(!el||el.querySelector('.z117f')) return; var lv=el.querySelector('.z13lv');
+  if(lv){ var rows=[].slice.call(lv.querySelectorAll('.z13lvrow')), cur=0; rows.forEach(function(r,i){ if(!r.classList.contains('lock')) cur=i }); var rest=rows.filter(function(r,i){ return i!==cur&&i!==cur+1 }), last=rows[Math.min(cur+1,rows.length-1)];
+    if(rest.length>1){ var bx=h('div',{class:'stack',style:'gap:0'}); last.parentNode.insertBefore(z117Fold('lv',[h('b',{text:'All '+rows.length+' levels'}),h('span',{class:'small muted',text:' · '+rest.length+' more'})],bx),last.nextSibling); rest.forEach(function(r){ bx.appendChild(r) }) } }
+  var gs=el.querySelectorAll('.setgrid'), g=gs[gs.length-1]; if(!g) return; var core=[].filter.call(g.children,function(t){ var b=t.querySelector('b'); return b&&/^Nền tảng \d+$/.test(b.textContent.trim()) });
+  if(core.length>8){ var kn=0, tot=0, cg=h('div',{class:'setgrid'}); core.forEach(function(t){ var m=/(\d+)\/(\d+)\s*$/.exec((t.querySelector('.small')||{}).textContent||''); if(m){ kn+=+m[1]; tot+=+m[2] } cg.appendChild(t) }); g.parentNode.insertBefore(z117Fold('core',[h('b',{text:'Nền tảng · decks from the course units'}),h('span',{class:'small muted',text:' · '+core.length+' decks · '+kn+' of '+tot+' learned'})],cg),g.nextSibling) } }
+document.addEventListener('click',function(e){ var p=e.target&&e.target.closest?e.target.closest('#z-fc .settile>.gpic,#z-fc .settile>b'):null; if(!p) return; var b=[].filter.call(p.parentNode.querySelectorAll('button'),function(x){ return x.textContent==='See all' })[0]; if(b) b.click() });
+var fcRender117=fcRender; fcRender=function(){ var r=fcRender117.apply(this,arguments); try{ z117Cards() }catch(e){} return r };
+var z8RenderPrac117=z8RenderPrac; z8RenderPrac=function(){ var r=z8RenderPrac117.apply(this,arguments); try{ z117Grids() }catch(e){} return r };
+window.addEventListener('hashchange',function(){ setTimeout(z117Grids,60); setTimeout(z117Nav,80) }); window.addEventListener('resize',function(){ clearTimeout(Z117.rt); Z117.rt=setTimeout(z117Grids,150) });
+setTimeout(function(){ try{ z117Cards(); z117Grids(); z117Nav() }catch(e){} },1700);
+/* fair answers in the games: the choices never share one picture or one meaning ("mấy" and "bao nhiêu" are both "how many"); if two pictures
+   must be the same, both get their English back in the pictures-only mode */
+function z117Src(x){ try{ var v=x.vi||x, m=/img\/p\/([^"]+)\.webp/.exec(String((Z60.pix&&Z60.pix[v])||z70Img(v)||'')); return m?m[1]:'' }catch(e){ return '' } }
+function z117Mean(en){ return String(en||'').toLowerCase().replace(/\([^)]*\)/g,' ').split(/[;,\/=]| or /).map(function(t){ return t.replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(to be|to|a|an|the) /,'') }).filter(Boolean) }
+function z117Same(a,b){ if(!a||!b) return false; var B=z117Mean(b); return z117Mean(a).some(function(x){ return B.indexOf(x)>=0 }) }
+function z117Pick(it,list,n){ var got=[it], pic=[z117Src(it)], out=[], left=[]; list.forEach(function(x){ if(out.length>=n) return; var p=z117Src(x); if((p&&pic.indexOf(p)>=0)||got.some(function(g){ return z117Same(g.en,x.en) })){ left.push(x); return } out.push(x); got.push(x); pic.push(p) }); return out.concat(left.slice(0,n-out.length)) }
+function z117Six(pool){ var a=z117Pick(pool[0],pool.slice(1),5); a.unshift(pool[0]); a.forEach(function(x){ pool.splice(pool.indexOf(x),1) }); return a }
+function z117Dup(box,sel){ var n={}, a=[].map.call(box.querySelectorAll(sel),function(b){ var i=b.querySelector('.z60pf img'), k=i?i.getAttribute('src'):''; if(k) n[k]=(n[k]||0)+1; return [b,k] }); a.forEach(function(x){ if(x[1]&&n[x[1]]>1) x[0].classList.add('z117en') }) }
+
+/* two game sets ("On the menu", "Say it the Saigon way") bring their own small pictures: where the app has a painting for the word, the painting wins */
+var z60Sets117=z60Sets; z60Sets=function(){ var L=z60Sets117.apply(this,arguments); try{ L.forEach(function(s){ if(s.id==='Sani') return; s.words.forEach(function(w){ if(w.pic&&String(w.pic).indexOf('/x-c-')<0&&String(z70Img(w.vi)||'').indexOf('/x-c-')>=0) w.pic='' }) }) }catch(e){} return L };
+/* ===== 118 · v114 · Today page. What the teacher sent (an answer, a tone to fix) comes first again (since v101 it sat at the very bottom).
+   Laptop: two even columns, lesson and core unit on the right, so the page is about a fifth shorter. Phone order is unchanged. ===== */
+var Z118={};
+function z118Cols(){ var zh=$('#z-home'); if(!zh) return; var kids=[].slice.call(zh.children);
+  if(!window.matchMedia('(min-width:1180px)').matches){ if(zh.classList.contains('z118')){ zh.classList.remove('z118'); kids.forEach(function(e){ e.style.gridRow='' }) } return }
+  if(!zh.getClientRects().length) return; zh.classList.add('z118'); var y=[0,0,0];
+  kids.map(function(e,i){ var c=getComputedStyle(e); return {e:e,o:(+c.order||0)*1000+i,c:c.gridColumnEnd==='-1'?0:c.gridColumnStart==='2'?2:1,h:e.getClientRects().length?e.offsetHeight+(parseFloat(c.marginTop)||0)+(parseFloat(c.marginBottom)||0):0} }).filter(function(x){ return x.h>0 }).sort(function(a,b){ return a.o-b.o }).forEach(function(x){
+    var n=Math.ceil((x.h+18)/4), at=x.c?y[x.c]:Math.max(y[1],y[2]), v=(at+1)+' / span '+n; if(x.e.style.gridRow!==v) x.e.style.gridRow=v; if(x.c) y[x.c]=at+n; else y[1]=y[2]=at+n }) }
+function z118Soon(){ if(Z118.q) return; Z118.q=1; requestAnimationFrame(function(){ Z118.q=0; try{ z118Cols() }catch(e){} }) }
+function z118Watch(){ var zh=$('#z-home'); if(!zh||!window.ResizeObserver) return; if(Z118.ro) Z118.ro.disconnect(); else { new MutationObserver(function(){ z118Watch() }).observe(zh,{childList:true}); window.addEventListener('resize',z118Soon) }
+  Z118.ro=new ResizeObserver(z118Soon); [].forEach.call(zh.children,function(e){ Z118.ro.observe(e) }); z118Cols() }
+var zRenderHome118=zRenderHome; zRenderHome=function(){ var r=zRenderHome118.apply(this,arguments); try{ z118Watch() }catch(e){} return r };
+/* ===== 119 · v114 · lines without a recording, on a device without a Vietnamese voice.
+   Before: the computer's English voice read the Vietnamese, or nothing was heard and the app waited up to 15 seconds for a line that never started.
+   Now: Vietnamese is never read by a foreign voice. The app goes on after a short reading pause, a question asked by ear shows the words instead,
+   and a note says once how to add a Vietnamese voice (free). On a device that has one, nothing changes. ===== */
+var Z119={};
+function z119None(){ try{ var a=speechOK?speechSynthesis.getVoices():[]; return a.length>0&&!a.some(function(v){ return /^vi/i.test(v.lang) }) }catch(e){ return false } }
+function z119How(){ var u=navigator.userAgent||''; if(/iPhone|iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)) return 'To add one: Settings › Accessibility › Spoken Content (or Read & Speak) › Voices › Vietnamese.';
+  if(/Android/.test(u)) return 'To add one: open Settings, search for “text-to-speech”, and install the Vietnamese voice.';
+  if(/Macintosh/.test(u)) return 'To add one for free: System Settings › Accessibility › Read & Speak (older Macs: Spoken Content) › System voice › Vietnamese. Then restart the browser.';
+  if(/Windows/.test(u)) return (/Edg\//.test(u)?'To add one':'Quickest fix: open the app in Microsoft Edge, which has Vietnamese voices built in. Or add one')+' for free: Settings › Time & language › Speech › Add voices › Vietnamese. Then restart the browser.'; return 'You can add one in the text-to-speech settings of this device.' }
+function z119Note(){ try{ if(Z119.n||localStorage.getItem('btv_novoice')) return; var sh=$('#sheet'), host=sh&&!sh.hidden?sh:[].filter.call(document.querySelectorAll('.view'),function(v){ return !v.hidden })[0]; if(!host) return; Z119.n=1; Z119.t=Date.now();
+  var how=h('p',{hidden:true,text:z119How()}), box=Z119.box=h('div',{class:'z119n',role:'status'},[h('div',null,[h('b',{text:'No sound on some lines?'}),document.createTextNode(' They have no recording yet, and this device has no Vietnamese voice.'),how]),h('button',{class:'chip',text:'How to add one',onclick:function(){ how.hidden=false; Z119.t=Infinity; this.remove() }}),h('button',{class:'chip',text:'OK',onclick:function(){ try{ localStorage.setItem('btv_novoice','1') }catch(e){} box.remove() }})]); host.insertBefore(box,host.firstChild) }catch(e){} }
+/* the note stays for the question it came with; it comes back on the next visit until OK is pressed */
+document.addEventListener('click',function(e){ var b=Z119.box; if(b&&b.isConnected&&Date.now()-Z119.t>5000&&e.target&&e.target.closest&&e.target.closest('#sheet .btn.primary')) b.remove() },true);
+/* a question asked by ear that nobody can hear: show the words, so it can still be answered */
+function z119Read(t){ try{ var sb=$('#sheet-body'), b=[].filter.call(sb.querySelectorAll('.z13big,.z60spk'),z115Vis)[0]; if(!b||sb.querySelector('.z119t')||sb.innerText.normalize('NFC').indexOf(t)>=0) return; b.parentNode.insertBefore(h('div',{class:'z119t'},[zVi(t,24),h('span',{class:'small muted',text:'No sound for this one on this device, so read it.'})]),b.nextSibling) }catch(e){} }
+speakPhone=function(text,o){ o=o||{}; if(!speechOK) return false; var me=Z115.v, n=(String(text).match(Z114W)||[]).length||1, done=false; if(me&&me.t!==text&&zDigits(me.t)!==text) me=null;
+  function silent(none){ if(done) return; done=true; if(me&&!me.e) me.e=Date.now(); if(none){ z119Note(); if(me&&me===Z115.v) z119Read(me.t) } if(o.onend) setTimeout(o.onend,none?Math.max(700,Math.min(5000,300*n)):60) }
+  try{ speechSynthesis.cancel(); if(z119None()){ setTimeout(function(){ silent(true) },0); return true }
+    var u=new SpeechSynthesisUtterance(text), v=null; u.lang='vi-VN'; if(o.anyVoice&&VOICES.length) v=pick(VOICES); else if(S.set.voice) v=VOICES.filter(function(x){ return x.voiceURI===S.set.voice })[0]; if(!v&&VOICES.length) v=VOICES[0]; if(v) u.voice=v;
+    u.rate=Math.max(.4,Math.min(1.6,(o.rate||S.set.speed||1)*(S.set.base||1))); if(o.onend) u.onend=o.onend;
+    u.onerror=function(e){ var x=e&&e.error||''; if(!/^(interrupted|canceled)$/.test(x)) silent(!VOICES.length&&!/^(not-allowed|network)$/.test(x)) }; speechSynthesis.speak(u); return true }catch(e){ return false } };
+/* "use my phone's voice" is saved with your progress, so it also reaches a computer that has no Vietnamese voice: use the recordings there */
+var z102List119=z102List; z102List=function(text){ if(S.set.src!=='phone'||!z119None()) return z102List119(text); S.set.src=''; try{ return z102List119(text) } finally{ S.set.src='phone' } };
+/* ===== 120 · v114 · the word card inside a story.
+   Before: it was stuck to the bottom of the screen and covered the very sentence you were reading. Now, on a laptop, it opens right above the word, over the part you have already read.
+   On a phone it stays at the bottom and the page moves up, so the word you tapped is still in view. Esc or a click beside it closes the card, not the story. ===== */
+function z120Pop(){ return [].filter.call(document.querySelectorAll('.z61pop:not(.z80pop)'),function(p){ return !p.hidden&&p.getClientRects().length })[0]||null }
+function z120Hide(){ var p=z120Pop(); if(!p) return false; p.hidden=true; [].forEach.call(document.querySelectorAll('.z61story .zw.now'),function(x){ x.classList.remove('now') }); return true }
+function z120Near(p,w){ try{ var host=p.parentNode, wide=matchMedia('(min-width:900px)').matches; p.classList.toggle('z120',wide); p.classList.remove('up'); p.style.left=p.style.top='';
+  if(!wide){ var n=0, fit=function(){ if(p.hidden||!w.classList.contains('now')) return; var over=w.getBoundingClientRect().bottom+14-p.getBoundingClientRect().top; if(over>1) $('#sheet').scrollBy({top:over,behavior:'smooth'}); if(!n++) setTimeout(fit,420) }; requestAnimationFrame(fit); return }
+  var o=host.getBoundingClientRect(), rs=w.getClientRects(), b=rs[0]||w.getBoundingClientRect(), W=p.offsetWidth, H=p.offsetHeight, x=Math.max(12,Math.min(innerWidth-W-12,b.left+b.width/2-W/2)), y=b.top-H-12, up=true;
+  if(y<8){ y=b.bottom+12; up=false }   /* above the word: that part you have read already */
+  p.classList.toggle('up',up); p.style.left=Math.round(x-o.left)+'px'; p.style.top=Math.round(y-o.top)+'px'; p.style.setProperty('--ax',Math.round(Math.max(18,Math.min(W-18,b.left+b.width/2-x)))+'px') }catch(e){} }
+window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!Z80.pop&&z120Hide()){ e.stopImmediatePropagation(); e.preventDefault() } },true);
+document.addEventListener('click',function(e){ var t=e.target; if(t&&t.closest&&t.closest('.z61pop,.z61story .zw')) return; z120Hide() },true);

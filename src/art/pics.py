@@ -66,11 +66,12 @@ for slug, f in sorted(want.items()):
     total += os.path.getsize(dst)
 for slug, cf in sorted(custom.items()):
     dst = os.path.join(out, slug+'.webp'); im = Image.open(cf).convert('RGBA')
+    if os.path.exists(dst) and Image.open(dst).size[0] > SIZE: total += os.path.getsize(dst); continue   # v114: the sharper 400 px painting from pics116.py stays
     if im.size != (SIZE,SIZE): im = im.resize((SIZE,SIZE), Image.LANCZOS)
     im.save(dst,'WEBP',quality=88,method=6); total += os.path.getsize(dst)
 keep = set(want) | set(custom)
 for f in os.listdir(out):
-    if f.endswith('.webp') and f[:-5] not in keep: os.remove(os.path.join(out,f))
+    if f.endswith('.webp') and f[:-5] not in keep and not f.startswith(('bg-','x-c-')): os.remove(os.path.join(out,f))   # v114: backdrops and paintings are made by pics116.py
 m = {}
 for vi, slug in pairs: m[vi.lower()] = slug
 # v83: pictures that are a symbol, a face or a hand sign, not a thing you can point at. In games a word with one of these shows its
@@ -96,3 +97,4 @@ json.dump({'v':2,'note':'Pictures: Microsoft Fluent Emoji (MIT licence), see img
 lic = os.path.join(src,'LICENSE')
 if os.path.exists(lic): open(os.path.join(out,'LICENSE.txt'),'w').write('The pictures in this folder come from Fluent Emoji by Microsoft (https://github.com/microsoft/fluentui-emoji), resized.\n\n'+open(lic).read())
 print('words',len(m),'| emoji',len(emo),'| tiles',len(tiles),'| pictures',len(want),'| new files',n,'| size %.1f MB'%(total/1e6))
+print('NOW RUN  python3 src/art/pics116.py REPO WORKDIR  (v114): it puts the painted pictures, the menu icons and the backdrops back into data/pics.json')

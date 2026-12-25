@@ -1008,6 +1008,42 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 114 (26 Dec 2026, LIVE after Ben's yes; made in a separate copy on 25 Dec while he was away). Blocks 114 to 120 at the end of v7.js and v7.css.
+It is built on top of version 113 (branch only until then), so the "Save a copy of my progress" button went live with it.
+What Ben asked for: go through the app, fix what is missing (English meanings, tap to translate), better pictures, fewer taps, a couple more short readers.
+(114) EVERY WORD, EVERYWHERE. Tap any Vietnamese word on any screen for its card. On a button or tile, where a tap must still press it: press and hold (phone) or
+  right-click / hold (laptop). First tap shows the phrase the word sits in (trà đá), a second tap just the word. Half a word on a tile says which word it belongs to
+  (phê: part of "cà phê" · coffee). Bare practice sounds say "for sound practice". Lines with the learner's own name, district, job get their English too (Z114ME).
+  About 490 words had no meaning and about 480 phrases showed the file name of their picture instead of English: all have English now.
+  - Meanings by hand: src/sent/words.tsv (word TAB English; "!word" replaces what the content says, a plain word only fills a gap; the line starting with ~ lists
+    practice sounds that have no meaning). Sentences and labels: src/sent/extra.tsv. Then run make_sent.py (--gaps shows what is still without English).
+(115) FEWER TAPS. A right answer goes on by itself, the last tile drops in by itself, a missed question comes back once at the end, a half-done unit opens where you
+  stopped, keys 1-9 / R / space / Esc on the laptop, "hands-free" listening. Switch: Settings > Fewer taps (S.set.an115, hands-free S.set.hf115).
+  Counted: Unjumble 53 -> 23 taps, Listen and choose 20 -> 12, Fill the gap 17 -> 9, a unit 72 -> 64 with 5 more questions, a 30 minute day 134 -> 126.
+(116) READERS. A Stories room (location.hash 'story') with four picture readers, one picture per part, and a 3 minute practice after each:
+  r1 Mướp ở đâu?, r2 Cái thùng của bà Tư, r3 Lan trễ giờ rồi!, r4 Hồ bơi ở đâu? The text is in src/readers/readers.txt (format at the top; the 4th field of a
+  question is the English of its answer), built by src/readers/make_readers.py into data/readers.json. NEW VIETNAMESE, NOT CHECKED BY THẦY TÂM: the app says so.
+  Also: pictures inside the older stories, and "practise this story" for them.
+(117) PICTURES. 734 of 1,767 words have a painted picture (it was 324 of 1,589), all from paintings Ben already had: larger (400 px), cropped, combined, plus weather, clock and
+  calendar pictures. The other words keep their drawing on a soft painted backdrop. Menu boxes have picture covers. All 45 opposites have a picture for each word.
+  - Order: python3 src/art/pics.py ... then ALWAYS python3 src/art/pics116.py . WORKDIR, then make_readers.py and offline_list.py. The list of words is src/art/pics116.txt.
+  - Games never offer two answers with the same picture or the same meaning (there were 124 and 70 such questions).
+  - NEXT PICTURES: src/art/sheets-next.txt has 16 ready ChatGPT sheets (144 pictures). When Ben sends a sheet: python3 src/art/sheet_next.py NUMBER sheet.png, then pics116.py.
+(118) TODAY in two even columns on a laptop, a fifth shorter. A message from the teacher is at the top again (since v101 it sat at the very bottom). Cards page half as long.
+(119) NO VIETNAMESE VOICE ON THE DEVICE. Lines without a recording are read by the device's own Vietnamese voice. Without one, the computer's English voice read them, or
+  nothing was heard and the app waited up to 15 seconds. Now: never a foreign voice, a question asked by ear shows the words, the app goes on after a short reading pause,
+  and a slim note says once per visit how to add a voice (until OK: localStorage btv_novoice, not part of the saved progress). "Phone voice" in the settings is ignored on such
+  a device. With a Vietnamese voice nothing changes. About 650 of the 1,390 lesson sentences have no recording.
+(120) THE WORD CARD INSIDE A STORY covered the sentence you were reading (it was stuck to the bottom of the screen). Laptop: it opens right above the word. Phone: the page
+  moves up so the word stays in view. Esc or a click beside it closes the card, not the story. The games "On the menu" and "The Saigon way" use the paintings too now.
+SAVED PROGRESS: nothing renamed or removed. New things only in S.set (an115, hf115, n115, f115, k115, p116). Checked with progress made on the live version, there and back.
+GUIDE: new text for all this, 15 new screenshots plus two more (s-reader, s-word), made with src/tests/guide_shots.py through src/tests/bridge.
+FIXED ON THE WAY: a page error in "What people ask you", wrong English on about 60 phrases (a grammar note), labels without English.
+VOICES: the nine graded stories (164 lines) and the four readers (77 lines) have one recorded line between them (240 to record, about 6,800 letters). They use the device's Vietnamese voice. On the recording page they are the
+  parts g1 to g9 and rd_r1 to rd_r4. Making AI voices for them costs money, so that is Ben's choice.
+TESTED: src/tests/README-114.txt (t114, audit114 on 149 screens at laptop and phone size, all 54 older tests on the live version and on this one). NOT TESTED: a real phone, a real
+  microphone, Ben's own laptop.
+
 VERSION 113 (23 Dec 2026): "Save a copy of my progress" on the Progress tab, above Start over. One JSON file {app,v,savedAt,state}; state is S as saved online. Phones open the share sheet, computers download.
 - It only reads. There is no button to put a copy back yet: that would overwrite newer work, so do it by hand if ever needed (state goes back as localStorage[LS], or PUT /api/state with the owner's code).
 - Code: block 113 at the end of v7.js. TESTED: node src/tests/t113.mjs, and the panel seen on the branch preview at phone size. NOT tested: a real iPhone share sheet.

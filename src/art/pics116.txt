@@ -1,0 +1,362 @@
+# v114 (block 116): words that move from an emoji or a code-drawn figure to a painted picture.
+#   word; word | picture          the picture is a painting in src/art/canva, or one made by weather.py / crops.py / people116.py / time116.py
+#   = menu title | picture        the picture on a menu box
+#   @ emoji | picture             the picture that stands in for that emoji
+# Rule: the picture must SHOW the meaning, because in the games a painted picture always counts as a hint.
+# --- weather and time of day
+mưa; trời mưa; mùa mưa | muaduong
+mưa lớn | mualon
+tối; buổi tối; tối nay em rảnh không? | dem
+đêm; khuya; ban đêm | demduong
+sáng; buổi sáng | binhminh
+chiều; buổi chiều | hoanghon
+trưa; buổi trưa; nắng; trời nắng; ngày | troinang
+# --- calendar and clock
+hôm nay | t-homnay
+mai; ngày mai | t-mai
+hôm qua | t-homqua
+mốt | t-mot
+hôm kia | t-homkia
+tuần | t-tuan
+tuần sau | t-tuansau
+tuần rồi | t-tuanroi
+cuối tuần | t-cuoituan
+lịch; ngày mấy; lịch hẹn; hẹn | t-lich
+tháng | t-thang
+tháng một | t-m1
+tháng hai | t-m2
+tháng ba | t-m3
+tháng tư | t-m4
+tháng năm | t-m5
+tháng sáu | t-m6
+tháng bảy | t-m7
+tháng tám | t-m8
+tháng chín | t-m9
+tháng mười | t-m10
+tháng mười một | t-m11
+tháng mười hai | t-m12
+ngày mười | t-d10
+ngày mười hai | t-d12
+ngày mười lăm | t-d15
+ngày mười tám | t-d18
+ngày hai mươi | t-d20
+ngày hai mươi mốt | t-d21
+ngày hai mươi lăm | t-d25
+ngày ba mươi | t-d30
+thứ hai | t-thuhai
+thứ ba | t-thuba
+thứ tư | t-thutu
+thứ năm | t-thunam
+thứ sáu | t-thusau
+thứ bảy | t-thubay
+chủ nhật | t-thucn
+giờ; đồng hồ; thời gian; mấy giờ; mấy giờ mình gặp nhau? | t-gio
+rưỡi | t-ruoi
+phút | t-phut
+sáu giờ sáng | t-g6s
+bảy giờ rưỡi sáng | t-g730s
+chín giờ sáng; giờ mở cửa | t-g9s
+mười hai giờ trưa | t-g12t
+một giờ chiều | t-g1c
+ba giờ rưỡi chiều | t-g330c
+năm giờ chiều | t-g5c
+bảy giờ tối | t-g7t
+tám giờ rưỡi tối | t-g830t
+mười giờ tối | t-g10t
+# --- people
+ông; ông nội; ông ngoại | p-ong
+bà; bà nội; bà ngoại; bả | k-ba
+ba; bố; cha | p-ba
+má; mẹ | p-ma
+anh; anh trai; ổng | p-anh
+chị; chị gái | p-chi
+em; em trai | p-em
+em gái | p-emgai
+bé; trẻ em; trẻ | p-be
+con trai; đứa | k-con
+cháu | p-chau
+chú; cậu | p-chu
+bác | p-bac
+cô; cô giáo; giáo viên | k-cogiao
+thầy; thầy giáo | p-thay
+già | p-gia
+vợ | p-vo
+chồng | p-chong
+đàn ông | p-danong
+phụ nữ | p-phunu
+bạn gái | p-bangai
+bạn trai | p-bantrai
+người | p-nguoi
+nhân viên; thu ngân | k-thungan
+sếp; giám đốc | p-sep
+học sinh; sinh viên | k-sinhvien
+bác sĩ | p-bacsi
+đầu bếp | k-daubep
+lễ tân | p-letan
+tài xế | k-chayxe
+khách; khách hàng | k-khach
+hành khách | k-ngoi
+bệnh nhân | p-benhnhan
+đồng nghiệp | k-dongnghiep
+phục vụ; nhân viên phục vụ | k-phucvu
+người nước ngoài; người mỹ; tôi là người mỹ. | k-tay
+shipper; nhận hàng; giao hàng | dua
+# --- places
+nhà; tôi sống ở quận 4. | k-nha
+phòng | k-phong
+phòng khách; ghế sofa; ti vi; xem tv; nghỉ; nghỉ ngơi; rảnh; tôi cần nghỉ một chút. | xem
+giường; phòng ngủ | goi
+gối | k-goi
+cửa | k-cua
+mở cửa | mo2
+cửa sổ | k-cuaso
+lầu; ban công | trenlau
+cầu | k-cau
+sông | k-song
+biển; bãi biển | k-bien
+chợ | k-cho
+cửa hàng | k-shop
+tiệm | k-tiemtraicay
+tiệm bánh | k-tiembanh
+bán hàng; bán trái cây | ban2
+công viên | k-congvien
+đường | k-duong
+công ty; văn phòng | k-vanphong
+quê | k-que
+lớp; lớp học | khongai
+trạm; trạm xe buýt; điểm đón | k-tramxe
+cây | k-cay
+hoa; bông | k-hoa
+trời | k-troi
+cầu thang | k-cauthang
+thang máy; đông | chat
+quán cà phê; quán | k-quancaphe
+bơi; bơi lội | hoboi
+nhà bếp; nấu; nấu ăn; nấu cơm | bep
+anh sống ở đâu?; gia đình anh ở đâu? | o
+# --- food and drink
+phở; tôi muốn ăn phở. | k-topho
+trứng | k-trung
+cơm; anh ăn cơm chưa? | k-com
+chuối | k-chuoi
+xoài | k-xoai
+cam | k-camqua
+trái cây | k-traicay
+quả; táo; trái táo | k-tao
+thanh long | k-thanhlong
+bánh; bánh ngọt | k-banh
+bánh kem; sinh nhật | k-banhkem
+cà phê; cà phê đen | k-caphe
+cà phê sữa đá; cho tôi một ly cà phê sữa đá. | k-suada
+cà phê đen đá | k-denda
+uống cà phê | thich
+trà; trà nóng | k-tra
+trà đá; ly; cho tôi thêm nước. | k-trada
+nồi; luộc | k-noi
+ngon; ngon lắm; ở đây có món gì ngon?; chúc ngon miệng | k-ngon
+no; tôi no rồi. | noroi
+ăn ở đây; mình đi ăn nha? | an
+# --- things
+áo; tôi mặc thử được không? | k-ao
+giày | k-giay
+nón; nón lá | k-nonla
+đội nón; nón bảo hiểm; mũ bảo hiểm | k-nonbaohiem
+túi | k-tui
+ba lô | k-balo
+vali; hành lý | k-vali
+tiền; tiền mặt | k-tien
+sách | k-sach
+cuốn | k-cuonsach
+bài; vở; ghi | k-vo
+bút | k-but
+hộp; gói hàng; bưu kiện; tôi muốn đặt một trăm cái. | k-hop
+thùng | k-thung
+đèn | k-denban
+bóng đèn | k-bongden
+bàn | k-ban
+khóa; ổ khóa | k-khoa
+hình; hình ảnh; ảnh | k-hinh
+quà; tặng | k-qua
+xe máy; xe; gửi xe ở đâu? | k-xemay
+chạy xe; đi xe máy; anh chạy xe máy được không?; đi xe máy mất bao lâu?; anh đang trên đường. | k-chayxe
+xe hơi | k-xehoi
+mèo; con mèo | k-meo
+lửa | k-lua
+máy tính; laptop | k-laptop
+nửa; một nửa | k-nuabanh
+# --- feelings and what people do
+buồn | k-buon
+giận | k-gian
+sợ | k-hoang
+trời ơi; ngạc nhiên; bất ngờ | k-ngacnhien
+lo; lo lắng | k-lo
+căng thẳng | k-cangthang
+cười; mắc cười | k-cuoi
+ngủ; ngủ trưa; nằm nghỉ | k-ngu
+ngồi | k-ngoi
+đứng | k-dung
+chạy bộ; tập thể dục; người tập thể dục | chay
+tập; tập tạ; tạ; phòng gym; tôi đi tập gym. | yeu
+trả tiền; trả; tiền thối | k-tratien
+tính tiền; em ơi, tính tiền! | k-tinhtien
+mua hàng; mua đồ ăn; tôi lấy cái này. | mua
+mua trái cây | vai
+gặp bạn; rất vui được gặp anh. | gap
+đi dạo | di
+dọn dẹp; lau | sach
+có gia đình | giadinh
+chia; chia sẻ | chiadoi2
+trốn | sau
+thành công; tôi tập xong rồi. | xong
+mang; đem | cam
+mất | lammat
+nặng | nang
+nhẹ | de
+dài | k-dai
+cao | khac
+dơ | k-do
+học; đọc sách | doc
+làm bài; viết ra; tôi đang học tiếng việt. | viet
+làm việc; việc làm; công việc; anh làm nghề gì? | k-lamviec
+đi du lịch; em muốn đi đâu? | k-dulich
+tôi làm kinh doanh. | dongy
+chào; xin chào; chào anh.; chào hỏi | k-chao
+tạm biệt; hẹn gặp lại | k-tambiet
+chờ chút | cho
+rẽ trái; rẽ trái. | trai
+rẽ phải; rẽ phải. | phai
+đi thẳng; đi thẳng. | thang
+quay lại | quaylai
+bao nhiêu tiền?; cái này bao nhiêu tiền? | baonhieu
+giảm giá | khuyenmai
+mắc quá! | mac
+anh khỏe không?; tôi khỏe, cảm ơn. còn anh? | khoe
+tôi nói tiếng việt một chút. | noi
+cái này là gì? | gi
+ai vậy? | ai
+khi nào?; khi nào xong? | khinao
+anh giúp tôi được không? | giup
+anh hiểu không? | hieu
+anh muốn ăn gì? | muon
+có cái nào khác không? | chon
+có size lớn hơn không? | doi2
+anh nhớ em. | nho
+tôi hơi mệt. | met
+tôi không khỏe lắm. | hong
+tôi không hiểu. | khong-hieu
+anh nói lại được không? | nghe
+cái này tiếng việt nói sao? | hoi
+# --- menu boxes
+= nói ngay | noi
+= trò chuyện | noichuyen
+= về tôi | toi
+= giao hàng | dua
+= khi không hiểu | khong-hieu
+= ăn uống | an
+= đi lại | k-chayxe
+= mua sắm | mua
+= lớp | khongai
+= gọi cà phê | k-caphe
+= gặp người mới | gap
+= tính tiền | k-tinhtien
+= 75 câu hằng ngày | chungta
+= nơi chốn | k-duong
+= trong nhà | k-phong
+= đồ dùng | k-balo
+= cơ thể | dau
+= gia đình | giadinh
+= nghề nghiệp | k-daubep
+= động từ | chay
+= tính từ | dep
+= thời gian | t-gio
+= màu sắc | chon
+= con vật | k-meo
+= mua bán | ban2
+= câu nói hằng ngày | noichuyen
+= sống ở đây | o
+= thuê nhà | gan
+= ăn ngoài | them
+= sức khỏe | khoe
+= xe cộ | k-xehoi
+= bạn bè | ban
+= công việc | k-lamviec
+= đi chơi | quanh
+= câu hỏi hằng ngày | hoi
+= hướng dẫn | giaithich
+= câu trả lời của tôi | viet
+= thư viện | lay
+= thêm truyện | k-sach
+= âm | oi
+= nói | noi
+= truyện | doc
+= viết | viet
+= nghe kỹ | nghe
+= quán cà phê lúc nửa đêm | demduong
+= áo mưa màu vàng | mualon
+= tô phở đi lạc | k-topho
+= con mèo ở quán cà phê | k-meo
+= chiếc xe máy màu đỏ | k-xemay
+= thầy | p-thay
+= nền tảng | batdau
+= nghe thôi | mo
+= nghe hiểu | khong-hieu
+
+# menu boxes, second round
+= shipper gọi | cam
+= gửi ở bảo vệ | k-hop
+= đi grab | k-xemay
+= 12 mẫu câu | giaithich
+= từ của tôi | k-vo
+= giấy tờ | k-but
+= kiểm tra | xong
+= thẻ | nho
+= trò chơi | vui
+= giờ | t-gio
+= số 0–10 | t-so
+= số lớn và năm | k-tien
+= thứ | t-tuan
+= tháng | t-thang
+= đây là … gì? | hoi
+= từ có hình | k-hinh
+= dễ lẫn | giong
+= mike ở sài gòn | gap
+= phở với chị lan | an
+= trời mưa | muaduong
+= mike đi chợ | ban2
+= sinh nhật chị lan | dep
+= mua áo ở chợ bến thành | chon
+= về quê của nam | o
+= nhà mới | trenlau
+= mike bị bệnh | hong
+= e · ê · i | k-xehoi
+= ươ · ưa | mualon
+= ai · ay · ây | k-cay
+= eo · êu · iu · ưu · ươu | k-meo
+= iêu · ươi · uôi · oai | k-chuoi
+= oa · oe · uê · uy · uâ | k-hoa
+= con chó đi xe buýt | cho
+= chiếc chìa khóa thứ ba | k-khoa
+= nói lại | noichuyen
+= nghe truyện | hieu
+# people and actions in the scenes
+người lớn | p-nguoi
+nhân viên pha chế | k-phucvu
+chủ nhà | p-bac
+người thuê nhà | den
+nhân viên bưu điện | p-letan
+người giao hàng | dua
+người bán | ban2
+người mua | k-khach
+kêu món | them
+gửi bưu kiện | cam
+viết đơn thuốc; ký tên; ký hợp đồng | k-but
+lưng | k-lung
+= nền tảng 17 | khinao
+= nền tảng 47 | khac
+# opposites and feelings that had an emoji face
+dở | k-yuck
+bệnh; bị bệnh | p-benhnhan
+ghét | khong
+vắng; trống | khongai
+câu hỏi | hoi
+giao | dua

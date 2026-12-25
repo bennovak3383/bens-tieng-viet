@@ -12,7 +12,7 @@ with sync_playwright() as p:
     looks=T("(function(){ var n=0,bad=0; Z63.d?0:0; return 0 })()")
     T("z63Load(function(){})"); pg.wait_for_timeout(900)
     print('every scene look draws:',T("(function(){ var n=0,bad=[]; Z63.d.scenes.forEach(function(s){ s.people.forEach(function(p){ n++; var x=z63Person(p.look,true); if(x.indexOf('undefined')>=0||x.indexOf('NaN')>=0||x.indexOf('%s')<0) bad.push(p.k) }) }); return n+' people, problems: '+(bad.join(',')||'none') })()"%NEW))
-    print('family pictures on cards:',T("['ba','mẹ','ông','bà','anh','chị','em'].map(function(k){ return k+':'+(z70Img(k).indexOf('%s')>=0) }).join(' ')"%NEW))
+    print('family pictures on cards:',T("['ba','mẹ','ông','bà','anh','chị','em'].map(function(k){ return k+':'+(z70Img(k).indexOf('%s')>=0||z70Img(k).indexOf('img/p/x-c-')>=0) }).join(' ')"%NEW))
     print('Ben: blue eyes',T("z78Ben(false).indexOf('#3F6FA8')>=0"),'| beard',T("z78Ben(false).indexOf('#8A6A3F')>=0"),'| black shirt',T("z78Ben(false).indexOf('#1F1F24')>=0"))
     T("z60Menu()"); pg.wait_for_timeout(600); pg.locator('.z60g').first.click(); pg.wait_for_timeout(900)
     T("(function(){ var b=document.getElementById('sheet-body'); b.appendChild(z60Mascot('Giỏi lắm!')) })()"); pg.wait_for_timeout(300)

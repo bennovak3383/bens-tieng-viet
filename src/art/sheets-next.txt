@@ -1,0 +1,181 @@
+# Pictures still to paint, as ready 3x3 sheets for ChatGPT (v114). One line per square, in reading order:  file name|the words it is for|what to draw
+# THE MAN = about 30, short black hair, blue polo. THE WOMAN = about 30, long black hair, yellow blouse. GRANDMA = grey hair in a bun, purple blouse.
+#   python3 src/art/sheet_next.py check               are all words real, and do they still need a painting?
+#   python3 src/art/sheet_next.py prompts OUT.md      write the prompts to paste into ChatGPT
+#   python3 src/art/sheet_next.py 3 sheet3.png        cut sheet 3 and put its words in pics116.txt; then run pics116.py, make_readers.py and offline_list.py
+
+## 1|Doing things
+suaxe|sửa;thợ|A mechanic in a grey shirt kneels beside a motorbike on the sidewalk and tightens a bolt with a wrench. Tools on the ground.
+timkiem|tìm;kiếm|THE MAN is on his knees lifting a sofa cushion and looking under it, worried. Open drawers behind him.
+guido|gửi;gửi thư;bưu điện|THE WOMAN hands a brown parcel to a clerk across a post office counter. Shelves with parcels behind.
+chuphinh|chụp;chụp hình|THE MAN holds up his phone and takes a photo of two smiling friends in front of pink flowers.
+cattoc|cắt tóc;tiệm cắt tóc;tóc;cắt;cắt ngắn|A barber cuts THE MAN's hair with scissors. Cape around his neck, a mirror on the wall, hair on the ground.
+moitra|mời|GRANDMA offers a cup of tea with both hands to a guest who has just sat down. Teapot on the table.
+hutthuoc|hút;hút thuốc|A man outside a café smokes a cigarette, a thin line of smoke in the air.
+ruatay|rửa;xà bông|Close view of two hands washing with soap and bubbles under a running tap.
+dorac|đổ rác;bỏ|THE WOMAN drops a full rubbish bag into a green bin in front of her house.
+
+## 2|Health
+daudau|đau;đau đầu|THE MAN sits at a desk holding his head with both hands, eyes shut in pain.
+sot|sốt|THE WOMAN lies in bed with a thermometer in her mouth and a wet cloth on her forehead, cheeks red.
+bicam|cảm;bị cảm;ho|THE MAN coughs into a tissue, red nose, a blanket around his shoulders, used tissues on the table.
+nhasi|răng;đau răng;nha sĩ|A dentist in a mask checks the teeth of a man in a dentist's chair who holds his cheek.
+daubung|đau bụng|THE WOMAN bends forward with both hands on her stomach, her face in pain.
+muoican|ngứa|A man scratches red bumps on his arm while a mosquito flies away. Evening balcony.
+khambenh|khám;khám bệnh|A doctor in a white coat listens to GRANDMA's chest with a stethoscope.
+nongqua|nóng;mồ hôi|THE MAN stands in strong midday sun wiping sweat from his forehead, his shirt damp, a big sun in the sky.
+capcuu|cấp cứu;xe cứu thương|Two paramedics push a patient on a stretcher into an open white ambulance with red lights.
+
+## 3|What people are like
+vuitinh|vui tính;đùa;giỡn|THE MAN tells a joke at a café table with his hands in the air. Two friends laugh so hard they hold their stomachs.
+totbung|hiền;tốt bụng|A young man carries heavy shopping bags for GRANDMA. Both smile as they walk.
+lambieng|làm biếng|A young man lies in a hammock with his phone while dirty dishes and a pile of laundry wait beside him.
+siengnang|siêng|THE WOMAN sweeps the floor of her small shop at sunrise, sleeves rolled up, everything already neat.
+chanqua|chán|A young woman sits at an empty table with her head on her hand, eyes half closed, nothing to do.
+bucminh|bực|THE MAN, red in the face and with his arms crossed, stands next to his motorbike that will not start.
+macco|mắc cỡ|A young woman with pink cheeks hides half her face behind her hands and looks down, smiling.
+tutin|tự tin;đẹp trai|A handsome young man in a neat white shirt walks forward with a straight back and a calm smile. Two people look at him, impressed.
+thongminh|thông minh|A young woman with glasses holds up a finished puzzle cube. Her friends look amazed.
+
+## 4|Street food
+banhmi|bánh mì;ổ|One big crusty Vietnamese sandwich filled with pork, cucumber, pickled carrot and coriander, on paper, a food cart behind it.
+comtam|cơm tấm|A plate of broken rice with a grilled pork chop, a fried egg, cucumber slices and a small bowl of fish sauce.
+bunbo|món;hủ tiếu;bún bò|A big steaming bowl of noodle soup with beef slices, herbs and lime on a small metal street table.
+banhxeo|bánh xèo|A crispy yellow folded pancake with shrimp and bean sprouts on a plate, a basket of lettuce and herbs beside it.
+bunthit|bún thịt nướng|A bowl of white rice noodles with grilled pork, chopped peanuts, herbs and a cut spring roll.
+lyche|chè|A tall glass with red beans, green jelly, coconut milk and crushed ice, a long spoon in it.
+sinhto|sinh tố|A green avocado smoothie in a glass with a straw. A blender and fruit behind it.
+trasua|trà sữa|A clear cup of milk tea with black pearls at the bottom and a wide straw, held in a hand.
+nuocngot|nước ngọt|A glass of cola with ice and bubbles next to an open red can without any writing, on a café table.
+
+## 5|At the market: vegetables
+rautuoi|rau;rau thơm|A market basket full of fresh green lettuce, water spinach and herbs.
+traiot|ớt|A pile of shiny red chillies in a basket.
+cayqua|cay;không cay|THE MAN with a red face and an open mouth fans his tongue with his hand. In front of him a bowl of noodles with many red chillies.
+cuhanh|hành|A bunch of spring onions and two onions on a wooden board.
+cutoi|tỏi|Three heads of garlic on a wooden board, one broken open into cloves.
+cachua|cà chua|A basket of ripe red tomatoes, one cut in half in front.
+dualeo|dưa leo|Green cucumbers on a board, one half sliced.
+traichanh|chanh|Small green limes in a bowl, one cut in half in front.
+khoaitay|khoai tây|Brown potatoes falling out of a sack at a market stall.
+
+## 6|Fruit and seafood
+duahau|dưa hấu|A big green watermelon with one red slice cut out in front of it.
+traithom|thơm|A whole pineapple and a peeled yellow pineapple on a stick at a street cart.
+traidua|dừa|A green coconut opened at the top with a straw in it, the sea behind.
+traibap|bắp|Corn cobs grilling over charcoal at a street stall, a little smoke.
+caynam|nấm|Brown and white mushrooms in a small basket.
+contom|tôm;hải sản|A plate of big cooked red prawns with lime and salt.
+concua|cua|A red cooked crab on a plate with herbs.
+conca|cá;con cá|A fresh silver fish on ice at a market stall.
+conoc|ốc|A plate of cooked snails with lemongrass and a small fork.
+
+## 7|Animals
+concho|chó;con chó;nuôi|A friendly brown dog sits at the gate of a house with its tongue out.
+conga|gà;con gà|A rooster and a hen in a sunny yard.
+conbo|bò;con bò|A brown cow stands in green grass.
+conheo|heo;con heo|A round pink pig in a farmyard.
+convit|vịt;con vịt|A white duck with two ducklings beside a pond.
+contrau|trâu;con trâu|A grey water buffalo with long horns stands in a wet rice field.
+conngua|ngựa;con ngựa;mã|A brown horse runs across a field.
+conkhi|khỉ;con khỉ|A monkey on a branch eats a banana.
+conchim|chim;con chim|A small colourful bird sings on a branch.
+
+## 8|At home
+caighe|ghế;chỗ ngồi|One wooden chair pulled out from a table, sunlight on the empty seat.
+namnghi|nằm|THE MAN lies on his back on a bed, awake, hands behind his head, looking up.
+chanmen|mền;drap giường|A soft folded blanket and clean sheets on a neatly made bed.
+caiguong|gương;soi gương|THE WOMAN looks at herself in a round wall mirror and fixes her hair. Her face shows in the mirror.
+tudo|tủ đồ|An open wardrobe with shirts on hangers and folded clothes on the shelves.
+maylanh|máy lạnh|A white air conditioner high on a wall blows cool blue air over THE WOMAN, who sits relaxed on a sofa.
+quatmay|quạt|A standing fan blows. The curtain and a woman's hair move in the wind.
+sacpin|sạc;ổ cắm;cục sạc;dây sạc|A hand plugs a phone charger into a wall socket. The phone lies beside it on its cable.
+chiakhoa|chìa khóa|A hand holds up a metal key on a ring in front of a wooden door.
+
+## 9|Clothes and the table
+aokhoac|mặc;áo khoác|THE WOMAN puts her arm into the sleeve of a green jacket at her front door.
+caiquan|quần;lên lai|A pair of blue trousers on a hanger in a tailor's shop.
+doidep|dép|A pair of brown sandals on the step of a front door.
+giatui|giặt ủi;giặt khô|A shop worker hands a basket of clean folded clothes to THE MAN. Washing machines behind.
+doidua|đũa|A hand holds a pair of wooden chopsticks above a bowl of rice.
+caimuong|muỗng|One shiny metal spoon on a napkin on a wooden table.
+caito|tô;chén|A big empty bowl and a small empty bowl side by side on a table.
+condao|dao|A kitchen knife on a cutting board next to sliced carrots.
+danhrang|kem đánh răng|THE MAN brushes his teeth at a sink, a white tube without writing beside him.
+
+## 10|Getting around
+ketxe|kẹt;kẹt xe;giờ cao điểm|Dozens of motorbikes and cars stuck close together on a wide city street, riders waiting.
+xebuyt|xe buýt|A green city bus at a bus stop, passengers getting on.
+xetaxi|taxi|THE WOMAN opens the back door of a white and green taxi at the kerb. No writing on the car.
+sanbay|sân bay;máy bay;chuyến bay|Travellers with suitcases look through big airport windows at a plane.
+xeom|xe ôm;chở|A motorbike driver in a green jacket carries THE WOMAN on the back. Both wear helmets.
+doxang|xăng;đầy bình|A worker fills the tank of a motorbike at a petrol station. No writing on the pump.
+chuyenpha|phà;bến phà|A river ferry full of motorbikes crosses a wide brown river.
+xedap|xe đạp|A man rides an old bicycle along a street with big trees.
+taulua|tàu lửa;nhà ga|A blue and red train stands at a platform and people get on.
+
+## 11|Places in the city
+nhahang|nhà hàng;quán ăn;ăn tối|Families eat at round tables in a busy restaurant while a waiter brings dishes.
+chungcu|chung cư;căn hộ;tòa nhà|A tall apartment building with balconies full of plants, seen from the street.
+conhem|hẻm;đầu hẻm;khu|A narrow Saigon alley with motorbikes, plants, hanging laundry and a small food stall.
+truonghoc|trường;trường học|A yellow school building with a yard. Students in white shirts walk in with bags.
+benhvien|bệnh viện;phòng khám|The front of a white hospital with a red cross. A nurse pushes a patient in a wheelchair.
+nhatho|nhà thờ|A red brick church with two tall towers and trees in front.
+ngoichua|chùa|A Buddhist temple with a curved tiled roof. People with joined hands, thin incense smoke.
+sieuthi|siêu thị|THE WOMAN pushes a full shopping cart between supermarket shelves.
+khachsan|khách sạn;nhận phòng|A hotel receptionist hands a room key to a guest with a suitcase.
+
+## 12|Money and papers
+tragia|trả giá;thương lượng|THE WOMAN bargains with a market seller over a woven bag. Both smile and talk with their hands.
+quetma|chuyển khoản;quét mã|THE MAN holds his phone over a small black and white square code on a stand at a coffee counter.
+nganhang|ngân hàng;mở tài khoản|A bank teller behind a counter counts banknotes for a customer.
+ruttien|rút tiền;rút|A man takes banknotes out of a cash machine in a wall.
+hoadon|hóa đơn;biên nhận|A waiter puts a small paper bill on the café table in front of THE MAN, who takes out his wallet.
+kyten|ký;hợp đồng;chữ ký|A hand signs a sheet of paper with a pen. A house key lies on the table and another person waits.
+tienle|tiền lẻ;đồng|An open hand with a few small folded banknotes and a couple of coins.
+muondo|mượn|At the front door a neighbour lends THE MAN a ladder. Both hold it.
+nhanthu|thư;nhận bưu kiện|A postman hands an envelope and a small parcel to GRANDMA at her gate.
+
+## 13|Good times
+damcuoi|cưới;đám cưới|A bride in a red áo dài and a groom in a blue áo dài, both families clapping.
+sinhnhat|tuổi;ngày sinh|THE WOMAN is about to blow out the candles on a birthday cake. Friends around her clap.
+ngaytet|tết;lì xì|GRANDMA gives a red envelope to her smiling grandson at home. Yellow apricot flowers and red lanterns behind.
+buoitiec|tiệc;chúc mừng|Friends raise their glasses under colourful paper decorations in a living room.
+cahat|hát|THE WOMAN sings into a microphone in a karaoke room. Friends clap.
+dabong|bóng;chơi bóng;bóng đá|Young men play football on a small city field in the evening.
+xemphim|phim|Two people sit in a dark cinema with popcorn, the light of the screen on their faces.
+nhaudzo|nhậu;bia;dzô|Four adults at a low street table clink beer glasses with ice. Small dishes on the table.
+hengho|hẹn hò;yêu;người yêu;tình yêu|THE MAN and THE WOMAN hold hands across a café table with a small bunch of flowers.
+
+## 14|Nature and small words
+ngonnui|núi|Green mountains with mist and a winding road.
+hondao|đảo|A small green island with a white beach in a blue sea.
+khurung|rừng|Tall trees, ferns and sunbeams, a narrow path between them.
+giolon|gió|Strong wind: THE WOMAN holds on to her hat, her hair and the trees blow to one side.
+biuot|ướt|THE MAN stands in a doorway soaked by rain, water dripping from his hair and shirt.
+chaynhanh|nhanh;nhanh chóng;mau|A delivery rider on a motorbike races along an empty road, speed lines behind him.
+dicham|chậm;chạy chậm|GRANDMA walks very slowly up a street with a stick. A snail on the wall beside her is just as fast.
+tolon|lớn;to|A man can hardly hold a huge watermelon with both arms. A normal small one lies at his feet.
+nhoxiu|nhỏ|A tiny kitten sits in the palm of a big hand.
+
+## 15|Talking
+taisao|sao;tại sao;thế nào|THE MAN looks puzzled, one eyebrow up, his hand on his chin, a question mark above his head.
+alo|gọi;a lô|THE WOMAN talks on her phone and smiles, walking down a street.
+nhantin|nhắn tin|Close view of a woman typing on her phone with both thumbs. Small empty chat bubbles rise from it.
+huahen|hứa|Two friends hook their little fingers together and smile.
+khenngoi|khen;tốt lắm|THE MAN gives a thumbs up to a street cook after tasting her soup. She beams.
+rudi|rủ|THE MAN on his motorbike waves to a friend at a door to come along and holds out a second helmet.
+onao|ồn;ồn ào|THE WOMAN covers her ears next to a man with a road drill and a big loudspeaker.
+yentinh|yên tĩnh;im;yên|In a quiet library a woman puts a finger to her lips. People read at the tables.
+ytuong|ý;đề nghị|THE MAN suddenly has an idea at his desk: finger up, eyes wide, a glowing light bulb above his head.
+
+## 16|More of every day
+daysom|dậy;sớm|THE MAN sits up in bed and stretches at sunrise, an alarm clock without numbers beside him.
+baithi|thi|Students write at separate desks while a teacher walks between them.
+donban|đón|THE WOMAN waits at an airport with open arms as her friend with a suitcase walks towards her.
+giuxe|đậu xe;giữ xe|A parking guard gives a paper ticket to a rider who parks his motorbike in a long row.
+goilai|gói lại|A waitress puts leftover food into a takeaway box at a restaurant table.
+doimat|mắt|Close view of a woman's face. She points to her open eye.
+caitai|tai|Close view of a man who holds his hand behind his ear to hear better.
+banron|bận|THE WOMAN at her desk with a phone at her ear, typing with the other hand, piles of paper around her.
+cuunguoi|cứu|A lifeguard pulls a swimmer out of the sea with a ring buoy.

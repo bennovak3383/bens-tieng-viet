@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400); print('tiles with "Soon":',pg.locator('.z59t em').count())
     # stories
     pg.locator('.z59-sto').click(); pg.wait_for_timeout(300); print('stories:',pg.locator('.z61s').count(),'| locked:',pg.locator('.z61s.lock').count())
-    pg.locator('.z61ch button').first.click(); pg.wait_for_timeout(300); print('reader:',pg.locator('#sheet-body h1').inner_text(),'| paragraphs:',pg.locator('.z61p').count(),'| words to tap:',pg.locator('.z61story .zw').count(),'| text visible:',pg.locator('.z61p').first.is_visible())
+    T("z61Read(z61All().filter(function(s){ return !s.rd })[0],0)"); pg.wait_for_timeout(300); print('reader:',pg.locator('#sheet-body h1').inner_text(),'| paragraphs:',pg.locator('.z61p').count(),'| words to tap:',pg.locator('.z61story .zw').count(),'| text visible:',pg.locator('.z61p').first.is_visible())
     w=pg.locator('.z61story .zw',has_text='sống').first; w.click(); pg.wait_for_timeout(200); print('tap a word →',pg.locator('.z61pw').inner_text().replace('\n',' | '),'| its sentence:',pg.locator('.z61ps').inner_text().replace('\n',' | '))
     pg.locator('.z61sv').click(); print('saved to cards:',T("!!S.w['sống']"))
     pg.locator('.z61bar .chip:text-is("English")').click(); print('English shown:',pg.locator('.z61en').first.inner_text()[:50])

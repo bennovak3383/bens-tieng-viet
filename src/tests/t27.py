@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.on('console',lambda m: errs.append('CONSOLE '+m.text) if m.type=='error' and 'mp3' not in m.text and '404' not in m.text and 'Failed to load' not in m.text else None)
     T=lambda c: pg.evaluate('(c)=>__T(c)',c)
     pg.goto(B+'/#home'); pg.wait_for_timeout(1500)
-    T("S.set.ob7=1; S.set.lvl0='more'; S.me.name='Ben'; save(); try{ closeSheet() }catch(e){}"); pg.reload(); pg.wait_for_timeout(1800); T("try{ closeSheet() }catch(e){}")
+    T("S.set.ob7=1; S.set.an115=0; S.set.lvl0='more'; S.me.name='Ben'; save(); try{ closeSheet() }catch(e){}"); pg.reload(); pg.wait_for_timeout(1800); T("try{ closeSheet() }catch(e){}")
     print('1 core data loaded:', T("!!(Z27&&Z27.on)"), '| units', T("Z27.units.length"), '| core cards', T("FC.filter(function(c){return c.k27!=null}).length"))
     print('1 home card:', pg.locator('#z27').count(), '|', pg.inner_text('#z27')[:70].replace('\n',' / '))
     print('1 cards for "và":', T("FC.filter(function(c){return c.vi==='và'}).map(function(c){return c.id}).join(',')"), '| "nếu":', T("FC.filter(function(c){return c.vi==='nếu'}).map(function(c){return c.id}).join(',')"))
@@ -22,21 +22,21 @@ with sync_playwright() as p:
     n=T("Z27.units[0].w.length")
     for i in range(n): pg.click("text=I said it · next"); pg.wait_for_timeout(120)
     pg.wait_for_timeout(500); q=0
-    while pg.locator('.z13opt').count() and q<12:
+    while pg.locator('.z13opt').count() and q<30:
         pg.locator('.z13opt').first.click(); pg.wait_for_timeout(150); pg.get_by_role("button",name="Next",exact=True).click(); pg.wait_for_timeout(250); q+=1
     print('2 word quiz questions:', q); pg.wait_for_timeout(300); print('   after quiz:', pg.inner_text('#sheet-body')[-120:].replace('\n',' / '))
     if pg.get_by_role("button",name="Next",exact=True).count(): pg.get_by_role("button",name="Next",exact=True).click(); pg.wait_for_timeout(400)
     o=0
-    while pg.locator('.z27tray').count() and o<8:
+    while pg.locator('.z27tray').count() and o<16:
         while pg.locator('.z27tray .z27tile').count(): pg.locator('.z27tray .z27tile').first.click(); pg.wait_for_timeout(60)
         pg.wait_for_timeout(200); pg.get_by_role("button",name="Next",exact=True).click(); pg.wait_for_timeout(250); o+=1
     print('2 order drill sentences:', o)
     g=0; txt=''
-    while pg.locator('.z27gap').count() and g<8:
+    while pg.locator('.z27gap').count() and g<16:
         txt=pg.inner_text('.z27gap'); pg.locator('.z25opt').first.click(); pg.wait_for_timeout(150); pg.get_by_role("button",name="Next",exact=True).click(); pg.wait_for_timeout(250); g+=1
     print('2 gap drill sentences:', g, '| sample:', txt)
     s=0
-    while pg.locator("text=I said it · show me").count() and s<8:
+    while pg.locator("text=I said it · show me").count() and s<16:
         pg.click("text=I said it · show me"); pg.wait_for_timeout(120); pg.click("text=I had it"); pg.wait_for_timeout(250); s+=1
     print('2 say drill sentences:', s)
     print('2 own-sentences step:', pg.locator("text=Now make your own").count()); pg.get_by_role('button',name='Skip for now',exact=True).click(); pg.wait_for_timeout(300)

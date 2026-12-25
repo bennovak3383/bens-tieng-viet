@@ -26,7 +26,8 @@ def isen(x): return lang(x)=='en'
 def K(t):   # same as z79K in v7.js
     t=unicodedata.normalize('NFC',str(t)).lower()
     t=re.sub(r'[.,!?…;:"“”()]','',t); t=re.sub(r'[-–—]',' ',t); return re.sub(r'\s+',' ',t).strip()
-NOTE=re.compile(r'^(swap|answer|southern|north|hanoi|south\b|change|reply|use |say |tip|or:|note|casual|polite|formal)',re.I)
+NOTE=re.compile(r'^(swap|answer|southern|north|hanoi|south\b|change|reply|use |say |tip|or:|note|casual|polite|formal|ask:|put (in |it |the words)|hear |listen, |make it a )',re.I)
+NOTE2=re.compile(r'(\S\s=\s\S|^[a-z0-9]+(-[a-z0-9]+)+$|is very common in|makes it casual|softens it|Saigon caf.s often|a greeting as much|at the start = |put it in order|with “có … không”)',re.I)   # 114: a grammar note or a picture name is not a translation
 pairs={}; seen=collections.OrderedDict()
 def sents(t): return [x.strip() for x in re.findall(r'[^.!?…]+[.!?…]*[”"’)]?',t.replace(' / ','. ')) if x.strip(' “”"')]
 def unq(t):   # a sentence cut out of a quote keeps only balanced quote marks
@@ -37,7 +38,7 @@ def unq(t):   # a sentence cut out of a quote keeps only balanced quote marks
 def add(vi,en,strong=False):
     if not isinstance(vi,str) or not isinstance(en,str) or '{' in vi or '___' in vi: return
     vi=vi.strip(); en=en.strip()
-    if not vi or not en or not isvn(vi) or NOTE.match(en) or VN.search(en) and not isen(en) or en.startswith('<'): return
+    if not vi or not en or not isvn(vi) or NOTE.match(en) or (NOTE2.search(en) and (len(vi.split())>1 or not re.search(r'\s=\s',en))) or VN.search(en) and not isen(en) or en.startswith('<'): return
     ew=en.split()
     if not strong and len(ew)>12 and len(ew)>4*len(vi.split()): return   # a page blurb is not a translation
     k=K(vi)
@@ -83,7 +84,7 @@ src=[]
 for i in ['content','content6','content7']:
     src.append((i,json.loads(re.search(r'<script[^>]*id="%s"[^>]*>(.*?)</script>'%i,s,re.S).group(1))))
 for f in sorted(glob.glob(repo+'/data/*.json'))+[repo+'/art/cards.json']:
-    if f.endswith(('voice-lines.json','sent.json','ver.json')): continue
+    if f.endswith(('voice-lines.json','sent.json','ver.json','pics.json','offline.json','sgart.json')): continue   # 114: pics.json pairs words with picture names, not with English
     try: src.append((f.split('/')[-1],json.load(open(f,encoding='utf-8'))))
     except Exception as e: print('skip',f,e)
 def syl(o):
@@ -101,7 +102,15 @@ for line in open(repo+'/src/sent/extra.tsv',encoding='utf-8'):
     if line.startswith('#') or '\t' not in line: continue
     vi,en=line.rstrip('\n').split('\t')[:2]
     if vi.strip() and en.strip(): pairs[K(vi)]=en.strip(); xn+=1
-out={'v':1,'n':len(pairs),'s':dict(sorted(pairs.items()))}
+W={}; O={}; Z=[]   # 114: one-word meanings for the tap-a-word card (src/sent/words.tsv): W fills gaps, O replaces the short meaning
+try:
+    for line in open(repo+'/src/sent/words.tsv',encoding='utf-8'):
+        if line.startswith('~\t'): Z+=line[2:].split(); continue
+        if line.startswith('#') or '\t' not in line: continue
+        vi,en=line.rstrip('\n').split('\t')[:2]; r=vi.startswith('!'); vi=K(vi.lstrip('!'))
+        if vi and en.strip(): (O if r else W)[vi]=en.strip()
+except FileNotFoundError: pass
+out={'v':1,'n':len(pairs),'s':dict(sorted(pairs.items())),'w':W,'o':O,'z':' '.join(K(z) for z in Z)}
 open(repo+'/data/sent.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 gaps=[(k,v) for k,v in seen.items() if k not in pairs and v[2] not in pairs and K(re.sub(r'^[^:“"]{1,24}:\s+','',v[0])) not in pairs]
 print('sentences with English: %d (hand-written: %d) · lines still without: %d'%(len(pairs),xn,len(gaps)))

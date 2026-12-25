@@ -139,6 +139,11 @@ try:
     OP=json.load(open(repo+'/data/opposites.json'))
     add('op','Từ trái nghĩa','Opposites and questions',[r for x in OP['pairs'] for r in [(x['a'],x['aEn']),(x['b'],x['bEn']),(x['sa'],x['saEn']),(x['sb'],x['sbEn'])]+[y for q in x['q'] for y in ((q['q'],q['qEn']),(q['a'],q['aEn']))]])
 except FileNotFoundError: pass
+# 114: the short readers with pictures (last again, so no older line changes its id)
+try:
+    for x in json.load(open(repo+'/data/readers.json'))['r']:
+        add('rd_'+x['id'],'Truyện ngắn: '+x['t'],'Short reader: '+x['en'],[(l['vi'],l['en']) for l in x['l']]+[r for q in x['q'] for r in ((q['q'],q['en']),(q['a'],''))])
+except FileNotFoundError: pass
 ks=[p for p in parts if p['id'][0]=='k' and p['id'][1:].isdigit()]; gs={p['id']:p for p in parts if p['id'][0]=='g' and p['id'][1:].isdigit()}
 try: GAT=[(g['id'],g['at']) for g in json.load(open(repo+'/data/core.json')).get('st',[])]
 except FileNotFoundError: GAT=[]

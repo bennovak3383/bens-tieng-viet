@@ -1,0 +1,976 @@
+# Word meanings for the tap-a-word card, for words the lessons themselves do not explain.
+# word<TAB>meaning. A line that starts with ! also replaces the meaning the card showed before (it was missing half of it).
+# Saigon words first, Northern words marked. Read by src/sent/make_sent.py into data/sent.json ("w" = fills a gap, "o" = replaces).
+# Drafted by Claude, NOT yet checked by a Vietnamese teacher.
+!năm	year; five
+!ba	three; dad (Saigon)
+!mai	tomorrow; Mai (a name)
+!nước	water; country
+!đường	street, road; sugar
+!tiếng	language; sound; hour (hai tiếng = two hours)
+!cây	tree, plant; (classifier for long things)
+!đông	crowded; winter; east
+!đá	ice; to kick
+!chín	nine; ripe, cooked through
+!thơm	smells good; pineapple (Saigon)
+!mấy	how many, which number; a few
+!sau	later, after; behind
+!đi	to go; (after a verb) do it!
+!tới	to arrive; next (tuần tới = next week)
+!về	to go back, return home; about
+!để	to put, to leave; in order to
+!đầu	head; the start of
+!cô	aunt; young woman; Miss; teacher (a woman)
+!tính	to plan to (Saigon); to work out, to add up
+!sao	why; how come; star
+!thu	Thu (a name); autumn
+!con	child; I / you (child to elder); (word before an animal)
+!tí	a tiny bit; Tí (a name)
+!hồng	pink; rose
+!kem	ice cream; cream
+!hỏi	to ask; the dipping tone (ả)
+!nặng	heavy; the low, stopped tone (ạ)
+!viên	pill, tablet; member of (nhân viên = staff)
+!thứ	thing, kind; day of the week (thứ hai = Monday)
+!phòng	room; office
+!giáo	(part of giáo viên, teacher)
+!công	(part of công việc, work)
+!mì	noodles (wheat); (part of bánh mì)
+!bánh	cake, pastry, bread
+!lên	to go up; get on
+!xuống	to go down; get off
+!ra	to go out; out
+!vô	to come in, to go in (Saigon)
+!lúc	at (a time); the moment when
+!chơi	to play; to hang out
+!mặt	face; surface
+!dây	wire, cord, string
+!má	mum (Saigon); cheek
+!tư	four (thứ tư = Wednesday); Tư (a name)
+bốn	four
+trà	tea
+âm	sound
+âm cuối	final sound, ending
+sinh	to be born; to give birth
+sinh năm	born in the year
+sinh hoạt	daily life, daily routine
+sinh ra	to be born
+tâm	heart, mind; Tâm (a name)
+thầy tâm	Teacher Tâm
+thức	awake; to stay up
+thức dậy	to wake up, to get up
+việt	Vietnamese (Việt Nam = Vietnam)
+việt nam	Vietnam
+người việt nam	Vietnamese person
+nam	south; man, male; Nam (a name)
+miền nam	the South
+miền trung	the Centre (of Vietnam)
+bắc	north
+bắc mỹ	North America
+trung	middle; central
+tây	west; Western
+người tây	Westerner
+đà lạt	Đà Lạt (cool city in the mountains)
+đà nẵng	Đà Nẵng (city on the central coast)
+hà nội	Hà Nội (the capital, in the North)
+hà lan	the Netherlands
+hà	(soft ending, Saigon) only, just
+úc	Australia; Australian
+người úc	Australian person
+người mỹ	American person
+người anh	English person (with a capital A); older brother
+người đức	German person
+người hàn	Korean person
+người pháp	French person
+mát	cool, pleasantly cool
+hông	no, not (Saigon, for không)
+hổng	no, not (Saigon, for không)
+khoẻ	healthy, well (also written khỏe)
+đức	Germany; German
+đức bà	Notre-Dame (the cathedral)
+nhà thờ đức bà	Notre-Dame Cathedral
+thủ đức	Thủ Đức (the east side of Saigon)
+hoạt động	to work, to operate; activity
+sườn	ribs, pork chop
+cơm tấm sườn	broken rice with a grilled pork chop
+truyện	story (written)
+truyện ngắn	short story
+đọc truyện	to read a story
+bình	jug, tank, vase
+bình thạnh	Bình Thạnh (a district of Saigon)
+bình dương	Bình Dương (province next to Saigon)
+bình thản	calm, unhurried
+bình xăng	petrol tank
+tiết	lesson period (45 minutes)
+thời tiết	weather
+nguyên âm	vowel
+nguyên âm đơn	single vowel
+nguyên âm đôi	two-part vowel
+nguyên	whole; as it was
+phụ âm	consonant
+bự	big (Saigon)
+tui	I, me (Saigon, casual)
+hiện nay	nowadays, at present
+hiện	now; to show up
+căn	(word before a house or a flat)
+căn nhà	a house
+căn phòng	a room
+tân sơn nhất	Tân Sơn Nhất (Saigon's airport)
+tân định	Tân Định (the pink church area)
+tân	new (in names)
+thanh	tone (of a word)
+sáu thanh	the six tones
+thanh niên	young people
+thanh toán	to pay
+giàu	rich
+nghèo	poor
+cứng	hard, stiff
+liền	right away (Saigon)
+vắng	empty, quiet (few people)
+hồ	lake; pool
+hồ chí minh	Hồ Chí Minh (City), Saigon
+dày	thick
+mỏng	thin (things)
+hàn	Korea; Korean
+hàn quốc	South Korea
+trung quốc	China
+phú quốc	Phú Quốc (an island)
+quốc	country (in names)
+dưa	melon; pickled vegetables
+dưa lưới	cantaloupe melon
+dưa hấu	watermelon
+lưới	net
+động từ	verb
+tính từ	adjective
+động	to move (hoạt động = activity)
+thực hành	to practise
+thực	real
+huyền	the falling tone (à)
+ngã	the broken rising tone (ã); to fall
+sắc	the rising tone (á)
+thể thao	sport
+môn thể thao	a sport
+chơi thể thao	to play sport
+môn	subject; a sport
+môn học	school subject
+đậu	to pass (an exam, Saigon); bean; to park
+thi đậu	to pass an exam (Saigon)
+thi rớt	to fail an exam (Saigon)
+rớt	to fail (an exam); to drop (Saigon)
+đắng	bitter
+nệm	mattress
+ốp la	fried egg, sunny side up
+bánh mì ốp la	bánh mì with fried eggs
+la	to shout; to tell off
+ngựa	horse
+con ngựa	horse
+nhật	Japan; Japanese
+nhật bản	Japan
+size	size
+gà	chicken
+cơm gà	chicken rice
+quẹt	to swipe
+quẹt thẻ	to pay by card
+nhiệt tình	keen and helpful
+nhiệt	heat
+tình	feeling, love
+tình huống	situation
+tình hình	how things are, the situation
+đạp	to pedal
+đạp xe	to ride a bicycle
+phố	street; town
+phố đi bộ	walking street
+nguyễn huệ	Nguyễn Huệ (the walking street)
+nguyễn	Nguyễn (a family name)
+huệ	Huệ (a name); tuberose
+chôm chôm	rambutan (hairy red fruit)
+mô tả	to describe
+tả	to describe
+chính tả	spelling
+hằng ngày	daily, every day
+hàng ngày	daily, every day
+dữ	so, really (Saigon); fierce
+lập gia đình	to get married, to start a family
+lập	to set up
+độc lập	independent
+dinh độc lập	Independence Palace
+dinh	palace
+độc	toxic; on its own
+nội dung	content
+nội	inside; dad's side of the family
+bà nội	grandmother (father's side)
+ông nội	grandfather (father's side)
+ông ngoại	grandfather (mother's side)
+tây ban nha	Spain
+bưởi	pomelo
+trống	empty, free (a seat, a table); drum
+bùi viện	Bùi Viện (the backpacker street)
+bùi	Bùi (a family name); nutty (taste)
+viện	institute
+bệnh nhân	patient (in a hospital)
+doanh nhân	businessperson
+doanh nghiệp	business, company
+nhân văn	humanities
+nhân	person (in compounds); filling
+khoa học	science
+khoa	department, faculty
+cao cấp	high-end
+cấp độ	level
+cấp	level, grade
+độ	degree (temperature)
+ấn độ	India
+chiến tranh	war
+chiến	battle; Chiến (a name)
+sơn	paint; Sơn (a name)
+hoài	on and on, all the time (Saigon)
+kiên nhẫn	patient (able to wait)
+đồng nghiệp	colleague
+nghiệp	work, career (in compounds)
+khô	dry
+gym	gym
+lối	way, path
+lối vào	entrance (North; Saigon: lối vô)
+muộn	late (North; Saigon: trễ)
+mướn	to rent, to hire (Saigon)
+nhà văn	writer
+nhà báo	journalist
+văn hoá	culture
+văn	literature; writing
+phục vụ	to serve
+nhân viên phục vụ	waiter, waitress
+phát âm	to pronounce; pronunciation
+phát	to hand out; to broadcast
+quyển	(word before a book)
+quyển sách	book
+cuốn sách	book
+california	California
+arizona	Arizona
+phoenix	Phoenix
+canada	Canada
+new york	New York
+chi	what (Saigon, for gì); to pay out
+chi trả	to pay, to cover the cost
+nhiêu	how much (short for bao nhiêu)
+sầu riêng	durian
+hưu	retirement
+nghỉ hưu	to retire; retired
+hươu	deer
+con hươu	deer
+bao	bag, sack; to treat (pay for someone)
+bí	squash, pumpkin; stuck
+bông	flower (Saigon); cotton
+bùn	mud
+phương tiện	means, vehicle
+tiện	convenient
+tiện lợi	convenient
+bấm	to press (a button)
+bấm chuông	to ring the doorbell
+bế	to carry (a baby) in your arms
+bồn	tub, basin
+bồn tắm	bathtub
+bức	(word before a picture or a letter)
+bức tranh	a painting
+lê lợi	Lê Lợi (a street name)
+lê	pear; Lê (a family name)
+lợi	benefit; gums
+thối tiền	to give change (Saigon)
+thối	to give change; rotten
+cọp	tiger (Saigon)
+con cọp	tiger
+dê	goat
+con dê	goat
+cỏ	grass
+đồng cỏ	meadow
+cây cỏ	plants, grass and trees
+thỏ	rabbit
+con thỏ	rabbit
+trâu	water buffalo
+con trâu	water buffalo
+con vật	animal
+đồ vật	object, thing
+động vật	animals
+vật	thing, object
+vịt	duck
+con vịt	duck
+vũng tàu	Vũng Tàu (beach town near Saigon)
+pháp	France; French
+có ích	useful
+ích	use, benefit
+tiên	fairy
+cô tiên	fairy
+múa	to dance (traditional)
+vần	rhyme; the end part of a syllable
+cúi	to bend down
+cúi đầu	to bow your head
+cơ sở	facility, branch; basis
+sở	office, department
+sở thích	hobby, what you like doing
+sở thú	zoo
+cậu	uncle (mum's brother); you (friends, North)
+cậu bé	little boy
+cô bé	little girl
+mác	label, tag (on clothes)
+phép	permission; rule
+xin phép	to ask permission; excuse me
+dứa	pineapple (North; Saigon: thơm)
+zalo	Zalo (the chat app everyone uses)
+gạo	rice (uncooked)
+nghìn	thousand (North; Saigon: ngàn)
+hàng nghìn	thousands of
+khoai	potato, sweet potato
+khoai lang	sweet potato
+khỉ	monkey
+kỹ	carefully, thoroughly
+kỹ sư	engineer
+nghe kỹ	listen closely
+mây	cloud
+mê	to be crazy about
+mũ	hat (North; Saigon: nón)
+ngoại ngữ	foreign language
+ngôn ngữ	language
+ngữ	language (in compounds)
+ngữ pháp	grammar
+pha	to mix, to make (a drink)
+pha cà phê	to make coffee
+pha chế	to mix drinks (barista, bartender)
+níu	to cling to, to tug at
+nơi chốn	place
+chốn	place
+nối	to join, to connect
+nới	to loosen
+phú nhuận	Phú Nhuận (a district of Saigon)
+thủ thiêm	Thủ Thiêm (across the river)
+hầm thủ thiêm	Thủ Thiêm tunnel
+thiêm thiếp	half asleep
+rắn	snake; solid
+trêu	to tease
+tuyết	snow
+táo	apple
+tơ	silk
+vôi	lime, whitewash
+quét	to sweep
+quét vôi	to whitewash (a wall)
+quét nhà	to sweep the floor
+từ vựng	vocabulary
+ôn	to review
+ôn bài	to go over a lesson
+ôn lại	to review
+vết	mark, stain
+vết dơ	stain
+ngại	shy, hesitant
+đừng ngại	don't be shy
+thế	so, like that (North; Saigon: vậy)
+thay thế	to replace
+thế à	is that so? (North)
+từ láy	doubled word (its sound repeats)
+láy	to repeat a sound
+biên giới	border
+giới	world, circle (in compounds)
+xẹp	flat (a tyre)
+bãi	lot, open ground
+bãi xe	parking lot
+bã	dregs, leftovers
+bá	old title (a count); a tone-practice word
+bạ	a tone-practice word
+mạ	young rice plants; a tone-practice word
+mả	grave; a tone-practice word
+mã	code; horse (in chess)
+bưng	to carry (a tray, a bowl)
+phương	direction; Phương (a name)
+bố	dad (North; Saigon: ba)
+bờ	shore, bank; the letter b
+ca	mug; shift (at work)
+chim	bird
+con chim	bird
+menu	menu
+chân chất	simple and honest
+chất	stuff, material; cool (slang)
+làng	village
+chừng	about, around (Saigon)
+xíu	a tiny bit (Saigon)
+chút xíu	a tiny bit
+hót	to sing (a bird)
+biếu	to give (a gift, to someone older)
+gáy	to crow (a rooster)
+cài	to install; to fasten
+cài đặt	settings; to install
+cân	to weigh; kilo
+cau	areca palm
+gội	to wash (hair)
+xinh	pretty
+cưa	saw; to saw
+cờ	flag; chess; the letter c
+cởi	to take off (clothes, shoes)
+bén	sharp (Saigon)
+dì	aunt (mum's sister)
+dượng	uncle (your aunt's husband)
+cầu lông	badminton
+lông	feather, fur
+lẻ	odd; and a bit over (hai mét lẻ sáu = 2.06 m)
+gầy	thin (North; Saigon: ốm)
+dắt	to lead by the hand; to walk (a bike)
+dắt xe	to walk a bike, push it along
+gia	family (in compounds)
+giao thông	traffic
+thông	to clear, to go through; pine tree
+dính	to stick; stained with
+giây	second (of time)
+gỗ	wood
+gừng	ginger
+heo	pig, pork (Saigon)
+hành tinh	planet
+lái	to drive
+lái xe	to drive
+hóa	to become (in compounds)
+hoá	to become (in compounds)
+gắt	harsh, strong (sun)
+nắng gắt	harsh sun
+hội thoại	conversation
+hội	festival; association
+khiêu vũ	ballroom dancing
+vũ	dance (in compounds)
+không khí	air; atmosphere
+khí	air, gas
+khờ	naive, a bit foolish; the letters kh
+kê	millet; to prop up
+kì	period, time
+kỳ	period, time; strange (Saigon)
+sư	(part of kỹ sư, engineer)
+landmark	Landmark 81 (Saigon's tallest tower)
+lau	to wipe
+liều	to risk it; dose
+liều lĩnh	reckless
+luyện	to train, to practise
+luyện tai	to train your ear
+luyện tập	to practise
+lúa	rice (growing in the field)
+lưu	to save (a file); to stay
+lưu ý	take note, please note
+lướt	to glide, to surf
+miễn	as long as; exempt
+mua sắm	shopping
+sắm	to buy (things for yourself)
+muôn	ten thousand; countless
+muỗi	mosquito
+màu sắc	colours
+mía	sugarcane
+nải	hand, bunch (of bananas)
+nải chuối	a bunch of bananas
+nghé	buffalo calf
+nhé	OK? (North; Saigon: nha)
+đứt	cut, snapped
+ngô	corn (North; Saigon: bắp)
+chế	to make up, to mix
+nhại lại	to copy, to mimic
+nhại	to mimic
+nhầm	wrong one, by mistake
+bản	copy, version
+bôi	to rub on (cream)
+nuôi dưỡng	to bring up, to nurture
+chảy	to flow, to run, to leak
+chảy nước	dripping water
+nông thôn	countryside
+nông	farming; shallow
+thôn	hamlet
+nền tảng	foundation
+nền	floor, base
+hòn	(word before an island or a stone)
+hòn đảo	an island
+quý	precious; dear
+rát	sore, stinging
+sành	picky, expert (about food)
+sành sạch	quite clean
+đèm đẹp	quite pretty
+sông ngòi	rivers and streams
+số đếm	counting numbers
+đếm	to count
+thiệt	really (Saigon, for thật)
+thiệt hả	really? (Saigon)
+thái	Thai; to slice
+thái lan	Thailand
+thùng	box, bin
+thùng rác	bin, trash can
+thỉnh thoảng	sometimes
+thờ	to worship
+thụy điển	Sweden
+thú cưng	pet
+thú	animal; fun
+cưng	to spoil, to cherish; dear
+trang nhã	elegant
+treo	to hang
+truyền hình	television
+truyền	to pass on
+mốc	milestone; mouldy
+vị	taste, flavour
+trình diễn	to perform
+diễn	to act, to perform
+trò chuyện	to chat
+trò	game, trick; pupil
+xám	grey
+ban	section, department
+online	online
+giao tiếp	to communicate
+tiếp	to continue; next
+mừng	glad, happy
+chớ	of course, surely (Saigon, for chứ); don't
+thân	close, dear; body
+người thân	relative, loved one
+tấm	(word before flat things); broken rice
+tắt	to turn off
+tắt đèn	to turn off the light
+mở đèn	to turn on the light
+gói	pack; to wrap
+mì gói	instant noodles
+tổng cộng	in total
+tổng	total
+cộng	plus, to add
+bi	marble (toy)
+chơi bi	to play marbles
+vâng	yes (polite, North; Saigon: dạ)
+karaoke	karaoke
+ví	wallet (North; Saigon: bóp)
+vi	tiny (in compounds)
+xe cộ	vehicles, traffic
+xoăn	curly
+xách	to carry (by the handle)
+giỏ	basket; bag (Saigon)
+xưng hô	how people address each other
+dương	male, plus; Dương (a name)
+len	wool
+áo len	jumper, sweater
+co	to shrink
+đi dạo	to go for a stroll
+dạo	to stroll; a period (dạo này = lately)
+điều chỉnh	to adjust
+măng cụt	mangosteen
+hè	summer
+mùa hè	summer
+mùa đông	winter
+mùa thu	autumn
+mùa xuân	spring (season)
+hòa	peace; Hòa (a name)
+điều hòa	air conditioner (North; Saigon: máy lạnh)
+huy	Huy (a name)
+thảo	Thảo (a name)
+mike	Mike (a name)
+tom	Tom (a name)
+walker	Walker (a name)
+yuki	Yuki (a name)
+david	David (a name)
+peter	Peter (a name)
+kiệt	Kiệt (a name)
+hiếu	Hiếu (a name)
+yến	Yến (a name); swallow (bird)
+me	tamarind
+nước me	tamarind drink
+dờ	the letter d
+đờ	the letter đ
+gờ	the letter g
+hờ	the letter h
+lờ	the letter l; to ignore
+mờ	blurry; the letter m
+nờ	the letter n
+pờ	the letter p
+quờ	the letters qu
+rờ	to touch (Saigon); the letter r
+sờ	to touch; the letter s
+tờ	(word before a sheet of paper); the letter t
+trờ	the letters tr
+vờ	to pretend; the letter v
+xờ	the letter x
+a	the vowel a; ah!
+ă	the short vowel ă
+â	the short vowel â
+b	the letter b
+ê	the vowel ê, as in đêm
+o	the vowel o, as in con
+ô	the vowel ô, as in cô; umbrella (North)
+ơ	the vowel ơ, as in phở
+u	the vowel u, as in thu
+ư	the vowel ư, as in tư
+đ	the letter đ
+iê	vowel sound, as in tiếng
+ia	vowel sound, as in bia
+ươ	vowel sound, as in nước
+ưa	vowel sound, as in mưa
+uô	vowel sound, as in muốn
+ua	vowel sound, as in mua
+uyê	vowel sound, as in chuyện
+iêu	vowel sound, as in nhiều
+ươi	vowel sound, as in người
+uôi	vowel sound, as in chuối
+oai	vowel sound, as in ngoài
+oi	vowel sound, as in nói; muggy (weather)
+ui	vowel sound, as in vui
+ưi	vowel sound, as in gửi
+ay	vowel sound, as in tay
+ây	vowel sound, as in đây
+eo	vowel sound, as in mèo
+êu	vowel sound, as in kêu
+iu	vowel sound, as in chịu
+ưu	vowel sound, as in hưu
+ươu	vowel sound, as in rượu
+trai	boy, male
+gái	girl, female
+ôm	to hug
+thơ	poem
+nâu	brown
+tím	purple
+cánh	wing
+góc	corner
+tủ	cupboard, cabinet
+dọn	to tidy up; to move (house)
+giặt	to wash (clothes)
+rẽ	to turn (North; Saigon: quẹo)
+lắc	to shake
+gật	to nod
+cạo	to shave
+cục	lump, piece
+xếp	to arrange, to fold
+lát	a short while; slice
+thang	ladder
+bến	pier, station
+ép	to press, to squeeze
+kính	glass; glasses
+suối	stream
+chuột	mouse, rat
+sắt	iron (metal)
+râu	beard
+môi	lip
+thuyền	small boat
+bơm	to pump
+bạc	silver
+băng	ice; bandage; tape
+hôi	smelly
+bầu	pregnant; gourd
+cắm	to plug in
+hít	to breathe in
+kiêng	to avoid (a food)
+rỉ	to leak, to drip
+dân	people (of a place)
+chăm	hard-working; to look after
+sẵn	already there, ready
+cất	to put away
+căng	tight, tense
+trút	to pour out
+dối	to lie, to deceive
+lội	to wade; to swim (Saigon)
+siêu	super
+vẫy	to wave
+sóng	wave
+lò	oven
+màn	curtain; mosquito net (North)
+cọc	stake; deposit
+cúp	cut off (power, water; Saigon); cup, trophy
+nữ	female
+cụ	very old person (polite)
+đằng	side, way (đằng kia = over there)
+vòi	tap, spout
+tượng	statue
+an	peace; An (a name)
+lý	reason; physics
+tài	talent; Tài (a name)
+ơn	a favour, a kindness
+cảm	to feel; a cold
+ta	we; I (in stories)
+gián	cockroach
+quy	rule; return (in compounds)
+học viên	student (on a course)
+bạn học	classmate; or: you study
+lớp học	class; classroom
+buổi học	lesson, class session
+bài học	lesson
+bài tập	exercise, homework
+bài hát	song
+người bạn	friend
+các bạn	you all; friends
+các em	you all (younger people)
+mấy đứa	you kids; the kids
+anh ấy	he, him
+chị ấy	she, her
+cô ấy	she, her
+ông ấy	he, him (older man)
+bà ấy	she, her (older woman)
+em ấy	he / she (younger)
+thầy ấy	he, him (a teacher)
+ảnh	photo; he, him (Saigon, casual)
+anh em	brothers; you guys
+chị em	sisters
+anh chị	you (a couple); older brother and sister
+anh chị em	brothers and sisters
+ba mẹ	parents
+cha mẹ	parents
+ba má	parents (Saigon)
+vợ chồng	husband and wife
+ông bà	grandparents
+hai vợ chồng	the couple, husband and wife
+mấy giờ	what time
+tối nay	tonight
+sáng nay	this morning
+chiều nay	this afternoon
+trưa nay	at noon today
+đêm nay	tonight (late)
+tối qua	last night
+đêm qua	last night (late)
+sáng mai	tomorrow morning
+tối mai	tomorrow night
+chiều mai	tomorrow afternoon
+năm nay	this year
+tuần này	this week
+tháng này	this month
+tháng sau	next month
+tuần tới	next week
+tháng tới	next month
+năm tới	next year
+bữa nay	today (Saigon)
+bữa sau	another day, next time (Saigon)
+bữa đó	that day (Saigon)
+bữa sáng	breakfast
+bữa trưa	lunch
+bữa tối	dinner
+mỗi sáng	every morning
+mỗi tối	every evening
+mỗi tuần	every week
+cả ngày	all day
+suốt ngày	all day long
+giữa trưa	the middle of the day
+nấu ăn	to cook
+ăn sáng	to have breakfast
+ăn trưa	to have lunch
+ăn tối	to have dinner
+ăn cơm	to have a meal
+ăn uống	to eat and drink
+ăn mừng	to celebrate
+ăn thử	to try (food)
+uống thử	to try (a drink)
+ngủ trễ	to sleep late
+ngủ ngon	to sleep well
+dậy sớm	to get up early
+dậy trễ	to get up late (Saigon)
+vì sao	why
+gặp lại	to see again
+gặp nhau	to meet each other
+nghe nhạc	to listen to music
+đọc sách	to read (books)
+đọc báo	to read the news
+coi phim	to watch a film (Saigon)
+xem phim	to watch a film
+rạp phim	cinema
+gọi điện	to phone
+gọi điện thoại	to phone
+trời mưa	it is raining
+trời nắng	it is sunny
+trời nóng	it is hot (weather)
+trời lạnh	it is cold (weather)
+trời mát	it is cool (weather)
+mặt trời	the sun
+mặt trăng	the moon
+bầu trời	the sky
+không biết	don't know
+không có	don't have; there isn't
+chưa có	not yet have
+ở nhà	at home
+ở chung	to live together, to share a place
+dạy học	to teach
+nghề	job, trade
+thứ tư	Wednesday
+thứ sáu	Friday
+thứ mấy	what day (of the week)
+tháng mấy	which month
+không đường	no sugar
+thêm đường	more sugar
+dễ chịu	pleasant, comfortable
+khó tính	fussy, hard to please
+dễ tính	easy-going
+chịu khó	hard-working, willing to make an effort
+ngày xưa	long ago, in the old days
+hồi xưa	in the old days
+ngoài đường	out in the street
+trên đường	on the way; on the road
+giữa đường	in the middle of the road
+bên đường	by the roadside
+góc phố	street corner
+gần nhà	near home
+hàng quán	food stalls and shops
+quán cơm	rice eatery, canteen
+quán phở	phở shop
+quán nước	drinks stall
+xe đẩy	push cart
+xe bánh mì	bánh mì cart
+nước nào	which country
+nước cam	orange juice
+nước dừa	coconut water
+nước chanh	lime juice
+trái dừa	coconut
+trái xoài	mango
+trái cam	orange
+trái chuối	banana
+ly cà phê	a glass of coffee
+nụ cười	a smile
+mỉm cười	to smile
+mái hiên	awning, porch roof
+hiên	porch
+tạnh	to stop (rain)
+tạnh mưa	the rain stops
+trú mưa	to shelter from the rain
+dắt chó	to walk the dog
+sóng biển	sea waves
+tắm biển	to swim in the sea
+bãi cát	sandy beach
+cát	sand
+hoàng hôn	sunset
+bình minh	sunrise
+# words from the app's own labels (found by src/tests/audit114.mjs)
+lộ trình	course map; route
+trình	level (in trình độ); to present
+trình độ	level (of ability)
+phản xạ	reflex, answering fast
+xạ	(in phản xạ) reflex
+hoà	peace; to mix (also written hòa)
+hòa	peace; to mix
+thuỷ	water (in compounds); Thủy is also a name
+thủy	water (in compounds); Thủy is also a name
+ma	ghost
+ngang	level, flat; the flat tone (no mark)
+cảm xúc	feelings, emotion
+xúc	(in cảm xúc) to feel; to scoop up
+dzạ	yes, polite (dạ, the way Saigon says it)
+dzậy	so, like that (vậy, the way Saigon says it)
+yê	vowel sound
+uê	vowel sound
+uâ	vowel sound
+oă	vowel sound
+hằng	every (day, week, month)
+hằng ngày	every day, daily
+hằng tháng	every month, monthly
+ghép	to join, to put together
+phụ âm ghép	consonants written with two or three letters
+cặp	a pair; a schoolbag
+nối cặp	match the pairs
+ngoại tuyến	offline
+tuyến	line, route
+lẫn	to mix up
+dễ lẫn	easy to mix up
+thoại	talk, speech (in điện thoại, đối thoại)
+tin nhắn thoại	voice message
+café	café, coffee shop (in Vietnamese: quán cà phê)
+cafés	cafés, coffee shops (in Vietnamese: quán cà phê)
+nhiệm vụ	mission, task
+vụ	matter, case; (in nhiệm vụ) task
+sơ đồ	mind map, diagram
+sơ	(in sơ đồ) outline; basic
+thu gọn	to fold up, make smaller
+gọn	tidy, compact
+nhánh	branch
+hoàn hảo	perfect
+hảo	(in hoàn hảo) good
+mĩ	beauty (also written mỹ); Mỹ = America
+kĩ	careful, thorough (also written kỹ)
+lí	reason (also written lý)
+quí	precious; quarter of a year (also written quý)
+tá	a dozen
+lả	exhausted; limp
+cạ	to rub against
+lạt	bland, not salty enough (Saigon; North: nhạt)
+lợn	pig (North; Saigon: heo)
+cốc	glass, cup (North; Saigon: ly)
+bẩn	dirty (North; Saigon: dơ)
+lùn	short (a person; can sound rude)
+lười	lazy (North; Saigon: làm biếng)
+hiếm	rare
+hổ	tiger (North; Saigon: cọp)
+mướp	luffa, a green gourd; Mướp: a name for a tabby cat
+ngực	chest
+hương	scent; Hương (a name)
+hương vị	flavour, taste
+trượt	to slip; to fail an exam (North; Saigon: rớt)
+mẹo	tip, trick
+nhấp	to tap, to click
+# the practice words of the Sounds lessons
+đỗ	to park (North; Saigon: đậu); to pass an exam
+thìa	spoon (North; Saigon: muỗng)
+bát	bowl (North; Saigon: chén, tô)
+tắc	blocked; tắc đường = traffic jam (North; Saigon: kẹt xe)
+khiếp	frightened; awful
+tước	to strip off, to take away
+thước	ruler
+khước	to refuse (khước từ)
+tuôn	to pour out, to flow
+thuôn	long and tapering
+khuôn	mould, frame
+thắt	to tie, to fasten
+khắt	strict (khắt khe)
+tách	cup (Saigon); to separate
+thách	to dare; to ask a high price
+điếc	deaf
+siết	to tighten
+chước	part of bắt chước = to copy someone
+sướt	part of sướt mướt = tearful
+đuốc	torch
+chuốc	to keep filling someone's glass
+chà	to rub, to scrub; wow!
+dả	part of dư dả = more than enough
+dã	part of dã ngoại = a trip to the countryside
+đả	part of đả kích = to attack with words
+gả	to marry off (a daughter)
+gã	guy, fellow (not polite)
+gạ	to talk someone into something
+há	to open your mouth wide
+lã	part of nước lã = plain water
+ná	slingshot
+nã	part of truy nã = to hunt for a wanted person
+nạ	part of mặt nạ = mask
+ngà	ivory
+ngả	to lean; way, direction
+nhá	to chew; okay? (North; Saigon: nha)
+nhả	to let go; to spit out
+phả	to blow over (steam, breath)
+quạ	crow
+rà	to go over something carefully
+rá	a small basket for washing rice
+rả	part of rôm rả = lively (talk)
+rã	to fall apart; rã đông = to defrost
+rạ	straw (after the rice harvest)
+sà	to swoop down
+sá	part of đường sá = roads, streets
+sả	lemongrass
+sạ	to sow rice straight into the field
+tà	flap of an áo dài; evil (spirits)
+tã	diaper, nappy
+thà	would rather
+trá	part of dối trá = dishonest
+vả	to slap
+vã	to splash water on (your face)
+vạ	trouble, misfortune (old word)
+xá	to bow with your hands together
+xả	to rinse; to let out (water, rubbish)
+đài	radio, station; Đài Loan = Taiwan
+ừa	yeah (Saigon, to friends)
+ủa	huh? oh? (surprised, Saigon)
+ối	oh no! ouch!
+âu	Âu = Europe (châu Âu)
+ếch	frog
+# sounds and tones to practise, and mistakes shown on purpose: the card says so instead of giving a meaning (a line that starts with ~)
+~	á ả ã ấ ắ ọ ộ ợ ờn cã chá chã chạ dà dá đạ gá hã khà khã khạ nà nả ngá ngạ nhạ phã phạ quã sã thá thã thạ trã trạ ườ ữa ửa ưở ướ âi ài ày ầy ới ửi èo ều ìu éo ếu íu ẹo ệu ịu ười ưới ỏe ủe xê bưa lôi tến rật vúi hén hèn phờ mạt uố uổ iết iế uyế iệ uyệ iề uyề iều uồi uối oầ uầ oê
+# words in the app's own labels (found by the check of the program texts, t114 data)
+đáp	to answer (hỏi đáp = questions and answers)
+hỏi đáp	questions and answers
+ừm	um, hmm
+ẩn	to hide
+chạm	to touch, to tap
+huyện	rural district
+dặn	to tell or remind someone what to do
+đệm	cushion; âm đệm = the short o / u sound in hoa, quê
+âm đệm	the short o / u sound before the main vowel (hoa, quê)
+lật	to flip, to turn over
+chặng	stage, leg of a trip
+gợi	part of gợi ý = hint
+gợi ý	hint, suggestion
+vẽ	to draw
+hình vẽ	drawing
+ảnh thật	real photo
+trộn	to mix, to shuffle
+bia hơi	fresh draft beer
+tâm's	Tâm's (a name)
+tâm’s	Tâm's (a name)
+thầy’s	the teacher's

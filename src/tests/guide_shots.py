@@ -1,4 +1,4 @@
-# Screenshots for the user guide (img/guide). Run after build.sh (fresh server).
+# Screenshots for the user guide (img/guide). Run after build.sh (fresh server). OUT, R and the browser path below are for another machine: change them first (see README-114.txt).
 import json, urllib.request, struct, math, urllib.parse, sys
 from playwright.sync_api import sync_playwright
 B='http://localhost:8890'; OUT='/home/claude/bens-tieng-viet/img/guide/'; R='/home/claude/bens-tieng-viet/'
@@ -49,6 +49,12 @@ with sync_playwright() as p:
     T("S.set.fcdir='l'; fcSession(null,5)"); pg.wait_for_timeout(900); pg.click('#sheet-body #rf-next'); pg.wait_for_timeout(600); T("document.querySelector('#sheet-body .fcback').scrollIntoView({block:'start'}); document.querySelector('#sheet').scrollBy(0,-14)"); pg.wait_for_timeout(300); pg.screenshot(path=OUT+'s-cards.jpg',type='jpeg',quality=74,clip={'x':0,'y':0,'width':390,'height':620}); print('shot s-cards.jpg'); T("closeSheet()")
     T("z50Ask('Đây là bạn tôi.','unit 6')"); pg.wait_for_timeout(500); pg.click('#sheet-body .z48chip:has-text("Why this word order?")'); pg.wait_for_timeout(200); shot('s-ask.jpg'); T("closeSheet()")
     T("z52Reps(null,3)"); pg.wait_for_timeout(1500); pg.screenshot(path=OUT+'s-reps.jpg',type='jpeg',quality=74,clip={'x':0,'y':0,'width':390,'height':510}); print('shot s-reps.jpg'); T("closeSheet()")
+    # v114: a short reader with a word card, and the card of half a word on a tile (right-click = press and hold on a phone)
+    T("z61List()"); pg.wait_for_timeout(500); pg.locator('.z116o').first.click(); pg.wait_for_timeout(700); T("document.querySelector('#sheet').scrollBy(0,document.querySelector('.z116im').getBoundingClientRect().top-70)"); pg.wait_for_timeout(400)
+    T("[].slice.call(document.querySelectorAll('.z61story .zw')).filter(function(e){ return e.textContent==='trên' })[0].click()"); pg.wait_for_timeout(400); shot('s-reader.jpg'); T("closeSheet()")
+    T("z27Order([['Cho tôi một ly cà phê sữa đá.','One iced coffee with milk, please.']],function(){},{o:0,on:0})"); pg.wait_for_timeout(500)
+    for w in ('Cho','tôi'): pg.locator('.z27tray .z27tile:text-is("%s")'%w).first.click(); pg.wait_for_timeout(250)
+    pg.locator('.z27tray .z27tile:text-is("phê")').first.click(button='right'); pg.wait_for_timeout(500); shot('s-word.jpg'); T("closeSheet()")
     # teacher
     tc=br.new_context(viewport={'width':1000,'height':900},device_scale_factor=1.5); tp=tc.new_page(); tp.on('pageerror',lambda e: print('TERR',e))
     def tshot(name,sel=None,h=None,full=False):

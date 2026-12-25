@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
 const R=path.join(path.dirname(fileURLToPath(import.meta.url)),'../..'), rd=f=>fs.readFileSync(path.join(R,f),'utf8'), html=rd('index.html');
 assert.ok(html.includes(rd('src/v7/v7.js'))); assert.equal(JSON.parse(rd('data/ver.json')).v,+html.match(/var Z99V=(\d+)/)[1]);
-const block=html.slice(html.lastIndexOf('/* ===== 113:'),html.indexOf('\ngo(location.hash',html.lastIndexOf('/* ===== 113:')));
+const block=html.slice(html.lastIndexOf('/* ===== 113:'),html.indexOf('/* ===== 114 ',html.lastIndexOf('/* ===== 113:')));
 async function scene({ua,share,abort}){
   const S={set:{},srs:{'opp:1':{ivl:3}},me:{name:'Ben'}}, saved=[], links=[], files=[]; let blob=null;
   const h=(tag,at,kids)=>({tag,...at,kids:[].concat(kids||[]),click(){ links.push(this.download) },remove(){}});

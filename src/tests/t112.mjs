@@ -47,7 +47,7 @@ async function round(missFirst){ let n=0, built=0; while(!text().includes('Round
       const bank=()=>btns().filter(b=>b.className.startsWith('z112w')&&!b.disabled), prompt=sbody.all(k=>k.className==='z12prompt')[0].textContent;
       const p=D.pairs.find(p=>p.saEn===prompt||p.sbEn===prompt), W=app.words(p.saEn===prompt?p.sa:p.sb); assert.equal(bank().length,W.length);
       const wrong=bank().find(b=>b.textContent!==W[0]); if(wrong){ wrong.click(); assert.ok(!wrong.disabled) }
-      for(const w of W) bank().find(b=>b.textContent===w).click(); built++; press('next') }
+      for(const w of W.slice(0,-1)) bank().find(b=>b.textContent===w).click(); assert.equal(bank().length,0,'since v114 the last word drops in by itself'); built++; press('next') }
     else if(btns().some(b=>b.textContent.includes('I said it'))){ press('I said it'); if(missFirst){ missFirst=false; press('Not yet') } else press('Got it') }
     else press('next') } return {n,built} }
 let r=await round(true); assert.equal(r.n,25); assert.equal(r.built,5); assert.match(text(),/19 \/ 20/);
