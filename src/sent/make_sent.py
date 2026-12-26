@@ -68,6 +68,9 @@ def walk(o,w):
                 for p in P.get(k,[])+[k+'En',k+'en',k+'_en']:
                     if isinstance(o.get(p),str) and isen(o[p]): add(v,o[p]); break
             else: walk(v,w+'.'+k)
+        if isinstance(o.get('q'),list) and isinstance(o.get('qEn'),str):          # 122: data/qlab.json lists every accepted way to ask
+            for a in o['q']:
+                if isinstance(a,str): add(a,o['qEn'])
         if isinstance(o.get('alt'),list) and isinstance(o.get('qEn'),str):        # other ways to ask the same question
             for a in o['alt']:
                 if isinstance(a,str): add(a,o['qEn'])

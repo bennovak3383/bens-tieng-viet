@@ -1353,3 +1353,33 @@ button,[role="button"]{-webkit-touch-callout:none}
 .z61pop.z120{position:absolute;bottom:auto;right:auto;margin:0;width:430px;max-width:calc(100vw - 24px);z-index:6}
 .z61pop.z120::before{content:"";position:absolute;left:var(--ax,50%);top:-6px;width:14px;height:14px;margin-left:-7px;background:#18203A;transform:rotate(45deg);border-radius:3px}
 .z61pop.z120.up::before{top:auto;bottom:-6px}
+
+/* ===== 122: Cách hỏi · how questions work ===== */
+.z122hero h1{margin:0}.z122eg{align-items:center;text-align:center;gap:6px}.z122arrow{font-size:22px;color:var(--muted);line-height:1}
+.z122m{display:inline;line-height:1.5}.z122gap{background:#FFE9A8;border-radius:8px;padding:1px 6px;box-shadow:inset 0 -2px 0 #F2B705}
+.z122qw{background:#D8ECFF;border-radius:8px;padding:1px 6px;box-shadow:inset 0 -2px 0 #2F80ED}
+.z122g{grid-template-columns:repeat(2,minmax(0,1fr))}.z122g .z18tile{overflow:hidden;padding-top:0}
+.z122g .z122pic{width:calc(100% + 28px);max-width:none;height:96px;margin:0 -14px 8px;border-radius:0;box-shadow:none;background:none;padding:0;aspect-ratio:auto}
+.z122g .z122pic .z70i{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:0}
+@media (min-width:700px){.z122g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.z122top{display:flex;gap:14px;align-items:center}.z122top h1{margin:0}.z122top .z122pic{width:96px;height:96px;flex:none}
+.z122top .z122pic .z70i{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.z122rule p{margin:0}.z122keys{display:flex;flex-wrap:wrap;gap:6px}.z122keys .chip b{color:var(--accent)}
+.z122exs{gap:12px}.z122pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;border-top:1px solid var(--line)}.z122pair:first-child{border-top:0;padding-top:0}
+.z122side{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+@media (max-width:620px){.z122pair{grid-template-columns:1fr}}
+.z122card{align-items:center;text-align:center}.panel.fcard.z122card{min-height:0;padding:20px 16px;gap:8px}
+.z122side .row{gap:6px;align-items:center;flex-wrap:nowrap}.z122want{font-size:19px;font-weight:700;margin:0}.z122from{align-self:center}
+.z122out{min-height:52px;align-items:center}.z122out.fin{border-bottom:0}.z122out .z112w{min-height:44px}
+.z122hint{border-radius:14px;padding:10px 14px;background:var(--surface);border:2px solid var(--line);font-size:16px}.z122hint p{margin:2px 0}
+.z122hint.bad{border-color:#F2B705;background:#FFF7DB;color:#5A4300}
+.z122opts{display:flex;flex-direction:column;gap:8px}
+.z122opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.z122opt.ok{border-color:#1E9E5A;background:#E3F6EA}.z122opt.bad{border-color:#E2434B;background:#FDE7E8;opacity:.75}
+.z122why{gap:4px}.z122why p{margin:0}.z122why.ok{border-color:#1E9E5A}
+.z122who{flex-direction:row;gap:8px;align-items:baseline;flex-wrap:wrap}
+.z122chat{display:flex;flex-direction:column;gap:8px}
+.z122b{max-width:86%;align-self:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.z122b.me{align-self:flex-end;background:#E6F1FF;border-color:#B8D6FA;border-radius:16px 16px 4px 16px}
+@media (min-width:980px){#sheet-body .z122opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* no dark colours: the app keeps its light cards in dark mode, and dark highlights on them read badly (checked 26 Dec at phone size) */

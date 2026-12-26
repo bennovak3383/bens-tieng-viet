@@ -1008,6 +1008,30 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 116 (live 26 Dec 2026, after Ben's yes: "Just make it live"): Cách hỏi · how to ask questions. Ben: understand and practise basic question structures
+(A1–A2), not just vocabulary, with back-and-forth feedback. Block 122 at the end of v7.js and v7.css (121 was taken by version 115's voices); content in data/qlab.json
+(6 steps, 48 questions, 6 short talks).
+- The steps: (1) ai · gì · đâu (2) mấy · bao nhiêu · nào (3) có … không / … phải không (4) … chưa (5) khi nào · tại sao · thế nào · bằng gì (6) hay · phải không · à.
+- One idea runs through it: a Vietnamese question keeps the answer's word order; the asked-for part is swapped for a question word (or an ending is added).
+  The answer's part is marked yellow, the question word blue.
+- A round (about 5 minutes): 3 "which answer?" (hear a question, pick the answer it wants; no speaking yet), 6 "build the question" (word tiles plus a few wrong
+  ones; or say it with the microphone on), then a short talk: they ask you (answer out loud or tap a reply), you ask them to find something out, they answer.
+  "Trộn" mixes 10 questions from all steps. No step is locked.
+- Feedback: z122Diag(item, tiles) names the mistake without giving the answer (try 1), says more (try 2), then shows the question (try 3), which comes back once at the
+  end of the round. 15 kinds of mistake: tôi kept instead of anh, anh to chị/chú, no question word, the wrong question word, mấy vs bao nhiêu, không vs chưa (yet) and
+  the reverse (habit), có là, missing có or không, khi nào at the wrong end, the question word moved to the front, nào / mấy on the wrong side, hay, vì in a question,
+  a word missing or too many. After a right question the other person answers it out loud.
+- Saved: S.set.ql122 {s:{stepId:{r,n,f}}}; review dates in S.srs with ids "ql:<id>" (gradeCard); day count S.d6[day].ql. Nothing older is renamed.
+- Opened from the Practice page ("Cách hỏi · how to ask"), Find anything and the link #ask. Home is unchanged.
+- Content scripts: make_sent.py reads the q list of data/qlab.json; make_lines.py adds part "ql" (95 lines) last, so no older line id changes; src/sent/extra.tsv has the
+  English of the talk lines. Run make_sent.py, make_lines.py and offline_list.py after any change to data/qlab.json.
+- NEW VIETNAMESE, NOT CHECKED BY THẦY TÂM (the screens say so; Ben chose to go live without waiting). Worth asking him: khi nào at the start (future) vs the end (past),
+  which many speakers bend; bao nhiêu tuổi for adults; "Anh có vợ chưa?"; the Saigon wording of the talks.
+- TESTED: node src/tests/t116.mjs (data, the checker on every question, a round clicked through on a stand-in page, mix); every screen walked inside the full app
+  in Chromium at 360, 390 and 1366 px and in dark mode (no page errors, nothing wider than the screen); t112, t113, t115, t114 as listed in README-114.txt.
+  NOT TESTED: the microphone, sound, a real phone.
+- WAY BACK: revert this one commit (git revert) and push; version 115 comes back as it was.
+
 VERSION 115 (live 26 Dec 2026, after Ben's yes). Block 121 at the end of v7.js, and the lookup inside block 102.
 Found while checking version 114 on the live address, which the cloud machine can open since 26 Dec.
 (121) THE RECORDED VOICES ARE BACK. The app did not play a single line that people recorded on the recording page (5,398 recordings by 5 people) from version 102 (24 Nov) to 114.

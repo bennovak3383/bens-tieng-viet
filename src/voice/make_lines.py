@@ -144,6 +144,12 @@ try:
     for x in json.load(open(repo+'/data/readers.json'))['r']:
         add('rd_'+x['id'],'Truyện ngắn: '+x['t'],'Short reader: '+x['en'],[(l['vi'],l['en']) for l in x['l']]+[r for q in x['q'] for r in ((q['q'],q['en']),(q['a'],''))])
 except FileNotFoundError: pass
+# 122: how to ask questions (last again, so no older line changes its id). Answers, the questions, then the short talks.
+try:
+    QL=json.load(open(repo+'/data/qlab.json'))
+    add('ql','Cách hỏi','How to ask questions',[r for st in QL['steps'] for x in st['items'] for r in ((x['a'],x['aEn']),(x['q'][0],x['qEn']))]
+        +[r for st in QL['steps'] for l in st['talk']['lines'] for r in ([(l['q'],l['qEn'])] if l['t']=='hear' else [(l['q'][0],''),(l['a'],l['aEn'])])])
+except FileNotFoundError: pass
 ks=[p for p in parts if p['id'][0]=='k' and p['id'][1:].isdigit()]; gs={p['id']:p for p in parts if p['id'][0]=='g' and p['id'][1:].isdigit()}
 try: GAT=[(g['id'],g['at']) for g in json.load(open(repo+'/data/core.json')).get('st',[])]
 except FileNotFoundError: GAT=[]

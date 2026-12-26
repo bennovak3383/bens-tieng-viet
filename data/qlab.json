@@ -1,0 +1,1207 @@
+{
+ "v": 1,
+ "note": "Cách hỏi · how questions work (v121). Written for the app by Claude, Saigon usage. NOT CHECKED BY THẦY TÂM. a = the answer, g = the part of the answer the question asks for, ask = what you want to know (English, for questions with no single gap), q = accepted questions (first is shown), k = the question word(s) this item teaches, d = extra wrong tiles.",
+ "chunks": [
+  "bao nhiêu",
+  "bao lâu",
+  "khi nào",
+  "tại sao",
+  "thế nào",
+  "phải không",
+  "cà phê",
+  "sữa đá",
+  "tiếng Việt",
+  "Việt Nam",
+  "Sài Gòn",
+  "Bến Thành",
+  "Đà Lạt",
+  "xe máy",
+  "đi bộ",
+  "sầu riêng",
+  "phòng gym",
+  "bác sĩ",
+  "chị Lan",
+  "anh Nam",
+  "Quận 4",
+  "ngoài trời",
+  "trong nhà",
+  "du lịch",
+  "bạn gái",
+  "bệnh viện",
+  "đi làm",
+  "làm việc",
+  "nói chuyện",
+  "mỗi ngày",
+  "năm ngoái",
+  "tuần sau",
+  "tối nay",
+  "hôm qua",
+  "hôm nay",
+  "bây giờ",
+  "cái này",
+  "cái áo",
+  "năm chục ngàn",
+  "ba mươi lăm",
+  "hai mét lẻ sáu",
+  "mười hai",
+  "cơm tấm",
+  "nước mía",
+  "tiếng Anh",
+  "chợ Bến Thành",
+  "Bây giờ",
+  "trà đá",
+  "thang máy",
+  "nước ngoài",
+  "về quê",
+  "gửi xe",
+  "mật khẩu"
+ ],
+ "words": {
+  "ai": [
+   "person",
+   "a person"
+  ],
+  "gì": [
+   "thing",
+   "a thing or a name"
+  ],
+  "đâu": [
+   "place",
+   "a place"
+  ],
+  "mấy": [
+   "count",
+   "a small number (time, floor, day, children)"
+  ],
+  "bao nhiêu": [
+   "amount",
+   "an amount (price, big number, an adult's age, height)"
+  ],
+  "bao lâu": [
+   "length",
+   "how long"
+  ],
+  "nào": [
+   "which",
+   "which one"
+  ],
+  "khi nào": [
+   "when",
+   "a time"
+  ],
+  "tại sao": [
+   "why",
+   "a reason"
+  ],
+  "sao": [
+   "why",
+   "a reason"
+  ],
+  "thế nào": [
+   "how",
+   "what it is like"
+  ],
+  "bằng gì": [
+   "means",
+   "how you travel or pay"
+  ],
+  "chưa": [
+   "yet",
+   "whether it has happened yet"
+  ],
+  "không": [
+   "yesno",
+   "yes or no"
+  ],
+  "phải không": [
+   "check",
+   "checking something you think is true"
+  ],
+  "hay": [
+   "or",
+   "a choice between two things"
+  ],
+  "à": [
+   "surprise",
+   "checking something that surprises you"
+  ]
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "t": "Ai · gì · đâu",
+   "en": "Who, what, where",
+   "rule": "Keep the answer's word order. Put the question word exactly where the answer was, and change tôi to anh (or chị).",
+   "keys": [
+    [
+     "ai",
+     "who (a person)"
+    ],
+    [
+     "gì",
+     "what (a thing, a name)"
+    ],
+    [
+     "đâu",
+     "where (a place)"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q101",
+     "a": "Tôi ở Quận 4.",
+     "aEn": "I live in District 4.",
+     "g": "Quận 4",
+     "q": [
+      "Anh ở đâu?"
+     ],
+     "qEn": "Where do you live?",
+     "k": "đâu"
+    },
+    {
+     "id": "q102",
+     "a": "Tôi tên là Ben.",
+     "aEn": "My name is Ben.",
+     "g": "Ben",
+     "q": [
+      "Anh tên là gì?",
+      "Anh tên gì?"
+     ],
+     "qEn": "What's your name?",
+     "k": "gì",
+     "d": [
+      "ai"
+     ]
+    },
+    {
+     "id": "q103",
+     "a": "Tôi uống cà phê sữa đá.",
+     "aEn": "I'm having iced milk coffee.",
+     "g": "cà phê sữa đá",
+     "q": [
+      "Anh uống gì?"
+     ],
+     "qEn": "What are you drinking?",
+     "k": "gì"
+    },
+    {
+     "id": "q104",
+     "a": "Đây là chị Lan.",
+     "aEn": "This is Lan.",
+     "g": "chị Lan",
+     "q": [
+      "Đây là ai?"
+     ],
+     "qEn": "Who is this?",
+     "k": "ai"
+    },
+    {
+     "id": "q105",
+     "a": "Anh Nam dạy tiếng Việt.",
+     "aEn": "Nam teaches Vietnamese.",
+     "g": "Anh Nam",
+     "q": [
+      "Ai dạy tiếng Việt?"
+     ],
+     "qEn": "Who teaches Vietnamese?",
+     "k": "ai",
+     "note": "The answer (Anh Nam) is at the start, so the question word is at the start too."
+    },
+    {
+     "id": "q106",
+     "a": "Tôi đi chợ Bến Thành.",
+     "aEn": "I'm going to Bến Thành market.",
+     "g": "chợ Bến Thành",
+     "q": [
+      "Anh đi đâu?"
+     ],
+     "qEn": "Where are you going?",
+     "k": "đâu"
+    },
+    {
+     "id": "q107",
+     "a": "Tôi đang học tiếng Việt.",
+     "aEn": "I'm learning Vietnamese.",
+     "g": "tiếng Việt",
+     "q": [
+      "Anh đang học gì?"
+     ],
+     "qEn": "What are you learning?",
+     "k": "gì"
+    },
+    {
+     "id": "q108",
+     "a": "Tôi làm việc ở phòng gym.",
+     "aEn": "I work at a gym.",
+     "g": "phòng gym",
+     "q": [
+      "Anh làm việc ở đâu?"
+     ],
+     "qEn": "Where do you work?",
+     "k": "đâu"
+    },
+    {
+     "id": "q109",
+     "a": "Tôi ăn cơm tấm.",
+     "aEn": "I'm eating broken rice.",
+     "g": "cơm tấm",
+     "q": [
+      "Anh ăn gì?"
+     ],
+     "qEn": "What are you eating?",
+     "k": "gì"
+    }
+   ],
+   "talk": {
+    "who": "Chị Lan",
+    "whoEn": "your neighbour, a little older than you",
+    "pic": "x-c-vui",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Chào anh! Anh tên là gì?",
+      "qEn": "Hi! What's your name?",
+      "say": [
+       "Tôi tên là Ben.",
+       "Tôi tên là Ben, còn chị?"
+      ],
+      "sayEn": "My name is Ben."
+     },
+     {
+      "t": "find",
+      "want": "where she lives",
+      "q": [
+       "Chị ở đâu?"
+      ],
+      "k": "đâu",
+      "a": "Chị ở tầng năm, gần thang máy.",
+      "aEn": "I live on the fifth floor, near the lift."
+     },
+     {
+      "t": "find",
+      "want": "what she is drinking",
+      "q": [
+       "Chị uống gì?"
+      ],
+      "k": "gì",
+      "a": "Chị uống trà đá.",
+      "aEn": "I'm having iced tea."
+     },
+     {
+      "t": "hear",
+      "q": "Anh làm việc ở đâu?",
+      "qEn": "Where do you work?",
+      "say": [
+       "Tôi làm việc ở phòng gym.",
+       "Tôi làm việc ở nhà."
+      ],
+      "sayEn": "I work at a gym."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "t": "Mấy · bao nhiêu · nào",
+   "en": "How many, how much, which",
+   "rule": "Still keep the answer's order. Mấy asks for a small number (time, floor, day, children), bao nhiêu for prices and bigger amounts. Nào goes after the thing: nước nào, quán nào.",
+   "keys": [
+    [
+     "mấy",
+     "how many (small)"
+    ],
+    [
+     "bao nhiêu",
+     "how much, how many (big)"
+    ],
+    [
+     "nào",
+     "which"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q201",
+     "a": "Bây giờ là ba giờ.",
+     "aEn": "It's three o'clock now.",
+     "g": "ba",
+     "q": [
+      "Bây giờ là mấy giờ?",
+      "Bây giờ mấy giờ?"
+     ],
+     "qEn": "What time is it now?",
+     "k": "mấy",
+     "d": [
+      "bao nhiêu"
+     ]
+    },
+    {
+     "id": "q202",
+     "a": "Cái này năm chục ngàn.",
+     "aEn": "This one is fifty thousand.",
+     "g": "năm chục ngàn",
+     "q": [
+      "Cái này bao nhiêu tiền?",
+      "Cái này bao nhiêu?"
+     ],
+     "qEn": "How much is this one?",
+     "k": "bao nhiêu",
+     "d": [
+      "mấy"
+     ]
+    },
+    {
+     "id": "q203",
+     "a": "Tôi là người Mỹ.",
+     "aEn": "I'm American.",
+     "g": "Mỹ",
+     "q": [
+      "Anh là người nước nào?"
+     ],
+     "qEn": "Which country are you from?",
+     "k": "nào",
+     "d": [
+      "gì"
+     ]
+    },
+    {
+     "id": "q204",
+     "a": "Tôi ở tầng mười hai.",
+     "aEn": "I'm on the twelfth floor.",
+     "g": "mười hai",
+     "q": [
+      "Anh ở tầng mấy?"
+     ],
+     "qEn": "Which floor are you on?",
+     "k": "mấy",
+     "note": "With a floor, a day of the week or a date, mấy comes after the word: tầng mấy, thứ mấy, ngày mấy."
+    },
+    {
+     "id": "q205",
+     "a": "Tôi có hai đứa con.",
+     "aEn": "I have two children.",
+     "g": "hai",
+     "q": [
+      "Anh có mấy đứa con?"
+     ],
+     "qEn": "How many children do you have?",
+     "k": "mấy"
+    },
+    {
+     "id": "q206",
+     "a": "Tôi ba mươi lăm tuổi.",
+     "aEn": "I'm thirty-five.",
+     "g": "ba mươi lăm",
+     "q": [
+      "Anh bao nhiêu tuổi?"
+     ],
+     "qEn": "How old are you?",
+     "k": "bao nhiêu",
+     "d": [
+      "mấy"
+     ],
+     "note": "Ask a child Con mấy tuổi? An adult: Anh bao nhiêu tuổi?"
+    },
+    {
+     "id": "q207",
+     "a": "Tôi cao hai mét lẻ sáu.",
+     "aEn": "I'm two metres six tall.",
+     "g": "hai mét lẻ sáu",
+     "q": [
+      "Anh cao bao nhiêu?"
+     ],
+     "qEn": "How tall are you?",
+     "k": "bao nhiêu"
+    },
+    {
+     "id": "q208",
+     "a": "Hôm nay là thứ bảy.",
+     "aEn": "Today is Saturday.",
+     "g": "bảy",
+     "q": [
+      "Hôm nay là thứ mấy?",
+      "Hôm nay thứ mấy?"
+     ],
+     "qEn": "What day is it today?",
+     "k": "mấy"
+    },
+    {
+     "id": "q209",
+     "a": "Tôi thích quán này.",
+     "aEn": "I like this café.",
+     "g": "này",
+     "q": [
+      "Anh thích quán nào?"
+     ],
+     "qEn": "Which café do you like?",
+     "k": "nào"
+    }
+   ],
+   "talk": {
+    "who": "Chú bảo vệ",
+    "whoEn": "the building's security guard",
+    "pic": "x-c-k-ngon",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Anh ở tầng mấy?",
+      "qEn": "Which floor are you on?",
+      "say": [
+       "Tôi ở tầng mười hai.",
+       "Tầng mười hai."
+      ],
+      "sayEn": "The twelfth floor."
+     },
+     {
+      "t": "find",
+      "want": "what time it is",
+      "q": [
+       "Bây giờ là mấy giờ?",
+       "Bây giờ mấy giờ?",
+       "Mấy giờ rồi?"
+      ],
+      "k": "mấy",
+      "a": "Bây giờ là năm giờ chiều.",
+      "aEn": "It's five in the afternoon."
+     },
+     {
+      "t": "find",
+      "want": "how much the parking is a month",
+      "q": [
+       "Gửi xe một tháng bao nhiêu tiền?",
+       "Gửi xe một tháng bao nhiêu?"
+      ],
+      "k": "bao nhiêu",
+      "a": "Một tháng hai trăm ngàn.",
+      "aEn": "Two hundred thousand a month.",
+      "d": [
+       "mấy"
+      ]
+     },
+     {
+      "t": "hear",
+      "q": "Anh là người nước nào?",
+      "qEn": "Which country are you from?",
+      "say": [
+       "Tôi là người Mỹ.",
+       "Người Mỹ."
+      ],
+      "sayEn": "I'm American."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "t": "Có … không?",
+   "en": "Yes or no",
+   "rule": "For a yes or no question, put có before the action or describing word and không at the very end. With là and a noun (a job, a country), don't use có: say the sentence, then add phải không.",
+   "keys": [
+    [
+     "có … không?",
+     "yes or no"
+    ],
+    [
+     "… phải không?",
+     "is that right? (with là)"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q301",
+     "a": "Có, tôi thích phở.",
+     "aEn": "Yes, I like phở.",
+     "ask": "whether he likes phở",
+     "q": [
+      "Anh có thích phở không?"
+     ],
+     "qEn": "Do you like phở?",
+     "k": "không",
+     "d": [
+      "là",
+      "chưa"
+     ]
+    },
+    {
+     "id": "q302",
+     "a": "Có, tôi biết đi xe máy.",
+     "aEn": "Yes, I can ride a motorbike.",
+     "ask": "whether he can ride a motorbike",
+     "q": [
+      "Anh có biết đi xe máy không?"
+     ],
+     "qEn": "Can you ride a motorbike?",
+     "k": "không",
+     "d": [
+      "chưa"
+     ]
+    },
+    {
+     "id": "q303",
+     "a": "Không, tôi không mệt.",
+     "aEn": "No, I'm not tired.",
+     "ask": "whether he is tired",
+     "q": [
+      "Anh có mệt không?"
+     ],
+     "qEn": "Are you tired?",
+     "k": "không",
+     "d": [
+      "là"
+     ]
+    },
+    {
+     "id": "q304",
+     "a": "Dạ phải, tôi là người Mỹ.",
+     "aEn": "Yes, I'm American.",
+     "ask": "whether he is American (you think so)",
+     "q": [
+      "Anh là người Mỹ phải không?"
+     ],
+     "qEn": "You're American, right?",
+     "k": "phải không",
+     "d": [
+      "có",
+      "không"
+     ]
+    },
+    {
+     "id": "q305",
+     "a": "Có, ở đây có wifi.",
+     "aEn": "Yes, there's wifi here.",
+     "ask": "whether there is wifi here",
+     "q": [
+      "Ở đây có wifi không?"
+     ],
+     "qEn": "Is there wifi here?",
+     "k": "không",
+     "note": "Here có means 'there is', so it is already in the sentence: no second có."
+    },
+    {
+     "id": "q306",
+     "a": "Không, cà phê này không ngọt.",
+     "aEn": "No, this coffee isn't sweet.",
+     "ask": "whether this coffee is sweet",
+     "q": [
+      "Cà phê này có ngọt không?"
+     ],
+     "qEn": "Is this coffee sweet?",
+     "k": "không",
+     "d": [
+      "là"
+     ]
+    },
+    {
+     "id": "q307",
+     "a": "Không phải, tôi không phải là bác sĩ.",
+     "aEn": "No, I'm not a doctor.",
+     "ask": "whether he is a doctor (you think so)",
+     "q": [
+      "Anh là bác sĩ phải không?"
+     ],
+     "qEn": "You're a doctor, right?",
+     "k": "phải không",
+     "d": [
+      "có",
+      "không"
+     ]
+    },
+    {
+     "id": "q308",
+     "a": "Có, nhà tôi gần đây.",
+     "aEn": "Yes, my place is near here.",
+     "ask": "whether his place is near here",
+     "q": [
+      "Nhà anh có gần đây không?"
+     ],
+     "qEn": "Is your place near here?",
+     "k": "không"
+    }
+   ],
+   "talk": {
+    "who": "Chị Lan",
+    "whoEn": "your neighbour",
+    "pic": "x-c-vui",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Anh có thích ăn cay không?",
+      "qEn": "Do you like spicy food?",
+      "say": [
+       "Có, tôi thích ăn cay.",
+       "Không, tôi không thích ăn cay."
+      ],
+      "sayEn": "Yes, I like spicy food. / No, I don't."
+     },
+     {
+      "t": "find",
+      "want": "whether she has a motorbike",
+      "q": [
+       "Chị có xe máy không?"
+      ],
+      "k": "không",
+      "a": "Có, nhưng chị ít đi.",
+      "aEn": "Yes, but I rarely ride it."
+     },
+     {
+      "t": "find",
+      "want": "whether she is a teacher (you think so)",
+      "q": [
+       "Chị là giáo viên phải không?"
+      ],
+      "k": "phải không",
+      "a": "Dạ phải, chị dạy tiếng Anh.",
+      "aEn": "That's right, I teach English.",
+      "d": [
+       "có",
+       "không"
+      ]
+     },
+     {
+      "t": "hear",
+      "q": "Anh là người Mỹ phải không?",
+      "qEn": "You're American, right?",
+      "say": [
+       "Dạ phải.",
+       "Dạ phải, tôi là người Mỹ."
+      ],
+      "sayEn": "That's right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "t": "… chưa?",
+   "en": "Yet or not yet",
+   "rule": "Has it happened yet? End with chưa (đã before the action is optional). The answer is rồi (already) or chưa (not yet). For habits and states, keep có … không.",
+   "keys": [
+    [
+     "… chưa?",
+     "yet?"
+    ],
+    [
+     "rồi",
+     "already"
+    ],
+    [
+     "chưa",
+     "not yet"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q401",
+     "a": "Rồi, tôi ăn cơm rồi.",
+     "aEn": "Yes, I've eaten.",
+     "ask": "whether he has eaten yet",
+     "q": [
+      "Anh ăn cơm chưa?",
+      "Anh đã ăn cơm chưa?"
+     ],
+     "qEn": "Have you eaten yet?",
+     "k": "chưa",
+     "d": [
+      "không",
+      "có"
+     ],
+     "note": "People say this as a friendly hello too."
+    },
+    {
+     "id": "q402",
+     "a": "Chưa, tôi chưa có vợ.",
+     "aEn": "Not yet, I'm not married.",
+     "ask": "whether he is married yet",
+     "q": [
+      "Anh có vợ chưa?"
+     ],
+     "qEn": "Are you married?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ],
+     "note": "Có vợ chưa? is the usual way to ask. Có vợ không? sounds like you expect a no."
+    },
+    {
+     "id": "q403",
+     "a": "Rồi, tôi đi Đà Lạt rồi.",
+     "aEn": "Yes, I've been to Đà Lạt.",
+     "ask": "whether he has been to Đà Lạt",
+     "q": [
+      "Anh đi Đà Lạt chưa?",
+      "Anh đã đi Đà Lạt chưa?"
+     ],
+     "qEn": "Have you been to Đà Lạt?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q404",
+     "a": "Chưa, tôi chưa gọi Grab.",
+     "aEn": "Not yet, I haven't called a Grab.",
+     "ask": "whether he has called a Grab yet",
+     "q": [
+      "Anh gọi Grab chưa?",
+      "Anh đã gọi Grab chưa?"
+     ],
+     "qEn": "Have you called a Grab yet?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q405",
+     "a": "Rồi, tôi hiểu rồi.",
+     "aEn": "Yes, I get it now.",
+     "ask": "whether he understands now",
+     "q": [
+      "Anh hiểu chưa?"
+     ],
+     "qEn": "Do you get it now?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q406",
+     "a": "Có, tôi uống cà phê mỗi ngày.",
+     "aEn": "Yes, I drink coffee every day.",
+     "ask": "whether he drinks coffee every day (a habit)",
+     "q": [
+      "Anh có uống cà phê mỗi ngày không?"
+     ],
+     "qEn": "Do you drink coffee every day?",
+     "k": "không",
+     "d": [
+      "chưa"
+     ],
+     "note": "A habit, not 'yet': có … không."
+    },
+    {
+     "id": "q407",
+     "a": "Chưa, tôi chưa ăn sầu riêng.",
+     "aEn": "Not yet, I haven't had durian.",
+     "ask": "whether he has tried durian",
+     "q": [
+      "Anh ăn sầu riêng chưa?",
+      "Anh đã ăn sầu riêng chưa?"
+     ],
+     "qEn": "Have you had durian?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q408",
+     "a": "Rồi, tôi làm xong rồi.",
+     "aEn": "Yes, I've finished.",
+     "ask": "whether he has finished",
+     "q": [
+      "Anh làm xong chưa?",
+      "Anh đã làm xong chưa?"
+     ],
+     "qEn": "Have you finished?",
+     "k": "chưa",
+     "d": [
+      "không"
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Chú bảo vệ",
+    "whoEn": "the security guard",
+    "pic": "x-c-k-ngon",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Anh ăn cơm chưa?",
+      "qEn": "Have you eaten yet?",
+      "say": [
+       "Rồi, tôi ăn rồi.",
+       "Chưa, tôi chưa ăn."
+      ],
+      "sayEn": "Yes, I have. / Not yet."
+     },
+     {
+      "t": "find",
+      "want": "whether the package has come yet",
+      "q": [
+       "Hàng tới chưa?",
+       "Hàng đã tới chưa?"
+      ],
+      "k": "chưa",
+      "a": "Chưa, chắc chiều nay mới tới.",
+      "aEn": "Not yet, it'll probably come this afternoon.",
+      "d": [
+       "không"
+      ]
+     },
+     {
+      "t": "find",
+      "want": "whether he has eaten yet (ask chú)",
+      "q": [
+       "Chú ăn cơm chưa?",
+       "Chú đã ăn cơm chưa?"
+      ],
+      "k": "chưa",
+      "a": "Rồi, chú ăn rồi.",
+      "aEn": "Yes, I have."
+     },
+     {
+      "t": "hear",
+      "q": "Anh có vợ chưa?",
+      "qEn": "Are you married?",
+      "say": [
+       "Chưa, tôi chưa có vợ.",
+       "Rồi, tôi có vợ rồi."
+      ],
+      "sayEn": "Not yet. / Yes, I'm married."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "t": "Khi nào · tại sao · thế nào",
+   "en": "When, why, how",
+   "rule": "Khi nào at the start asks about the future; at the end it usually asks about the past. Tại sao (or just sao) goes first, and the answer starts with vì. Thế nào goes after the thing, and bằng gì asks how you go or pay.",
+   "keys": [
+    [
+     "khi nào",
+     "when"
+    ],
+    [
+     "tại sao / sao",
+     "why"
+    ],
+    [
+     "thế nào",
+     "how, what … like"
+    ],
+    [
+     "bằng gì",
+     "by what"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q501",
+     "a": "Tuần sau tôi về Mỹ.",
+     "aEn": "I'm going back to the US next week.",
+     "g": "Tuần sau",
+     "q": [
+      "Khi nào anh về Mỹ?"
+     ],
+     "qEn": "When are you going back to the US?",
+     "k": "khi nào",
+     "when": "f"
+    },
+    {
+     "id": "q502",
+     "a": "Tôi đến Việt Nam năm ngoái.",
+     "aEn": "I came to Vietnam last year.",
+     "g": "năm ngoái",
+     "q": [
+      "Anh đến Việt Nam khi nào?"
+     ],
+     "qEn": "When did you come to Vietnam?",
+     "k": "khi nào",
+     "when": "p"
+    },
+    {
+     "id": "q503",
+     "a": "Tôi sống ở Việt Nam vì tôi thích Việt Nam.",
+     "aEn": "I live in Vietnam because I like Vietnam.",
+     "g": "vì tôi thích Việt Nam",
+     "q": [
+      "Tại sao anh sống ở Việt Nam?",
+      "Sao anh sống ở Việt Nam?"
+     ],
+     "qEn": "Why do you live in Vietnam?",
+     "k": "tại sao",
+     "d": [
+      "vì"
+     ]
+    },
+    {
+     "id": "q504",
+     "a": "Tôi đi làm bằng xe máy.",
+     "aEn": "I go to work by motorbike.",
+     "g": "xe máy",
+     "q": [
+      "Anh đi làm bằng gì?"
+     ],
+     "qEn": "How do you get to work?",
+     "k": "bằng gì",
+     "d": [
+      "thế nào"
+     ]
+    },
+    {
+     "id": "q505",
+     "a": "Phở ở đây ngon lắm.",
+     "aEn": "The phở here is really good.",
+     "g": "ngon lắm",
+     "q": [
+      "Phở ở đây thế nào?",
+      "Phở ở đây như thế nào?"
+     ],
+     "qEn": "How's the phở here?",
+     "k": "thế nào",
+     "d": [
+      "gì"
+     ]
+    },
+    {
+     "id": "q506",
+     "a": "Tôi học tiếng Việt vì tôi muốn nói chuyện với bạn gái.",
+     "aEn": "I'm learning Vietnamese because I want to talk with my girlfriend.",
+     "g": "vì tôi muốn nói chuyện với bạn gái",
+     "q": [
+      "Tại sao anh học tiếng Việt?",
+      "Sao anh học tiếng Việt?"
+     ],
+     "qEn": "Why are you learning Vietnamese?",
+     "k": "tại sao",
+     "d": [
+      "vì"
+     ]
+    },
+    {
+     "id": "q507",
+     "a": "Tối nay tôi đi ăn với bạn.",
+     "aEn": "I'm going out to eat with friends tonight.",
+     "g": "Tối nay",
+     "q": [
+      "Khi nào anh đi ăn với bạn?"
+     ],
+     "qEn": "When are you going out to eat with friends?",
+     "k": "khi nào",
+     "when": "f"
+    },
+    {
+     "id": "q508",
+     "a": "Tôi mua cái áo này hôm qua.",
+     "aEn": "I bought this shirt yesterday.",
+     "g": "hôm qua",
+     "q": [
+      "Anh mua cái áo này khi nào?"
+     ],
+     "qEn": "When did you buy this shirt?",
+     "k": "khi nào",
+     "when": "p"
+    }
+   ],
+   "talk": {
+    "who": "Chị Lan",
+    "whoEn": "your neighbour",
+    "pic": "x-c-vui",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Anh đến Việt Nam khi nào?",
+      "qEn": "When did you come to Vietnam?",
+      "say": [
+       "Tôi đến Việt Nam năm ngoái.",
+       "Năm ngoái."
+      ],
+      "sayEn": "Last year."
+     },
+     {
+      "t": "find",
+      "want": "why she is learning English",
+      "q": [
+       "Tại sao chị học tiếng Anh?",
+       "Sao chị học tiếng Anh?"
+      ],
+      "k": "tại sao",
+      "a": "Vì chị muốn đi du lịch nước ngoài.",
+      "aEn": "Because I want to travel abroad.",
+      "d": [
+       "vì"
+      ]
+     },
+     {
+      "t": "find",
+      "want": "when she is going back to her home town (future)",
+      "q": [
+       "Khi nào chị về quê?"
+      ],
+      "k": "khi nào",
+      "when": "f",
+      "a": "Tết chị mới về quê.",
+      "aEn": "I'm only going home at Tết."
+     },
+     {
+      "t": "hear",
+      "q": "Sài Gòn thế nào?",
+      "qEn": "How do you like Saigon?",
+      "say": [
+       "Sài Gòn vui lắm.",
+       "Sài Gòn nóng mà vui."
+      ],
+      "sayEn": "Saigon is a lot of fun."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "t": "Hay · phải không · à",
+   "en": "Or, right?, really?",
+   "rule": "To offer two choices, put hay between them. To check something you think is true, add phải không at the end. Add à at the end when it surprises you.",
+   "keys": [
+    [
+     "… hay …?",
+     "this or that?"
+    ],
+    [
+     "… phải không?",
+     "…, right?"
+    ],
+    [
+     "… à?",
+     "oh, really …?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "q601",
+     "a": "Tôi uống trà.",
+     "aEn": "I'll have tea.",
+     "ask": "tea or coffee?",
+     "q": [
+      "Anh uống trà hay cà phê?",
+      "Anh uống cà phê hay trà?"
+     ],
+     "qEn": "Tea or coffee?",
+     "k": "hay",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q602",
+     "a": "Tôi đi bộ.",
+     "aEn": "I'm walking.",
+     "ask": "walking or taking a Grab?",
+     "q": [
+      "Anh đi bộ hay đi Grab?",
+      "Anh đi Grab hay đi bộ?"
+     ],
+     "qEn": "Are you walking or taking a Grab?",
+     "k": "hay",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q603",
+     "a": "Tôi sống ở đây, không phải đi du lịch.",
+     "aEn": "I live here, I'm not on holiday.",
+     "ask": "living here, or on holiday?",
+     "q": [
+      "Anh sống ở đây hay đi du lịch?",
+      "Anh đi du lịch hay sống ở đây?"
+     ],
+     "qEn": "Do you live here or are you on holiday?",
+     "k": "hay"
+    },
+    {
+     "id": "q604",
+     "a": "Dạ phải, tôi mới tới.",
+     "aEn": "That's right, I just got here.",
+     "ask": "he just got here, right?",
+     "q": [
+      "Anh mới tới phải không?"
+     ],
+     "qEn": "You just got here, right?",
+     "k": "phải không",
+     "d": [
+      "có"
+     ]
+    },
+    {
+     "id": "q605",
+     "a": "Ừ, tôi nói được tiếng Việt.",
+     "aEn": "Yeah, I can speak Vietnamese.",
+     "ask": "you're surprised he speaks Vietnamese",
+     "q": [
+      "Anh nói được tiếng Việt à?"
+     ],
+     "qEn": "Oh, you speak Vietnamese?",
+     "k": "à",
+     "d": [
+      "không"
+     ]
+    },
+    {
+     "id": "q606",
+     "a": "Tôi ngồi ngoài trời.",
+     "aEn": "I'll sit outside.",
+     "ask": "inside or outside?",
+     "q": [
+      "Anh ngồi trong nhà hay ngoài trời?",
+      "Anh ngồi ngoài trời hay trong nhà?"
+     ],
+     "qEn": "Inside or outside?",
+     "k": "hay"
+    }
+   ],
+   "talk": {
+    "who": "Chị phục vụ",
+    "whoEn": "the waitress at a café",
+    "pic": "x-c-k-ngon",
+    "lines": [
+     {
+      "t": "hear",
+      "q": "Anh uống nóng hay đá?",
+      "qEn": "Hot or iced?",
+      "say": [
+       "Cho tôi đá.",
+       "Đá, cảm ơn chị."
+      ],
+      "sayEn": "Iced, please."
+     },
+     {
+      "t": "find",
+      "want": "whether there is wifi (you think so)",
+      "q": [
+       "Ở đây có wifi phải không?",
+       "Ở đây có wifi không?"
+      ],
+      "k": "phải không",
+      "a": "Dạ có, mật khẩu ở trên bàn.",
+      "aEn": "Yes, the password is on the table."
+     },
+     {
+      "t": "find",
+      "want": "inside or outside? (where she wants you to sit)",
+      "q": [
+       "Tôi ngồi trong nhà hay ngoài trời?",
+       "Tôi ngồi ngoài trời hay trong nhà?"
+      ],
+      "k": "hay",
+      "a": "Anh ngồi đâu cũng được.",
+      "aEn": "You can sit anywhere."
+     },
+     {
+      "t": "hear",
+      "q": "Anh nói tiếng Việt giỏi quá! Anh học lâu chưa?",
+      "qEn": "Your Vietnamese is great! Have you studied long?",
+      "say": [
+       "Chưa lâu, tôi mới học.",
+       "Tôi học được một năm rồi."
+      ],
+      "sayEn": "Not long, I just started."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -3264,7 +3264,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=115;
+var Z99V=116;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -4007,3 +4007,218 @@ var speakPhone121=speakPhone; speakPhone=function(text,o){ if(!Z121.miss) return
   (function nx(){ if(last&&AUD.tok!==last) return; if(i>=P.length){ if(o.onend) o.onend(); return } playClip(P[i++],rate,function(){ setTimeout(nx,60) },function(){ setTimeout(nx,20) }); last=AUD.tok })(); return true };
 function z121Pre(L){ try{ if((navigator.connection||{}).saveData||navigator.onLine===false) return; var a=[]; L.forEach(function(t){ var c=t&&z102List(t); if(c&&z121Is(c[0])&&a.indexOf(c[0][0])<0) a.push(c[0][0]) }); var my=Z121.pre=(Z121.pre||0)+1; (function nx(){ var u=a.shift(); if(!u||my!==Z121.pre||$('#sheet').hidden) return; z121Get(u).then(nx,function(){}) })() }catch(e){} }
 var z27Unit121=z27Unit; z27Unit=function(ui,onDone){ var x=z27Unit121(ui,onDone); try{ var u=Z27.units[ui]; setTimeout(function(){ if(!$('#sheet').hidden) z121Pre((u.w||[]).map(function(w){ return w[0] }).concat(Z27.sent.filter(function(q){ return q[2]===ui }).map(function(q){ return q[0] })).slice(0,40)) },700) }catch(e){} return x };
+
+/* ===== 122: Cách hỏi · how questions work (data/qlab.json, 6 steps, 48 questions, A1–A2). Ben, 26 Dec 2026: understand and practise basic question
+   structures, not just vocabulary, with back-and-forth feedback. Built on: structured input first (hear a question, pick the answer it wants), then
+   build the question from the answer with prompts before answers (a hint, then a stronger hint, then the model), then a short talk where you answer
+   and also have to ask to find something out. The Vietnamese is Claude's, NOT CHECKED BY THẦY TÂM (the screen says so).
+   Saved: S.set.ql122 = {s:{stepId:{r:rounds, n:asked, f:right first time}}}; review dates in S.srs (ids "ql:<item id>", gradeCard).
+   Opened from the Practice page, Find anything and the link #ask. Home is unchanged. ===== */
+var Z122={d:null,ch:null,pr:null};
+function z122Load(cb){ if(Z122.d) return cb(Z122.d); fetch('data/qlab.json').then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ z122Prep(j); Z122.d=j; cb(j) }).catch(function(){ cb(null) }) }
+function z122Prep(D){ Z122.ch=D.chunks.map(function(c){ return c.normalize('NFC').toLowerCase().split(' ') }).sort(function(a,b){ return b.length-a.length });
+  var pr={}; Z122.pr=pr; function look(s){ String(s).split(/[.!?]\s+/).forEach(look1) } function look1(s){ z122Tok(s).forEach(function(w,i){ if(i&&/\p{Lu}/u.test(w)) pr[w.toLowerCase()]=w }) }
+  D.steps.forEach(function(st){ st.items.forEach(function(it){ look(it.a); it.q.forEach(look) }); st.talk.lines.forEach(function(l){ (l.q?[].concat(l.q):[]).forEach(look) }) }); Z122.pr=pr }
+/* a sentence as tiles: no punctuation, words that belong together (cà phê, bao nhiêu) stay one tile */
+function z122Tok(s){ var w=String(s).normalize('NFC').replace(/[?.,!…]/g,' ').trim().split(/\s+/).filter(Boolean), out=[], i=0;
+  while(i<w.length){ var hit=null; for(var c=0;c<Z122.ch.length&&!hit;c++){ var C=Z122.ch[c]; if(C.length>1&&i+C.length<=w.length&&C.every(function(x,k){ return w[i+k].toLowerCase()===x })) hit=C }
+    if(hit){ out.push(w.slice(i,i+hit.length).join(' ')); i+=hit.length } else out.push(w[i++]) } return out }
+function z122Low(a){ return a.map(function(x){ return x.toLowerCase() }) }
+/* how a tile is shown: lower case, except names (Mỹ, Grab, Quận 4) */
+function z122Show(t){ var l=t.toLowerCase(); return Z122.pr[l]||l }
+var Z122Q=['phải không','khi nào','tại sao','bao nhiêu','bao lâu','thế nào','bằng gì','ai','gì','đâu','mấy','nào','sao','chưa','hay','à','không'];
+/* the question words in a list of tiles (không and chưa only count at the end; gì after bằng is bằng gì) */
+function z122Qw(a){ var L=z122Low(a), f=[]; L.forEach(function(x,i){ var last=i===L.length-1;
+    if(x==='không'){ if(last) f.push(L[i-1]==='phải'?null:'không'); return } if(x==='phải'&&L[i+1]==='không'&&i+1===L.length-1){ f.push('phải không'); return }
+    if(x==='gì'&&L[i-1]==='bằng'){ f.push('bằng gì'); return } if(x==='chưa'&&!last) return; if(x==='nào'&&L[i-1]==='thế') return;
+    if(Z122Q.indexOf(x)>=0) f.push(x) }); return f.filter(Boolean) }
+function z122Mean(w){ var m=Z122.d.words[w]; return m?m[1]:'' }
+function z122Lev(a,b){ var d=[],i,j; for(i=0;i<=a.length;i++){ d[i]=[i]; for(j=1;j<=b.length;j++) d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j } return d[a.length][b.length] }
+function z122Sub(a,b){ var j=0; for(var i=0;i<b.length&&j<a.length;i++) if(b[i]===a[j]) j++; return j===a.length }   /* a is in b, in order */
+function z122Same(a,b){ return a.length===b.length&&a.slice().sort().join('|')===b.slice().sort().join('|') }
+var Z122P=['tôi','anh','chị','chú','em','cô'];
+/* What is wrong with a question the learner built, as two prompts: m1 points at the rule without giving the answer, m2 says more.
+   x = an item (or a talk line): q = accepted questions, k = the question word it teaches, g = the part of the answer it asks for. */
+function z122Diag(x,built){ var B=z122Low(built), Ts=x.q.map(function(t){ return z122Low(z122Tok(t)) });
+  if(!B.length) return {ok:false,code:'empty',m1:'Tap the tiles to build the question.',m2:'Tap the tiles to build the question.'};
+  for(var i=0;i<Ts.length;i++) if(Ts[i].join('|')===B.join('|')) return {ok:true,code:'ok',t:x.q[i]};
+  var T=Ts.slice().sort(function(a,b){ return z122Lev(a,B)-z122Lev(b,B) })[0], k=x.k, g=x.g?'“'+x.g+'”':'', start='It starts: '+(function(t){ return t.charAt(0).toUpperCase()+t.slice(1) })(T.slice(0,2).map(z122Show).join(' '))+' …';
+  var pT=T.filter(function(w){ return Z122P.indexOf(w)>=0 })[0], pB=B.filter(function(w){ return Z122P.indexOf(w)>=0 })[0], qT=z122Qw(T), qB=z122Qw(B);
+  function r(code,m1,m2){ return {ok:false,code:code,m1:m1,m2:m2||m1} }
+  /* 1 the person: you ask about them, so tôi becomes anh / chị / chú */
+  if(pB==='tôi'&&pT&&pT!=='tôi') return r('pron','You are asking them, so tôi is not right here.','The answer says tôi. When you ask, say '+pT+(pT==='anh'?' (or chị to a woman).':'.'));
+  if(pB&&pT&&pB!==pT&&T.indexOf(pB)<0) return r('pron2','Check who you are talking to.','You are talking to '+(x.who||'them')+': say '+pT+', not '+pB+'.');
+  if(B.indexOf('vì')>=0&&T.indexOf('vì')<0) return r('vi','Vì means “because”: it belongs in the answer.','Ask why with tại sao (or sao) at the start.');
+  if(k==='không'&&B.indexOf('có')>=0&&B[B.length-1]!=='không'&&!/^(chưa|à|phải không)$/.test(B[B.length-1])&&!(B[B.indexOf('có')+1]==='là')) return r('nokhong','A có question closes with something at the very end.','Put không at the very end: có … không?');
+  /* 2 no question word at all */
+  if(!qB.length&&z122Sub(B,T)&&B.length<T.length) return r('noqw','Nearly. The word that asks about '+z122Mean(k)+' is missing.','Add '+(k==='không'?'có … không':k)+'.');
+  if(!qB.length) return x.g?r('noqw','That is still the answer. Swap '+g+' for the word that asks about '+z122Mean(k)+'.','Swap '+g+' for '+k+'.')
+                           :r('noqw','That is still a statement. It needs the question word or ending that asks about '+z122Mean(k)+'.','This one is made with '+(k==='không'?'có … không':k==='phải không'?'… phải không':k)+'.');
+  /* 3 the wrong question word */
+  if(qB.indexOf(k)<0&&qT.indexOf(k)>=0){ var w=qB.filter(function(y){ return qT.indexOf(y)<0 })[0]||qB[0];
+    if((w==='mấy'&&k==='bao nhiêu')||(w==='bao nhiêu'&&k==='mấy')) return r('mbn','Close: right idea, other number word.',k==='mấy'?'Mấy is for small numbers: the time, a floor, a day, children. Use mấy here.':'Bao nhiêu is for prices, bigger numbers, an adult’s age and height. Use bao nhiêu here.');
+    if(w==='không'&&k==='chưa') return r('notyet','This asks whether it has happened yet.','For “yet” questions end with chưa. The answer is rồi (already) or chưa (not yet).');
+    if(w==='chưa'&&k==='không') return r('habit','This is not about “yet”. It is a habit or a fact.','For habits and facts use có … không: '+z122Show(T.join(' '))+'?');
+    if((w==='không'||B.indexOf('có')>=0)&&k==='phải không') return r('cola','With là and a noun (a job, a country) you don’t use có … không.','Say the sentence with là, then add phải không at the end.');
+    if(w==='ai'&&T.indexOf('tên')>=0) return r('name','A name is a thing you ask with gì, even for a person.','Anh tên là gì? (what is your name) — ai is for “who is this person”.');
+    if(w==='vì') return r('vi','Vì means “because”: it belongs in the answer.','Ask why with tại sao (or sao) at the start.');
+    return r('qw',w+' asks about '+z122Mean(w)+'. Here you want '+(x.g?z122Mean(k)+': '+g:z122Mean(k))+'.','Use '+k+(k==='không'?' (có … không)':'')+'.') }
+  /* 4 có … không */
+  if(k==='không'){ var hasCo=B.indexOf('có')>=0, endK=B[B.length-1]==='không';
+    if(B.indexOf('có')>=0&&B[B.indexOf('có')+1]==='là') return r('cola','Có and là don’t go together in a question.','With là and a noun, say the sentence and add phải không. With an action or a describing word, use có … không.');
+    if(hasCo&&!endK) return r('nokhong','A có question closes with something at the very end.','Put không at the very end: có … không?');
+    if(!hasCo&&endK&&T.indexOf('có')>=0) return r('noco','The question needs a word before the action or describing word.','Put có before it: '+z122Show(T.slice(0,T.indexOf('có')+2).join(' '))+' … không?') }
+  if(k==='phải không'&&B.indexOf('có')>=0&&T.indexOf('có')<0) return r('cola','With là and a noun you don’t need có.','Say the sentence with là, then add phải không.');
+  /* 5 khi nào: the start asks about later, the end about the past */
+  if(k==='khi nào'&&qB.indexOf('khi nào')>=0&&z122Same(B,T)){ var fut=T[0]==='khi nào';
+    return r('when',fut?'Is this about the future or the past? Look at '+g+'.':'Is this about the future or the past? Look at '+g+'.',fut?'It is about later, so khi nào goes at the start.':'It already happened, so khi nào goes at the end.') }
+  /* 6 the question word was moved to the front, English style */
+  if(z122Same(B,T)&&qB.length&&B[0]===qB[0]&&T[0]!==B[0]&&['tại sao','sao','khi nào'].indexOf(qB[0])<0)
+    return r('front','In Vietnamese the question word does not move to the front.','Keep the answer’s order and put '+qB[0]+' where '+(g||'the answer')+' was. '+start);
+  /* 7 nào / mấy on the wrong side of their word */
+  if(z122Same(B,T)){ var wk=T.indexOf(k), bk=B.indexOf(k);
+    if(wk>0&&bk>=0&&(k==='nào'||k==='mấy')){ var nb=T[wk+1]&&B[bk-1]===T[wk+1]?T[wk+1]:T[wk-1];
+      if(k==='nào'&&B[bk+1]===T[wk-1]) return r('after','Nào is on the wrong side.','Nào comes after its word: '+z122Show(T[wk-1]+' nào')+'.');
+      if(k==='mấy'&&(B[bk+1]===T[wk-1]||B[bk-1]===T[wk+1])) return r('mayside','Mấy is on the wrong side of its word.','Here it is '+z122Show(T[wk-1]==='là'||wk===0?'mấy '+T[wk+1]:T[wk-1]+' mấy')+(x.note?' — '+x.note:'.')) }
+    if(k==='hay') return r('order','Right words. Check the order of the two choices.','Put hay between the two choices: … '+z122Show(T[T.indexOf('hay')-1])+' hay '+z122Show(T[T.indexOf('hay')+1])+' …');
+    return r('order','All the right words, not quite in order.','Say the answer to yourself and keep its order. '+start) }
+  /* 8 a word missing or one too many */
+  if(z122Sub(B,T)){ var miss=T.filter(function(w,i){ return B.indexOf(w)<0 }); return r('short','Nearly. Something is missing.','Missing: '+miss.map(z122Show).join(', ')+'.') }
+  if(z122Sub(T,B)){ var ex=B.filter(function(w){ return T.indexOf(w)<0 });
+    if(ex.indexOf('có')>=0&&k==='không') return r('extra','One word too many.','Có is already in the sentence (there is): no second có.');
+    if(ex.indexOf('vì')>=0) return r('vi','Vì means “because”: it belongs in the answer.','Ask why with tại sao (or sao) at the start.');
+    return r('extra','One word too many.','Take out: '+ex.map(z122Show).join(', ')+'.') }
+  return r('other','Not quite. Start from the answer: keep its order and swap the part you want to know for a question word.',start) }
+
+/* tiles for an item: the question's words plus a few wrong ones from the same family */
+var Z122D={'ai':['gì','đâu'],'gì':['ai','đâu'],'đâu':['gì','ai'],'mấy':['bao nhiêu','nào'],'bao nhiêu':['mấy','nào'],'nào':['gì','mấy'],'không':['chưa','là'],'chưa':['không'],
+  'phải không':['có','không'],'khi nào':['đâu','mấy'],'tại sao':['vì'],'thế nào':['gì'],'bằng gì':['thế nào'],'hay':['không','và'],'à':['không']};
+function z122Tiles(x){ var T=z122Tok(x.q[0]).map(z122Show), d=[].concat(x.d||[],Z122D[x.k]||[]), have=z122Low(T);
+  d=d.filter(function(w){ return have.indexOf(w)<0&&!(w==='có'&&x.k==='không') }).slice(0,2);
+  if(have.indexOf('anh')>=0) d.push('tôi'); else if(have.indexOf('chị')>=0||have.indexOf('chú')>=0) d.push('anh');
+  d=d.filter(function(w,i){ return have.indexOf(w)<0&&d.indexOf(w)===i });
+  if(x.k==='phải không'){ T=T.filter(function(w){ return w!=='phải không' }); T.push('phải không') }
+  return z7Shuffle(T.concat(d)) }
+/* the answer with the part the question asks for marked, and the question with its question word marked the same way */
+function z122Mark(text,part,size){ var box=h('div',{class:'vi z122m',style:'font-size:'+(size||22)+'px'}), i=part?text.indexOf(part):-1;
+  if(i<0){ box.appendChild(colorize(text,true)); return box }
+  if(i) box.appendChild(colorize(text.slice(0,i),true)); if(i) box.appendChild(document.createTextNode(' '));
+  box.appendChild(h('span',{class:'z122gap'},[colorize(part,true)])); var rest=text.slice(i+part.length); if(/^\s/.test(rest)) box.appendChild(document.createTextNode(' ')); if(rest.trim()) box.appendChild(colorize(rest.trim(),true)); return box }
+function z122QMark(q,k,size){ var L=z122Tok(q), lo=z122Low(L), at=-1; if(k==='phải không'||k==='không'||k==='chưa'||k==='à'){ at=lo.length-1 } else at=lo.indexOf(k);
+  if(k==='bằng gì') at=lo.indexOf('gì'); if(k==='tại sao'&&at<0) at=lo.indexOf('sao');
+  var box=h('div',{class:'vi z122m',style:'font-size:'+(size||22)+'px'});
+  L.forEach(function(w,i){ if(i) box.appendChild(document.createTextNode(' ')); var el=h('span',{},[colorize(w,true)]); if(i===at||(k==='không'&&lo[i]==='có'&&lo.indexOf('có')===i&&lo[lo.length-1]==='không')||(k==='hay'&&lo[i]==='hay')) el.className='z122qw'; if(k==='bằng gì'&&i===at-1) el.className='z122qw'; box.appendChild(el) });
+  box.appendChild(document.createTextNode('?')); return box }
+function z122St(id){ var o=S.set.ql122||(S.set.ql122={s:{}}); return o.s[id]||(o.s[id]={r:0,n:0,f:0}) }
+function z122Id(it){ return 'ql:'+it.id }
+function z122Step(id){ return Z122.d.steps.filter(function(s){ return s.id===id })[0] }
+function z122Of(it){ return Z122.d.steps.filter(function(s){ return s.items.indexOf(it)>=0 })[0] }
+var Z122PIC={s1:'x-c-ai',s2:'x-c-baonhieu',s3:'x-c-hoi',s4:'x-c-an',s5:'x-c-khinao',s6:'x-c-chon'};
+function z122Pic(id,cls){ try{ return h('div',{class:'fcpic z12pic '+(cls||'sm')+' z70p z122pic','aria-hidden':'true',html:z70Slug(Z122PIC[id])}) }catch(e){ return null } }
+var Z122NOTE='The Vietnamese here was written for the app and has not been checked by Thầy Tâm yet.';
+
+function z122Start(){ var body=zOpen(), tok=Z.tok; body.appendChild(zTop('Cách hỏi · how to ask',null,null)); body.appendChild(h('p',{class:'muted',text:'Loading…'}));
+  z122Load(function(D){ if(tok!==Z.tok||$('#sheet').hidden) return; if(!D){ zSwap(body,[h('p',{class:'muted',text:'The questions did not load. Check the internet and open this again.'}),h('button',{class:'btn wide',text:'Try again',onclick:z122Start})]); return }
+    var all=[]; D.steps.forEach(function(s){ all=all.concat(s.items) }); var due=all.filter(function(it){ return isDue(z122Id(it)) }).length, nx=D.steps.filter(function(s){ return !z122St(s.id).r })[0]||D.steps[0];
+    var g=h('div',{class:'z18grid z122g'}); D.steps.forEach(function(s,i){ var st=z122St(s.id);
+      g.appendChild(h('button',{class:'z18tile'+(st.r?' done':''),onclick:function(){ z122Intro(s) }},[z122Pic(s.id),h('b',{text:(i+1)+' · '+s.t}),h('span',{class:'small muted',text:s.en+(st.r?' · '+st.f+' / '+st.n+' first try':'')})])) });
+    zSwap(body,[h('div',{class:'z122hero'},[h('h1',{text:'Cách hỏi'}),h('p',{class:'muted',text:'Vietnamese questions keep the answer’s word order. You swap the part you want to know for a question word, or add an ending like không, chưa or phải không. Six steps, from “who, what, where” to “or” and “right?”.'})]),
+      h('div',{class:'z122eg panel'},[h('span',{class:'lbl',text:'The one big idea'}),z122Mark('Tôi ở Quận 4.','Quận 4',21),h('div',{class:'z122arrow',text:'↓'}),z122QMark('Anh ở đâu?','đâu',21)]),
+      h('button',{class:'btn primary wide',text:(z122St(nx.id).r?'Tiếp · ':'Bắt đầu · ')+nx.t,onclick:function(){ z122Intro(nx) }}),
+      h('button',{class:'btn wide',text:'Trộn · mix the steps (10 questions)'+(due?' · '+due+' to review':''),onclick:function(){ z122Mix() }}),
+      h('span',{class:'lbl',text:'Or pick a step'}),g,h('p',{class:'small muted',text:Z122NOTE})]) }) }
+/* a step: the rule, two examples, then one round (listen and pick → build → talk) */
+function z122Intro(s){ var body=zOpen(); body.appendChild(zTop('Cách hỏi · '+s.t,null,['Back',z122Start]));
+  var ex=s.items.slice(0,2).map(function(it){ return h('div',{class:'z122pair'},[h('div',{class:'z122side'},[h('span',{class:'lbl',text:'Answer'}),h('div',{class:'row'},[z122Mark(it.a,it.g,19),zPlay(it.a)])]),h('div',{class:'z122side'},[h('span',{class:'lbl',text:'Question'}),h('div',{class:'row'},[z122QMark(it.q[0].replace(/\?$/,''),it.k,19),zPlay(it.q[0])]),h('span',{class:'small muted',text:it.qEn})])]) });
+  zSwap(body,[h('div',{class:'z122top'},[z122Pic(s.id,'md'),h('div',{},[h('h1',{text:s.t}),h('p',{class:'muted',text:s.en})])]),
+    h('div',{class:'panel z122rule'},[h('span',{class:'lbl',text:'The rule'}),h('p',{text:s.rule}),h('div',{class:'z122keys'},s.keys.map(function(k){ return h('span',{class:'chip'},[h('b',{text:k[0]}),' '+k[1]]) }))]),
+    h('div',{class:'panel z122exs'},ex),
+    h('button',{class:'btn primary wide',text:'Bắt đầu · start (about 5 minutes)',onclick:function(){ z122Round(s) }}),
+    h('button',{class:'btn wide',text:'Chỉ đặt câu hỏi · just build questions',onclick:function(){ z122Run(z7Shuffle(s.items.slice()).slice(0,6).map(function(it){ return {k:'bld',it:it} }),s.t,function(){ z122Intro(s) },s) }}),
+    h('button',{class:'btn wide',text:'Nói chuyện · just the talk with '+s.talk.who,onclick:function(){ z122Run([{k:'talk',s:s}],s.t,function(){ z122Intro(s) },s) }}),
+    h('p',{class:'small muted',text:Z122NOTE})]) }
+function z122Pick(items,n){ var seen=items.filter(function(it){ return S.srs[z122Id(it)] }), due=seen.filter(function(it){ return isDue(z122Id(it)) });
+  return due.concat(z7Shuffle(items.filter(function(it){ return !S.srs[z122Id(it)] })),z7Shuffle(seen.filter(function(it){ return due.indexOf(it)<0 }))).slice(0,n) }
+function z122Round(s){ var L=z122Pick(s.items,6), hear=z7Shuffle(s.items.slice()).slice(0,3);
+  z122Run(hear.map(function(it){ return {k:'hear',it:it} }).concat(L.map(function(it){ return {k:'bld',it:it} }),[{k:'talk',s:s}]),s.t,function(){ z122Round(s) },s) }
+function z122Mix(){ z122Load(function(D){ if(!D) return z122Start(); var all=[]; D.steps.forEach(function(s){ all=all.concat(s.items) });
+  var L=z122Pick(all,10); z122Run(z7Shuffle(L).map(function(it){ return {k:'bld',it:it,mix:1} }),'Trộn · mixed',z122Mix,null) }) }
+
+/* one round. q = [{k:'hear'|'bld'|'talk', ...}] */
+function z122Run(q,label,again,step){ var body=zOpen(), tok=Z.tok, i=0, got=0, asked=0, mic=null, back=[];
+  function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
+  function kill(){ if(mic){ try{ mic.z56.kill() }catch(e){} mic.remove(); mic=null } }
+  function say(t,d){ setTimeout(function(){ if(alive()) zSay(t) },d||200) }
+  function act(kids){ return h('div',{class:'row z12two z108act'},kids) }
+  function next(){ kill(); i++; show() }
+  function end(){ zDay('ql'); if(step){ var st=z122St(step.id); st.r++ } tick(); save();
+    zSwap(body,[h('div',{class:'panel',style:'align-items:center;text-align:center'},[h('span',{class:'lbl',text:'Round done'}),h('div',{class:'score',text:got+' / '+asked}),
+      h('p',{class:'muted',text:asked?'questions right on the first try. The ones that needed help come back sooner.':''}),
+      h('button',{class:'btn primary wide',text:'Tiếp · another round',onclick:again}),h('button',{class:'btn wide',text:'Done',onclick:z122Start})])]) }
+  /* 1 · structured input: hear a question, pick the answer it is asking for (no speaking yet) */
+  function hear(it){ var s=z122Of(it), others=z7Shuffle(s.items.filter(function(o){ return o!==it&&o.k!==it.k&&o.a!==it.a })).slice(0,2);
+    if(others.length<2) others=others.concat(z7Shuffle(s.items.filter(function(o){ return o!==it&&others.indexOf(o)<0 })).slice(0,2-others.length));
+    var opts=z7Shuffle([it].concat(others)), out=h('div',{class:'stack'}), done=false, first=true;
+    var box=h('div',{class:'z122opts'},opts.map(function(o){ var b=h('button',{class:'z122opt'},[zVi(o.a,19,false),S.set.th108en?h('span',{class:'small muted',text:o.aEn}):null]);
+      b.addEventListener('click',function(){ if(done) return; if(o===it){ done=true; b.classList.add('ok'); if(first) got++; asked++;
+          out.appendChild(h('div',{class:'panel z122why ok'},[h('b',{text:'Đúng rồi!'}),h('p',{text:(it.g?it.k+' asks about '+z122Mean(it.k)+' → '+it.g+'.':'It asks about '+z122Mean(it.k)+', so this answer fits.')})]));
+          say(it.a); out.appendChild(h('div',{class:'stack'},[h('button',{class:'btn primary wide',text:'Tiếp · next ›',onclick:next})])); z108See(out) }   /* its own block: the app's auto-next (115) puts its note beside it */
+        else { first=false; b.classList.add('bad'); b.disabled=true; out.innerHTML=''; out.appendChild(h('div',{class:'panel z122why'},[h('p',{text:'That one answers a question about '+z122Mean(o.k)+'. Listen again: which word in the question asks for something?'})])); say(it.q[0],100) } }); return b }));
+    say(it.q[0]);
+    return [h('div',{class:'panel fcard z12rc z122card'},[h('span',{class:'lbl',text:'Listen to the question'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[z122QMark(it.q[0].replace(/\?$/,''),it.k,24),zPlay(it.q[0])]),S.set.th108en?h('p',{class:'z108en2',text:it.qEn}):null,h('p',{class:'small muted',text:'Which answer is it asking for?'})]),box,out] }
+  /* 2 · build the question; wrong tries get a prompt, then a stronger one, then the model. The other person then answers it. */
+  function build(x,onOk,whoLine){ var tiles=z122Tiles(x), line=h('div',{class:'z112out z122out'}), bank=h('div',{class:'z112bank'}), out=h('div',{class:'stack'}), tries=0, done=false, hint=h('div',{class:'z122hint',hidden:true});
+    function placed(){ return [].map.call(line.children,function(b){ return b.dataset.w }) }
+    function put(b){ if(done) return; hint.hidden=true; if(b.parentNode===bank){ line.appendChild(b) } else bank.appendChild(b) }
+    tiles.forEach(function(t){ var b=h('button',{class:'z112w','data-w':t,text:t,onclick:function(){ put(b) }}); bank.appendChild(b) });
+    function check(words,heard){ if(done) return; var d=z122Diag(x,words);
+      if(d.ok){ done=true; finish(true,d.t,heard); return }
+      if(d.code==='empty'){ hint.hidden=false; hint.textContent=d.m1; return }
+      tries++; hint.hidden=false; hint.className='z122hint bad'; hint.innerHTML='';
+      if(heard) hint.appendChild(h('p',{class:'small',text:'It heard: '+heard}));
+      if(tries===1) hint.appendChild(h('p',{text:d.m1}));
+      else if(tries===2){ hint.appendChild(h('p',{text:d.m2})); if(x.note) hint.appendChild(h('p',{class:'small muted',text:x.note})) }
+      else { done=true; finish(false,x.q[0]) } }
+    function finish(ok,t,heard){ kill(); bank.remove(); chk.remove(); clr.remove(); hint.remove(); if(micB) micB.remove(); line.innerHTML=''; line.classList.add('fin');
+      line.appendChild(z122QMark(t.replace(/\?$/,''),x.k,22)); line.appendChild(zPlay(t));
+      out.appendChild(h('div',{class:'panel z122why'+(ok?' ok':'')},[h('b',{text:ok?(tries?'Đúng rồi — after '+tries+' hint'+(tries>1?'s':'')+'.':'Đúng rồi!'):'Here it is. Say it out loud twice.'}),
+        x.note?h('p',{class:'small',text:x.note}):null,(!ok&&x.g)?h('p',{class:'small',text:'Answer: '+x.a.replace(x.g,'['+x.g+']')+'  →  '+x.k+' takes the place of '+x.g+'.'}):null]));
+      var said=false; zSay(t,{onend:function(){ if(said||!whoLine) return; said=true; setTimeout(function(){ if(alive()) whoLine() },350) }});
+      out.appendChild(act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:function(){ onOk(ok&&!tries,tries) }})])); z108See(out) }
+    var chk=h('button',{class:'btn primary',text:'Kiểm tra · check',onclick:function(){ check(placed()) }}), clr=h('button',{class:'btn',text:'↺ Clear',onclick:function(){ [].slice.call(line.children).forEach(function(b){ bank.appendChild(b) }); hint.hidden=true }});
+    var micB=zMic()?z108Mic({label:'🎤 Or say the question',again:'↻ Say it again',start:function(){ hint.hidden=false; hint.className='z122hint'; hint.textContent='Listening… ask the question, then tap to stop' },interim:function(t){ hint.textContent=t },
+      done:function(res){ var alt=(res&&((res.alts&&res.alts[0])||res.text))||''; if(!alt){ hint.textContent='Nothing heard. Try again or use the tiles.'; return }
+        var ok=x.q.some(function(t){ try{ return zJudge(t,res,{},false).ok }catch(e){ return false } }); if(ok){ done=true; finish(true,x.q[0],alt); return } check(z122Tok(alt),alt) }}):null;
+    mic=micB;
+    return [line,hint,bank,act([clr,chk]),micB,out] }
+  function bld(x){ var it=x.it, s=z122Of(it), card=h('div',{class:'panel fcard z12rc z122card'},it.g?[h('span',{class:'lbl',text:'The answer is'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[z122Mark(it.a,it.g,23),zPlay(it.a)]),S.set.th108en?h('p',{class:'z108en2',text:it.aEn}):null,h('p',{class:'small muted',text:'Ask for the part that is marked.'})]
+        :[h('span',{class:'lbl',text:'You want to know'}),h('p',{class:'z122want',text:it.ask}),h('span',{class:'lbl',text:'They will answer'}),h('div',{class:'row',style:'flex-wrap:nowrap;justify-content:center'},[zVi(it.a,20,false),zPlay(it.a)])]);
+    var parts=build(it,function(first,tries){ asked++; if(first) got++; gradeCard(z122Id(it),first?2:tries<3?1:0); var st=z122St(s.id); st.n++; if(first) st.f++; if(!first&&tries>=3&&!x.again){ q.push({k:'bld',it:it,again:1}) } next() },
+      function(){ zSay(it.a) });
+    if(x.mix) card.insertBefore(h('span',{class:'chip z122from',text:s.t}),card.firstChild);
+    return [card].concat(parts) }
+  /* 3 · a short talk: they ask you (answer out loud or pick a reply), you ask them to find something out (built and checked the same way) */
+  function talk(s){ var T=s.talk, j=0, chat=h('div',{class:'z122chat'}), ctl=h('div',{class:'stack'}), firstAll=true;
+    function bub(me,vi,en){ var b=h('div',{class:'z122b'+(me?' me':'')},[h('span',{class:'lbl',text:me?'You':T.who}),h('div',{class:'row',style:'flex-wrap:nowrap;gap:6px'},[zVi(vi,19,false),zPlay(vi)]),en&&S.set.th108en?h('span',{class:'small muted',text:en}):null]); chat.appendChild(b); z108See(b); return b }
+    function step(){ kill(); ctl.innerHTML=''; if(!alive()) return; if(j>=T.lines.length){ asked++; if(firstAll) got++; ctl.appendChild(h('p',{class:'small muted',style:'text-align:center',text:'Talk done. Play it back: tap ▶ on each line.'})); ctl.appendChild(act([h('button',{class:'btn primary',text:'Tiếp · next ›',onclick:next})])); return }
+      var L=T.lines[j];
+      if(L.t==='hear'){ bub(false,L.q,L.qEn); say(L.q,300); var o=h('div',{class:'z122opts'},L.say.map(function(a){ return h('button',{class:'z122opt',onclick:function(){ bub(true,a); zSay(a); j++; setTimeout(step,900) }},[zVi(a,18,false)]) }));
+        var m=zMic()?z108Mic({label:'🎤 Answer out loud',again:'↻ Say it again',done:function(res){ var alt=(res&&((res.alts&&res.alts[0])||res.text))||''; if(!alt) return; bub(true,alt); j++; setTimeout(step,700) }}):null; mic=m;
+        ctl.appendChild(h('span',{class:'lbl',text:'Answer '+T.who+' — about your own life is fine'})); if(m) ctl.appendChild(m); ctl.appendChild(h('p',{class:'small muted',text:m?'Or tap a reply:':'Say it out loud, then tap the reply that is closest:'})); ctl.appendChild(o) }
+      else { var x={q:L.q,k:L.k,d:L.d,who:T.who+' ('+T.whoEn+')',note:L.note};
+        ctl.appendChild(h('div',{class:'panel z122card'},[h('span',{class:'lbl',text:'Your turn: ask '+T.who}),h('p',{class:'z122want',text:'Find out '+L.want+'.'})]));
+        build(x,function(first){ if(!first) firstAll=false; j++; step() },function(){ bub(true,L.q[0]); setTimeout(function(){ if(!alive()) return; bub(false,L.a,L.aEn); zSay(L.a) },900) }).forEach(function(k){ if(k) ctl.appendChild(k) }) } }
+    setTimeout(step,0);
+    return [h('div',{class:'panel z122who'},[h('b',{text:T.who}),h('span',{class:'small muted',text:T.whoEn})]),chat,ctl] }
+  function show(){ if(!alive()) return; kill(); if(i>=q.length) return end(); var x=q[i], L, k, bar=$('.sess-top .bar i',body); if(bar) bar.style.width=Math.round(i/q.length*100)+'%';
+    if(x.k==='hear'){ L='1 · Nghe · which answer?'; k=hear(x.it) }
+    else if(x.k==='bld'){ L=(step?'2 · ':'')+'Đặt câu hỏi · build the question'+(x.again?' · once more':''); k=bld(x) }
+    else { L=(step?'3 · ':'')+'Nói chuyện · talk with '+x.s.talk.who; k=talk(x.s) }
+    zSwap(body,[h('div',{class:'row between'},[h('span',{class:'lbl',text:L+' · '+(i+1)+' / '+q.length}),z112EnSw(show)])].concat(k)) }
+  body.appendChild(zTop(label,0,['Back',z122Start])); show() }
+
+/* where it is listed: the Practice page and Find anything; the direct link #ask */
+var z8RenderPrac122=z8RenderPrac; z8RenderPrac=function(){ z8RenderPrac122(); try{ var el=$('#z-prac'); if(!el||el.querySelector('.z122pt')) return; el.appendChild(h('button',{class:'btn wide z122pt',onclick:z122Start},[h('b',{text:'Cách hỏi · how to ask'}),h('span',{text:' · build questions from answers, then use them in a short talk'})])) }catch(e){} };
+var z74Items122=z74Items; z74Items=function(){ var G=z74Items122(); try{ G[1][1].splice(3,0,['Cách hỏi','How to ask questions','questions ask question words who what where how much when why yet or cach hoi dat cau hoi ai gi dau may bao nhieu khi nao tai sao chua','x-c-hoi',function(){ z122Start() }]) }catch(e){} return G };
+function z122Hash(){ if(location.hash!=='#ask') return; try{ history.replaceState(null,'','#prac') }catch(e){} go('prac'); var n=0; (function w(){ if(S.set.ob7&&$('#sheet').hidden) return z122Start(); if(++n<200) setTimeout(w,900) })() }
+try{ window.addEventListener('hashchange',z122Hash); setTimeout(z122Hash,900) }catch(e){}
