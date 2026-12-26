@@ -524,7 +524,7 @@ C Give commands to move around the room (lên, xuống, ra, vô, lại đây). T
 + một số|some|Một số người không thích cay.|Some people do not like spicy food.
 + đủ|enough|Tôi có đủ tiền rồi.|I have enough money now.
 + thêm|to add; more|Cho tôi thêm nước.|More water, please.
-+ nửa|half|Tôi đợi nửa giờ rồi.|I have waited half an hour.
++ nửa|half|Tôi đợi nửa tiếng rồi.|I have waited half an hour.
 + khoảng|about, around|Tôi sống ở đây khoảng hai năm.|I have lived here about two years.
 + chỉ|only|Tôi chỉ muốn hỏi một chút.|I only want to ask something quick.
 T Describe your week with mỗi ngày, mỗi tuần, nhiều and ít. Then say what all your friends here have in common, using đều.

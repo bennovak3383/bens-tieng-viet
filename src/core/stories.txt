@@ -9,7 +9,7 @@
 = Mike là người Úc.|Mike is Australian.
 = Anh sống ở Sài Gòn.|He lives in Saigon.
 = Nhà anh ở Quận 4.|His house is in District 4.
-= Bên nhà anh là nhà chị Lan.|Next to his house is Lan's house.
+= Kế bên nhà anh là nhà chị Lan.|Next to his house is Lan's house.
 = Chị Lan là người Việt.|Lan is Vietnamese.
 = Chị Lan hỏi: “Anh tên gì?”|Lan asks: “What is your name?”
 = “Tôi tên là Mike.”|“My name is Mike.”
@@ -18,7 +18,7 @@
 = “Anh có khỏe không?”|“How are you?”
 = “Tôi khỏe, cảm ơn. Tôi đói.”|“I am well, thanks. I am hungry.”
 = Chị Lan nói: “Ở gần đây có phở.”|Lan says: “There is phở near here.”
-? Mike là người gì?|Mike là người Úc.|Where is Mike from?
+? Mike đến từ đâu?|Mike là người Úc.|Where is Mike from?
 ? Nhà Mike ở đâu?|Nhà Mike ở Quận 4.|Where is Mike's house?
 ? Mike có đói không?|Có, Mike đói.|Is Mike hungry?
 

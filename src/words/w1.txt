@@ -117,7 +117,7 @@ kiến|ant|Nhà bếp có kiến.|There are ants in the kitchen.
 mền|blanket|Cho tôi thêm một cái mền.|Give me one more blanket.
 gối|pillow|Tôi cần thêm gối.|I need another pillow.
 khăn tắm|bath towel|Cho tôi xin khăn tắm.|Can I have a bath towel?
-drap giường|bed sheet|Thay drap giường giúp tôi.|Please change the bed sheet.
+ga giường|bed sheet; also “drap giường”|Thay drap giường giúp tôi.|Please change the bed sheet.
 xà bông|soap|Hết xà bông rồi.|The soap has run out.
 dầu gội|shampoo|Tôi cần mua dầu gội.|I need to buy shampoo.
 kem đánh răng|toothpaste|Kem đánh răng ở đâu?|Where is the toothpaste?

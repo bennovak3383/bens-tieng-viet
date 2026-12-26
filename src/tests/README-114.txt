@@ -19,6 +19,13 @@ How to run the v114 tests (nothing here touches the live site or anyone's saved 
        laptop 22,684 words, phone 22,767 words, 0 without a meaning, 0 page errors. The lines it still lists are letters and grammar bits
        ("ưa mưa", "là B"), not sentences.
    - node src/tests/t112.mjs  and  node src/tests/t113.mjs   need no copy and no browser.
+   - node src/tests/t115.mjs [PORT] [part of a section name]     (version 115: the recorded voices)
+       sections: real device fail slow flow data phone loud fixes ownText.  52 checks with made-up recordings: recordings play and play first,
+       one person says a whole line, a missing or slow recording never stops a lesson, all voices equally loud, the story's play button.
+   - node src/tests/press115.mjs PORT PART/PARTS OUT.json [phone]
+       presses every button on 149 pages like a finger or a mouse and lists presses that open a word card by mistake, do nothing or cause an
+       error. WAIT=ms per press. A test copy has no recordings of its own: also listen with the live voice list (GET /api/voice/index and
+       /api/voice/clip, read only, block every write).
 
 3. SAVED PROGRESS
    - state-mid.json: a made-up learner in the middle of the course (used by the tests above).

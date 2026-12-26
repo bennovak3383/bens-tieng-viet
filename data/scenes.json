@@ -595,13 +595,13 @@
 "x": 236,
 "y": 132,
 "s": 0.78,
-"act": "chở hành khách",
+"act": "chở khách",
 "back": 1
 }
 ],
 "actions": [
 {
-"k": "chở hành khách",
+"k": "chở khách",
 "en": "give a passenger a ride",
 "ing": "driving a passenger",
 "ic": "car"
@@ -639,7 +639,7 @@
 "What is the driver doing?"
 ],
 [
-"Tài xế đang chở hành khách.",
+"Tài xế đang chở khách.",
 "The driver is driving a passenger."
 ]
 ]

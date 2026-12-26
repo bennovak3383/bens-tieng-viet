@@ -4575,7 +4575,7 @@ function z13RcGrade(id,ok){ var s=S.set.rc13[id]||{ivl:0,n:0}; s.n++; if(ok){ s.
 function z13RcDue(){ var now=Date.now(), n=0; for(var k in S.set.rc13) if(S.set.rc13[k].due<=now&&FCBY[k]) n++; return n }
 
 /* ---- Nghe hiểu: hear a sentence, pick what it means ---- */
-function z13Listen(onDone,n,cb){ var body=zOpen(), tok=Z.tok, N=n||10, P=z12Pool(), has=function(c){ return !AUD.idx||!AUD.idx.clips||S.set.src==='phone'||AUD.idx.clips[c.xv] }, all=P.seen.concat(P.rest.filter(fcOn)).filter(has), seenN=P.seen.filter(has).length;
+function z13Listen(onDone,n,cb){ var body=zOpen(), tok=Z.tok, N=n||10, P=z12Pool(), has=function(c){ return !AUD.idx||!AUD.idx.clips||S.set.src==='phone'||z102List(c.xv) }, all=P.seen.concat(P.rest.filter(fcOn)).filter(has), seenN=P.seen.filter(has).length;
   var pool=(seenN>=N?all.slice(0,seenN):all.slice(0,Math.max(N*3,seenN))), q=z7Shuffle(pool.slice()).sort(function(a,b){ var x=S.set.lc13[a.id]||{}, y=S.set.lc13[b.id]||{}; return ((y.m||0)-(x.m||0))||((x.n||0)-(y.n||0)) }).slice(0,N), i=0, right=0;
   function alive(){ return tok===Z.tok&&!$('#sheet').hidden }
   function fin(){ if(cb) cb(right,q.length); else if(onDone) onDone(); else closeSheet() }
@@ -6060,7 +6060,7 @@ function z61Read(s,ci){ z61Gloss(); var body=zOpen(), tok=Z.tok, ch=s.ch[ci], ci
   var playB=h('button',{class:'z61play'}), enB=h('button',{class:'chip','aria-pressed':'false',text:'English'}), hideB=h('button',{class:'chip z68hide','aria-pressed':'false',html:'<em>Ẩn chữ · </em>hide text'}), hideN=h('p',{class:'small muted z68hn',hidden:true,text:'Text hidden. Just listen. Tap “Hiện chữ · show text” when you want to check.'}), slowB=h('button',{class:'chip','aria-pressed':String((S.set.speed||1)<=.75),text:'Slow'});
   function lab(){ playB.innerHTML=(playing?'<svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="4" width="5" height="16" rx="1.500" fill="#fff"/><rect x="14" y="4" width="5" height="16" rx="1.500" fill="#fff"/></svg><span>Dừng<em> · pause</em></span>':'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4 L20 12 L7 20 Z" fill="#fff"/></svg><span>Nghe<em> · play the story</em></span>') }
   function stop(){ run++; playing=false; lab(); try{ ZS.tok++; stopAudio(); if(speechOK) speechSynthesis.cancel() }catch(e){} sent.forEach(function(x){ x.classList.remove('on') }) }
-  function playFrom(i){ stop(); playing=true; lab(); var my=run; (function nx(){ if(my!==run||!alive()) return; if(i>=sent.length){ stop(); return } sent.forEach(function(x){ x.classList.remove('on') }); var el=sent[i]; el.classList.add('on'); try{ el.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} zSay(ch.lines[i].vi,{onend:function(){ if(my!==run) return; i++; setTimeout(nx,380) }}) })() }
+  function playFrom(i){ stop(); playing=true; lab(); var my=run; (function nx(){ if(my!==run||!alive()) return; if(i>=sent.length){ stop(); return } sent.forEach(function(x){ x.classList.remove('on') }); var el=sent[i]; el.classList.add('on'); try{ el.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} zSay(ch.lines[i].vi,{onend:function(){ if(my!==run) return; i++; setTimeout(nx,380) }}); if(ch.lines[i+1]) z121Pre([ch.lines[i+1].vi]) })() }
   playB.onclick=function(){ if(playing) stop(); else playFrom(0) };
   enB.onclick=function(){ showEn=!showEn; enB.setAttribute('aria-pressed',String(showEn)); ens.forEach(function(e){ e.hidden=!showEn }) };
   slowB.onclick=function(){ var slow=slowB.getAttribute('aria-pressed')!=='true'; S.set.speed=slow?.75:1; save(); slowB.setAttribute('aria-pressed',String(slow)) };
@@ -7014,7 +7014,8 @@ function z80Show(w){ z80Hide(); try{ if(window.CSS&&CSS.highlights&&window.Highl
   var row=h('div',{class:'z80row'}); if(w.line&&z79K(w.line)!==z79K(w.vi)&&w.line.length<=90) row.appendChild(h('button',{class:'chip z61sv',text:'▶ '+w.line,onclick:function(){ zSay(w.line) }}));
   try{ if(w.en){ var sb=z74SaveBtn(low,w.en,'',''); sb.classList.add('z61sv'); row.appendChild(sb) } }catch(e){} if(row.children.length) p.appendChild(row);
   document.body.appendChild(p); Z80.pop=p; try{ S.tap[z79K(w.vi)]=(S.tap[z79K(w.vi)]||0)+1; if(!S.set.tip80){ S.set.tip80=1; var tp=document.querySelector('.z80tip'); if(tp) tp.remove() } save() }catch(e){} try{ zSay(low) }catch(e){} }
-function z80Click(e){ try{ if(e.defaultPrevented||(typeof Z68!=='undefined'&&Z68.blind&&!$('#sheet').hidden)) return; var t=e.target; if(Z80.pop&&Z80.pop.contains(t)) return; if(!t||z80Busy(t)){ if(Z80.pop&&!(t&&t.closest&&t.closest('.z80pop'))) z80Hide(); return }
+function z80Click(e){ try{ if(e.defaultPrevented||(typeof Z68!=='undefined'&&Z68.blind&&!$('#sheet').hidden)) return; var t=e.target; if(Z80.pop&&Z80.pop.contains(t)) return; if(!t||!t.isConnected||z80Busy(t)){ if(Z80.pop&&!(t&&t.closest&&t.closest('.z80pop'))) z80Hide(); return }   /* v115: a button that changed its own words when it was pressed (the story's play button) is still a button, not a word to look up */
+   
     var w=z80At(e.clientX,e.clientY); if(w) z80Show(w); else z80Hide() }catch(x){} }
 try{ document.addEventListener('click',z80Click); window.addEventListener('hashchange',z80Hide); var closeSheet80=closeSheet; closeSheet=function(){ z80Hide(); return closeSheet80.apply(this,arguments) }; var zOpen80=zOpen; zOpen=function(){ z80Hide(); return zOpen80.apply(this,arguments) } }catch(e){}
 /* the numbered path on Home */
@@ -7129,7 +7130,7 @@ try{ z98Open() }catch(e){}
 /* ===== v99: the app checks for a newer version by itself. Z99V is this build's number (raise it by one with every release;
    build.sh copies it into data/ver.json). If the phone is showing an older saved copy, it throws that copy away and reloads once.
    A small "Version N" line at the bottom of Home shows which one is running. ===== */
-var Z99V=114;
+var Z99V=115;
 function z99Check(){ try{ if(navigator.onLine===false) return; fetch('data/ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(!j||!j.v||j.v<=Z99V) return;
       var k='z99r'+j.v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); sessionStorage.removeItem('z98');
       var go=function(){ location.reload() }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(n){ return caches.open(n).then(function(c){ return Promise.all([c.delete('./'),c.delete('index.html'),c.delete(location.pathname)]) }) })) }).then(go,go) }catch(e){ go() } }).catch(function(){}) }catch(e){} }
@@ -7182,17 +7183,28 @@ try{ z101Today() }catch(e){}
 /* ---- v102: smooth listening. A phrase with no whole recording used to be stitched from single-word clips,
    each word in a random voice (man, woman, real), so it sounded choppy. Now: one voice per phrase, and if this
    device has a Vietnamese voice, it says the unrecorded phrase in one smooth go instead of stitching. ---- */
-var Z102V=null, Z102OFF=false;
-function z102List(text){ if(!AUD.idx||!AUD.el||S.set.src==='phone') return null; var k=String(text).normalize('NFC').trim(), c=AUD.idx.clips[k]||AUD.idx.clips[k.toLowerCase()]; return c&&c.length?c:null }
-clipFor=function(text){ var c=z102List(text); if(!c) return null; if(Z102OFF&&!/\s/.test(String(text).trim())) return null; if(Z102V!=null){ var m=c.filter(function(x){ return x[3]===Z102V }); if(m.length) return pick(m) } return pick(c) };
+/* v115: where a line is looked up. This version 102 code used to look in the built-in sound files only, so from version 102 to 114 the lines people had
+   recorded on the recording page (17, about 5,300) were never played, the choice "Real voice first / Computer woman / Computer man" (14) did nothing,
+   and "same words, other capitals or punctuation" (79) was off. Now: a real recording first, then the built-in clip in the voice you chose. More in block 121. */
+var Z102V=null, Z102OFF=false, Z121={off:0,n:0,bad:{},buf:{},q:[],miss:0,who:null,src:null};
+function z121Real(text){ if(Date.now()<Z121.off) return null; var k=String(text).normalize('NFC').trim(), q=z79K(k), m=Z17.map[k]||Z17.map[k.toLowerCase()]||(q&&z79Real()[q]); if(!m||!m.length) return null;
+  if(Z121.src!==Z17.map){ Z121.src=Z17.map; Z121.who={}; Object.keys(Z17.map).forEach(function(x){ Z17.map[x].forEach(function(u){ var w=z121Who(u); Z121.who[w]=(Z121.who[w]||0)+1 }) }) }
+  var l=m.filter(function(u){ return !Z121.bad[u] }).map(function(u){ return [u,0,1e12,2,z121Who(u)] }); l.sort(function(a,b){ return Z121.who[b[4]]-Z121.who[a[4]] }); return l.length?l:null }   /* two people recorded it: the one who recorded most, so the voice changes as little as possible */
+function z121Who(u){ return (/[?&]w=(\w+)/.exec(u)||[])[1]||'' }
+function z121Own(text){ var C=AUD.idx&&AUD.idx.clips; if(!C) return null; var k=String(text).normalize('NFC').trim(), c=C[k]||C[k.toLowerCase()], q; if(!c&&(q=z79K(k))) c=C[z79Aud()[q]]; return c&&c.length?c:null }
+function z121Pick(c){ var o={r:[2,0,1],f:[0,2,1],m:[1,2,0]}[S.set.vx||'r'], i, m; if(o&&c.length>1){ if(c[0][4]) return c[0]; for(i=0;i<3;i++){ m=c.filter(function(x){ return x[3]===o[i] }); if(m.length) return pick(m) } } return pick(c) }
+function z102List(text){ if(!AUD.el||S.set.src==='phone') return null; var v=S.set.vx||'r', o=z121Own(text), r=(v==='f'||v==='m')&&o?null:z121Real(text); return r?(v==='both'&&o?r.concat(o):r):o }
+clipFor=function(text){ var c=z102List(text), w=!/\s/.test(String(text).trim()), m; if(!c||(Z102OFF&&w)) return null;
+  if(Z102V!=null&&(w||!c[0][4])){ m=(z121Own(text)||c).filter(function(x){ return x[3]===Z102V }); if(m.length) return pick(m) } return z121Pick(c) };
 function z102Voice(lists){ var n={}; lists.forEach(function(l){ var seen={}; l.forEach(function(x){ var v=x[3]==null?-1:x[3]; if(!seen[v]){ seen[v]=1; n[v]=(n[v]||0)+1 } }) }); var best=null; Object.keys(n).forEach(function(v){ if(v!=='-1'&&(best===null||n[v]>n[best]||(n[v]===n[best]&&+v<+best))) best=v }); return best===null?null:+best }
 var zSay101=zSay; zSay=function(text,o){ var t=String(text).normalize('NFC').trim();
   if(z102List(t)){ Z102V=null; return zSay101(text,o) }
-  var lists=tokens(zDigits(t)).filter(isWord).map(function(w){ return z102List(w.toLowerCase()) });
+  var lists=tokens(zDigits(t)).filter(isWord).map(function(w){ return z121Own(w.toLowerCase())||z102List(w.toLowerCase()) });
   if(!lists.length||!lists.every(Boolean)){ Z102V=null; return zSay101(text,o) }
   if(speechOK&&VOICES.length){ Z102OFF=true; try{ return zSay101(text,o) } finally{ Z102OFF=false } }
   Z102V=z102Voice(lists); return zSay101(text,o) };
-var speak101=speak; speak=function(text,o){ var c=z102List(text); Z102V=c?pick(c)[3]:null; if(Z102V===undefined) Z102V=null; return speak101(text,o) };
+var speak101=speak; speak=function(text,o){ var c=z102List(text), v=null, ws; if(c&&!c[0][4]) v=z121Pick(c)[3]; else if(c&&S.set.wbw&&(ws=tokens(String(text)).filter(isWord)).length>1) v=z102Voice(ws.map(function(w){ return z121Own(w.toLowerCase())||[] }));   /* word by word: the words in one voice, then the recorded person says it whole */
+  Z102V=v===undefined?null:v; return speak101(text,o) };
 /* ===== 103 · whole sentence =====
    Tap a word anywhere: the card still shows the word, what it means, hear it and save it, exactly as before. Under that it now shows
    the whole sentence (or phrase) the word sits in, with its own English, because a whole sentence often says something a little
@@ -7721,7 +7733,7 @@ function z116Head(s,ch,ti){ var box=h('div',{class:'z116h'}), c=s.rd?'':z116Cov(
 function z116Next(id){ var a=z61All().filter(function(s){ return !s.lock }), k=0, i, j, s; for(i=0;i<a.length;i++) if(a[i].id===id) k=i+1;
   for(i=0;i<a.length;i++){ s=a[(k+i)%a.length]; if(s.id===id) continue; for(j=0;j<s.ch.length;j++) if(!zRead(zChId(s,j))) return {s:s,i:j} } return null }
 function z116Card(s,nx){ var n=s.ch.length, rd=s.ch.map(function(c,i){ return !!zRead(zChId(s,i)) }), k=rd.filter(Boolean).length, at=Math.max(0,rd.indexOf(false)), c=z116Cov(s), best=(S.set.p116||{})[zChId(s,0)], isN=nx&&nx.s.id===s.id;
-  var sub=s.lock?'Opens after unit '+s.lock:n>1?(k?k+' of '+n+' chapters read':n+' chapters'):(k?'Read'+(best!=null?' · practice '+best+'%':''):s.ch[0].lines.length+' sentences');
+  var sub=s.lock?'Opens after unit '+s.lock:n>1?(k?k+' of '+n+' chapters read':n+' chapters'):(k?'Read'+(best!=null?' · practice '+best+'%':''):(s.ch[0].lines||[]).length+' sentences');
   var card=h('div',{class:'z61s z116c'+(s.lock?' lock':'')+(k===n?' ok':'')+(isN?' nx':'')},[
     h('button',{class:'z116o','aria-label':'Read '+s.t,onclick:function(){ if(!s.lock) z61Read(s,at) }},[h('span',{class:'z116i'},[c?z116Img(c,'z116ii'):null,k===n?h('i',{text:'✓'}):null]),h('span',{class:'z61t'},[isN?h('em',{text:'Đọc tiếp · read this next'}):null,h('b',{text:s.t}),h('span',{text:String(s.en||'').split(' · ')[0]}),h('small',{text:sub})])])]);
   if(s.lock) card.firstChild.disabled=true;
@@ -7835,6 +7847,32 @@ function z120Near(p,w){ try{ var host=p.parentNode, wide=matchMedia('(min-width:
   p.classList.toggle('up',up); p.style.left=Math.round(x-o.left)+'px'; p.style.top=Math.round(y-o.top)+'px'; p.style.setProperty('--ax',Math.round(Math.max(18,Math.min(W-18,b.left+b.width/2-x)))+'px') }catch(e){} }
 window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!Z80.pop&&z120Hide()){ e.stopImmediatePropagation(); e.preventDefault() } },true);
 document.addEventListener('click',function(e){ var t=e.target; if(t&&t.closest&&t.closest('.z61pop,.z61story .zw')) return; z120Hide() },true);
+/* ===== 121 · v115 · the voices people recorded are back.
+   Which line is played is decided at 102 (z102List, clipFor). Here: playing a recording, and what happens when it cannot be fetched.
+   - A recording is fetched first and played as a file in memory, like the built-in ones. The server does not send parts of a file, and an iPhone needs parts to play straight from a web address.
+   - No internet, or nothing after 4 seconds: the built-in clip, then the device's Vietnamese voice, then the words one by one in one voice. Two misses in a row: recordings are left out for a minute.
+   - The next lines are fetched ahead (a story read aloud, the unit you open), so there is no gap. Not when the phone is set to save data. ===== */
+function z121Is(c){ return !!c&&typeof c[0]==='string'&&c[0].slice(0,2)==='v:' }
+function z121Get(u){ if(!Z121.buf[u]){ Z121.q.push(u); if(Z121.q.length>80) delete Z121.buf[Z121.q.shift()]; Z121.buf[u]=fetch(u.slice(2)).then(function(r){ if(!r.ok) throw new Error('clip'); return r.arrayBuffer() }).then(z121Loud); Z121.buf[u].catch(function(){ delete Z121.buf[u] }) } return Z121.buf[u] }
+/* the recordings are about 5 dB softer than the computer voices: bring each one to the same loudness (never past the top, so nothing crackles) */
+function z121Loud(ab){ try{ var d=new DataView(ab), L=d.byteLength, p=12, id=0, n=0; if(d.getUint32(0)!==0x52494646||d.getUint16(34,true)!==16) return ab; while(p+8<=L){ id=d.getUint32(p); n=d.getUint32(p+4,true); if(id===0x64617461) break; p+=8+n+(n&1) } if(id!==0x64617461||p%2) return ab;
+  var a=new Int16Array(ab,p+8,Math.floor(Math.min(n,L-p-8)/2)), W=Math.round(d.getUint32(24,true)/100), e=[], pk=1, m=0, i, j, q=0, k=0, g; for(i=0;i+W<=a.length;i+=W){ var t=0; for(j=i;j<i+W;j++){ t+=a[j]*a[j]; if(Math.abs(a[j])>pk) pk=Math.abs(a[j]) } t=Math.sqrt(t/W); e.push(t); if(t>m) m=t }
+  e.forEach(function(x){ if(x>m*.15){ q+=x*x; k++ } }); if(!k||m<60) return ab; g=Math.min(6500/Math.sqrt(q/k),31000/pk,3); if(g>1.05) for(i=0;i<a.length;i++) a[i]=Math.max(-32767,Math.min(32767,a[i]*g)) }catch(x){} return ab }
+var loadBundle121=loadBundle; loadBundle=function(i){ return typeof i==='string'&&i.slice(0,2)==='v:'?z121Get(i):loadBundle121(i) };
+var playClip121=playClip; playClip=function(c,rate,onend,fb){ if(!z121Is(c)) return playClip121(c,rate,onend,fb);
+  var tok=++AUD.tok, u=c[0], a=AUD.el, done=false, t=setTimeout(function(){ fail(true) },4000);
+  function fail(net){ if(done) return; done=true; clearTimeout(t); if(tok!==AUD.tok) return; if(net){ if(navigator.onLine!==false) Z121.bad[u]=1; if(navigator.onLine===false||++Z121.n>1){ Z121.off=Date.now()+60000; Z121.bad={}; Z121.n=0 } } Z121.miss=1; try{ if(fb) fb() } finally{ Z121.miss=0 } }
+  z121Get(u).then(function(ab){ if(done) delete Z121.bad[u];   /* came after all, only too late: fine for the next time */
+    if(done||tok!==AUD.tok){ clearTimeout(t); return } if(AUD.url) try{ URL.revokeObjectURL(AUD.url) }catch(e){}
+    AUD.url=URL.createObjectURL(new Blob([ab],{type:'audio/wav'})); a.onended=function(){ if(tok===AUD.tok&&onend) onend() }; a.onerror=function(){ if(!done) fail(true); else if(tok===AUD.tok&&onend) onend() }; a.src=AUD.url; a.defaultPlaybackRate=rate; a.playbackRate=rate;
+    var p=a.play(); if(p&&p.then) p.then(function(){ done=true; clearTimeout(t); Z121.n=0 },function(e){ fail(!/NotAllowed|Abort/.test(e&&e.name||'')) }); else { done=true; clearTimeout(t) } },function(){ fail(true) }) };
+var speakPhone121=speakPhone; speakPhone=function(text,o){ if(!Z121.miss) return speakPhone121(text,o); Z121.miss=0; o=o||{};
+  var c=z121Own(text), rate=Math.max(.5,Math.min(1.5,o.rate||S.set.speed||1)); if(c){ playClip(z121Pick(c),rate,o.onend,function(){ speakPhone121(text,o) }); return true }
+  var ws=tokens(zDigits(text)).filter(isWord).map(function(w){ return w.toLowerCase() }), L=ws.map(z121Own); if(VOICES.length||!ws.length||!L.every(Boolean)) return speakPhone121(text,o);
+  Z102V=z102Voice(L); var P=ws.map(function(w,i){ var m=L[i].filter(function(x){ return x[3]===Z102V }); return pick(m.length?m:L[i]) }), i=0, last=0; Z102V=null; rate=Math.max(.6,Math.min(1.5,rate+.25));
+  (function nx(){ if(last&&AUD.tok!==last) return; if(i>=P.length){ if(o.onend) o.onend(); return } playClip(P[i++],rate,function(){ setTimeout(nx,60) },function(){ setTimeout(nx,20) }); last=AUD.tok })(); return true };
+function z121Pre(L){ try{ if((navigator.connection||{}).saveData||navigator.onLine===false) return; var a=[]; L.forEach(function(t){ var c=t&&z102List(t); if(c&&z121Is(c[0])&&a.indexOf(c[0][0])<0) a.push(c[0][0]) }); var my=Z121.pre=(Z121.pre||0)+1; (function nx(){ var u=a.shift(); if(!u||my!==Z121.pre||$('#sheet').hidden) return; z121Get(u).then(nx,function(){}) })() }catch(e){} }
+var z27Unit121=z27Unit; z27Unit=function(ui,onDone){ var x=z27Unit121(ui,onDone); try{ var u=Z27.units[ui]; setTimeout(function(){ if(!$('#sheet').hidden) z121Pre((u.w||[]).map(function(w){ return w[0] }).concat(Z27.sent.filter(function(q){ return q[2]===ui }).map(function(q){ return q[0] })).slice(0,40)) },700) }catch(e){} return x };
 
 go(location.hash.slice(1)||'home');
 renderAll();

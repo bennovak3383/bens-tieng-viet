@@ -397,7 +397,7 @@ uống thuốc|Pill
 viết đơn thuốc|Memo
 đón|Oncoming automobile
 chở|Motor scooter
-chở hành khách|Taxi
+chở khách|Taxi
 đặt xe|Mobile phone
 thuê|Key
 cưới|Wedding
@@ -1200,7 +1200,7 @@ kiến|Ant
 mền|Bed
 gối|Zzz
 khăn tắm|Bathtub
-drap giường|Bed
+ga giường|Bed
 xà bông|Soap
 dầu gội|Lotion bottle
 kem đánh răng|Toothbrush

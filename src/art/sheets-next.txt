@@ -84,7 +84,7 @@ conchim|chim;con chim|A small colourful bird sings on a branch.
 ## 8|At home
 caighe|ghế;chỗ ngồi|One wooden chair pulled out from a table, sunlight on the empty seat.
 namnghi|nằm|THE MAN lies on his back on a bed, awake, hands behind his head, looking up.
-chanmen|mền;drap giường|A soft folded blanket and clean sheets on a neatly made bed.
+chanmen|mền;ga giường|A soft folded blanket and clean sheets on a neatly made bed.
 caiguong|gương;soi gương|THE WOMAN looks at herself in a round wall mirror and fixes her hair. Her face shows in the mirror.
 tudo|tủ đồ|An open wardrobe with shirts on hangers and folded clothes on the shelves.
 maylanh|máy lạnh|A white air conditioner high on a wall blows cool blue air over THE WOMAN, who sits relaxed on a sofa.

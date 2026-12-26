@@ -1008,6 +1008,31 @@ VERSION 100 (24 Nov 2026) - laptop layout and tidy-ups
   button under the game header opens Slow / A bit slower / Normal / A bit faster. SP and speakOne are wrapped (z100InGame) so the game
   speed only applies while a game is open.
 
+VERSION 115 (live 26 Dec 2026, after Ben's yes). Block 121 at the end of v7.js, and the lookup inside block 102.
+Found while checking version 114 on the live address, which the cloud machine can open since 26 Dec.
+(121) THE RECORDED VOICES ARE BACK. The app did not play a single line that people recorded on the recording page (5,398 recordings by 5 people) from version 102 (24 Nov) to 114.
+  The version 102 code for "smooth listening" replaced the lookup of blocks 14, 17 and 79 by "built-in sound files only". Also dead since then: Settings > Real voice first /
+  Computer woman / Computer man, and "same words, other capitals or punctuation". So most sentences were pieced together from single words or read by the device's voice.
+  - Lookup now (z102List, z121Real, z121Own, z121Pick, clipFor): a real recording first, then the built-in clip in the chosen voice, then the device's Vietnamese voice, then
+    single words in ONE voice (that part of 102 stays). If two people recorded a line, the one who recorded most: the voice changes as little as possible.
+  - Playing (playClip, z121Get): the recording is fetched whole and played from memory. The server sends no parts of a file, and an iPhone needs parts to play from a web address,
+    so recordings probably never played on an iPhone before either. No internet, or nothing after 4 seconds: the next best voice. Two misses in a row: a minute without recordings.
+  - Ahead of time: the next line of a story, and the lines of the unit you open (z121Pre). Not when the device is set to save data. The browser keeps a recording for a year.
+  - z121Loud: the recordings were about 5 dB softer than the computer voices; each is brought to the same loudness when it is loaded. The files on the server stay as they are.
+  - "Hear it, pick the meaning" (z13Listen) now uses recorded lines too: before only the few with a built-in clip (37 of 320 for the test learner).
+(80) THE STORY'S PLAY BUTTON. Pressing the words on "Nghe · play the story" also opened a word card ("Dừng"), and its sound stopped the story after one line. On a phone nearly every
+  time since version 114, on a laptop with the pause button. A button that changes its own words when pressed is a button, not a word to look up (z80Click: t.isConnected).
+SIX LINES CORRECTED. Speakers corrected them and they were approved on the teacher page in November, which says "the words on the app's own screens change in the next app update".
+  That had not happened: Kế bên nhà anh là nhà chị Lan. · Mike đến từ đâu? · Tôi đợi nửa tiếng rồi. · Tài xế đang chở khách. · chở khách · ga giường (was: drap giường).
+  FROM NOW ON, with every update: open https://bens-tieng-viet.pages.dev/api/voice/linefix ({line id: {o: old, n: new}}), put new ones into the data, run make_lines.py and make_sent.py.
+LINES WITHOUT A RECORDING: 410 of 5,946. That is 317 in the opposites drill (112), 76 of the 77 lines of the four readers (116) and 17 of 92 in "A day in David's life" (108). All 1,390 lesson
+  sentences and all the older stories are recorded. The recording page already offers speakers exactly the lines nobody has recorded yet.
+HOW THIS WAS MISSED: the recordings live on the live server only, so the local copy has none and every test ran without them. To test sound: t115.mjs brings its own made-up recordings;
+  for the real ones answer the copy's /api/voice/index and /api/voice/clip with the live server's answers (read only, never write).
+SAVED PROGRESS: nothing renamed, nothing new. The card "ga giường" keeps its number (w7_45).
+TESTED: src/tests/t115.mjs (52 checks), press115.mjs (presses the buttons of all 149 pages like a finger or a mouse: 1,150 presses per size), t114, t112, t113, the 54 older tests (t10, t55 and t55b stop
+  at the same old step as before), and the real recordings: listen and choose, a unit, a story. NOT TESTED: a real phone, a real iPhone, Ben's own laptop.
+
 VERSION 114 (26 Dec 2026, LIVE after Ben's yes; made in a separate copy on 25 Dec while he was away). Blocks 114 to 120 at the end of v7.js and v7.css.
 It is built on top of version 113 (branch only until then), so the "Save a copy of my progress" button went live with it.
 What Ben asked for: go through the app, fix what is missing (English meanings, tap to translate), better pictures, fewer taps, a couple more short readers.
@@ -1033,14 +1058,14 @@ What Ben asked for: go through the app, fix what is missing (English meanings, t
 (119) NO VIETNAMESE VOICE ON THE DEVICE. Lines without a recording are read by the device's own Vietnamese voice. Without one, the computer's English voice read them, or
   nothing was heard and the app waited up to 15 seconds. Now: never a foreign voice, a question asked by ear shows the words, the app goes on after a short reading pause,
   and a slim note says once per visit how to add a voice (until OK: localStorage btv_novoice, not part of the saved progress). "Phone voice" in the settings is ignored on such
-  a device. With a Vietnamese voice nothing changes. About 650 of the 1,390 lesson sentences have no recording.
+  a device. With a Vietnamese voice nothing changes. (CORRECTED 26 Dec: this said that about 650 lesson sentences have no recording. They all have one; the app did not play them, see 115.)
 (120) THE WORD CARD INSIDE A STORY covered the sentence you were reading (it was stuck to the bottom of the screen). Laptop: it opens right above the word. Phone: the page
   moves up so the word stays in view. Esc or a click beside it closes the card, not the story. The games "On the menu" and "The Saigon way" use the paintings too now.
 SAVED PROGRESS: nothing renamed or removed. New things only in S.set (an115, hf115, n115, f115, k115, p116). Checked with progress made on the live version, there and back.
 GUIDE: new text for all this, 15 new screenshots plus two more (s-reader, s-word), made with src/tests/guide_shots.py through src/tests/bridge.
 FIXED ON THE WAY: a page error in "What people ask you", wrong English on about 60 phrases (a grammar note), labels without English.
-VOICES: the nine graded stories (164 lines) and the four readers (77 lines) have one recorded line between them (240 to record, about 6,800 letters). They use the device's Vietnamese voice. On the recording page they are the
-  parts g1 to g9 and rd_r1 to rd_r4. Making AI voices for them costs money, so that is Ben's choice.
+VOICES (CORRECTED 26 Dec): the nine graded stories are recorded. Not recorded: 76 of the 77 lines of the four readers and the 317 lines of the opposites drill. On the recording page they are the
+  parts rd_r1 to rd_r4 and "op". Making AI voices for them costs money, so that is Ben's choice.
 TESTED: src/tests/README-114.txt (t114, audit114 on 149 screens at laptop and phone size, all 54 older tests on the live version and on this one). NOT TESTED: a real phone, a real
   microphone, Ben's own laptop.
 

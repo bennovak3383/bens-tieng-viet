@@ -64,7 +64,7 @@ def walk(o,w):
         for k,v in o.items():
             if isinstance(v,str):
                 see(v,w+'.'+k)
-                if isvn(k) and isen(v) and not isen(k): add(k,v)      # glossaries: {"cà phê sữa đá": "iced milk coffee"}
+                if k!='vi' and isvn(k) and isen(v) and not isen(k): add(k,v)      # ("vi" is the name of a field here, not the word) glossaries: {"cà phê sữa đá": "iced milk coffee"}
                 for p in P.get(k,[])+[k+'En',k+'en',k+'_en']:
                     if isinstance(o.get(p),str) and isen(o[p]): add(v,o[p]); break
             else: walk(v,w+'.'+k)
